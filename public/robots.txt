@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /pdv
+
+Sitemap: https://hunterclub.vercel.app/sitemap.xml
