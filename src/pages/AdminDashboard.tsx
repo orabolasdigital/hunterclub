@@ -406,14 +406,14 @@ export function AdminDashboard() {
 
   const handleCardClick = (tab: string, bypassRedirect?: boolean) => {
     return () => {
-      // Balcão PDV abre diretamente na rota do PDV (em modo degustação para logins fora SUPORTE, o popup aparece após 5s)
+      // Balcão PDV abre diretamente na rota do PDV sem popup inicial
       if (tab === "pdv" || bypassRedirect) {
         navigate("/pdv");
         return;
       }
 
-      // Libera a abertura imediata de qualquer guia em modo visualização; para logins fora SUPORTE,
-      // o TrialDegustacaoGuard impede gravações e exibe o popup de contratação após 5 segundos dentro da guia.
+      // Libera a abertura imediata de qualquer guia em modo visualização sem popup;
+      // o TrialDegustacaoGuard exibe o popup somente após 5 minutos de visualização ou ao tentar gravar/alterar.
       setActiveTab(tab);
     };
   };
@@ -631,8 +631,8 @@ export function AdminDashboard() {
                     sessionStorage.getItem("adminUsername")?.toLowerCase() === "suporte";
 
   const checkAccess = (_tab: string | null) => {
-    // Em modo degustação (qualquer login fora SUPORTE), permite abrir a guia para visualização
-    // sem bloqueio inicial; o popup de contratação surge após 5 segundos dentro da guia.
+    // Em modo visualização (qualquer login fora SUPORTE), permite abrir e navegar em qualquer guia
+    // sem popup inicial; o popup aparece somente após 5 minutos ou ao tentar gravar/alterar.
     return true;
   };
 
