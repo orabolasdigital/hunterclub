@@ -1,10 +1,14 @@
+/// <reference types="vite/client" />
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { initializeFirestore, getFirestore, doc, getDocFromServer } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
-// @ts-ignore
-import appletConfig from "../../firebase-applet-config.json";
+const appletConfigModules = import.meta.glob("../../firebase-applet-config.json", {
+  eager: true,
+  import: "default",
+}) as Record<string, Record<string, any>>;
+const appletConfig = Object.values(appletConfigModules)[0] || {};
 
 const metaEnv = (import.meta as any).env || {};
 const cfg = (appletConfig || {}) as Record<string, any>;
