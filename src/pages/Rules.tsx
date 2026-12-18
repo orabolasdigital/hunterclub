@@ -160,14 +160,12 @@ export function Rules() {
         ogDescription={config.ogDescription}
       />
 
-      {/* Gradiente neon Hunter Club (Laranja Fogo -> Vermelho Fogo -> Rosa Queimado -> Vinho) */}
+      {/* Cor única rosa padrão Hunter Club (#F50080) para ícones */}
       <svg width="0" height="0" className="absolute pointer-events-none opacity-0" aria-hidden="true">
         <defs>
           <linearGradient id="rg-rules-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#C084FC" />
-            <stop offset="35%" stopColor="#F50080" />
-            <stop offset="72%" stopColor="#A855F7" />
-            <stop offset="100%" stopColor="#4934A6" />
+            <stop offset="0%" stopColor="#F50080" />
+            <stop offset="100%" stopColor="#F50080" />
           </linearGradient>
         </defs>
       </svg>

@@ -123,26 +123,20 @@ export function Layout({ children }: LayoutProps) {
       className={`flex flex-col min-h-screen relative ${(isPDV || isPainelSubdomain) ? 'bg-[var(--theme-bg-primary,#000000)]' : 'pt-20 bg-[var(--theme-bg-primary,#000000)]'}`}
       style={(bgType === 'color' && bgValue) ? { backgroundColor: bgValue } : { backgroundColor: 'var(--theme-bg-primary, #000000)' }}
     >
-      {/* Defs SVG globais para ícones com degradê neon Vermelho Fogo -> Rosa Pink Queimado (Hunter Club) */}
+      {/* Defs SVG globais para ícones na cor única rosa padrão Hunter Club (#F50080) */}
       <svg width="0" height="0" aria-hidden="true" className="absolute pointer-events-none opacity-0 overflow-hidden">
         <defs>
           <linearGradient id="rg-global-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#C084FC" />
-            <stop offset="38%" stopColor="#F50080" />
-            <stop offset="72%" stopColor="#A855F7" />
-            <stop offset="100%" stopColor="#4934A6" />
+            <stop offset="0%" stopColor="#F50080" />
+            <stop offset="100%" stopColor="#F50080" />
           </linearGradient>
           <linearGradient id="rg-global-icon-grad-24" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">
-            <stop offset="0%" stopColor="#C084FC" />
-            <stop offset="38%" stopColor="#F50080" />
-            <stop offset="72%" stopColor="#A855F7" />
-            <stop offset="100%" stopColor="#4934A6" />
+            <stop offset="0%" stopColor="#F50080" />
+            <stop offset="100%" stopColor="#F50080" />
           </linearGradient>
           <linearGradient id="rg-global-icon-grad-256" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="256" y2="256">
-            <stop offset="0%" stopColor="#C084FC" />
-            <stop offset="38%" stopColor="#F50080" />
-            <stop offset="72%" stopColor="#A855F7" />
-            <stop offset="100%" stopColor="#4934A6" />
+            <stop offset="0%" stopColor="#F50080" />
+            <stop offset="100%" stopColor="#F50080" />
           </linearGradient>
         </defs>
       </svg>

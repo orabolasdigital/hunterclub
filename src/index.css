@@ -1943,16 +1943,16 @@ footer { width: 100%; padding: 50px 20px 30px; background: linear-gradient(180de
   letter-spacing: -0.015em !important;
 }
 
-/* DEGRADÊ GLOBAL CLUBE SOHO (LARANJA CHAMA -> VERMELHO FOGO -> ROSA QUEIMADO) PARA ÍCONES */
+/* COR ÚNICA ROSA PADRÃO HUNTER CLUB (#F50080) PARA TODOS OS ÍCONES DO SITE E PAINEL */
 i[class^="ph-"],
 i[class*=" ph-"],
 i.ph {
   display: inline-block;
-  background: linear-gradient(135deg, #C084FC 0%, #F50080 40%, #A855F7 76%, #4934A6 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #F50080 !important;
+  color: #F50080 !important;
 }
 
 .grid-link-box:hover i[class^="ph-"],
@@ -1967,7 +1967,7 @@ i.ph {
 }
 
 svg[viewBox="0 0 256 256"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) {
-  fill: url(#rg-global-icon-grad-256) !important;
+  fill: #F50080 !important;
 }
 
 svg[viewBox="0 0 256 256"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) path,
@@ -1975,7 +1975,7 @@ svg[viewBox="0 0 256 256"]:not(.recharts-surface):not(.no-icon-grad):not([data-i
 svg[viewBox="0 0 256 256"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) rect,
 svg[viewBox="0 0 256 256"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) polygon,
 svg[viewBox="0 0 256 256"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) polyline {
-  fill: url(#rg-global-icon-grad-256) !important;
+  fill: #F50080 !important;
 }
 
 svg.lucide:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) path,
@@ -1990,21 +1990,26 @@ svg[viewBox="0 0 24 24"][fill="none"]:not(.recharts-surface):not(.no-icon-grad):
 svg[viewBox="0 0 24 24"][fill="none"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) polygon,
 svg[viewBox="0 0 24 24"][fill="none"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) polyline,
 svg[viewBox="0 0 24 24"][fill="none"]:not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) line {
-  stroke: url(#rg-global-icon-grad-24) !important;
+  stroke: #F50080 !important;
 }
 
 svg[viewBox="0 0 24 24"]:not(.lucide):not([fill="none"]):not(.recharts-surface):not(.no-icon-grad):not([data-icon-keep="true"]) {
-  fill: url(#rg-global-icon-grad-24) !important;
+  fill: #F50080 !important;
 }
 
 /* Ícones dentro de botões coloridos principais devem ser sempre brancos para contraste */
-:is(button, a):is([class~="bg-[#F50080]"], [class~="!bg-[#F50080]"], [class~="bg-[#F50080]"], [class~="bg-red-600"], .btn-rg) svg[viewBox="0 0 256 256"]:not(.recharts-surface),
-:is(button, a):is([class~="bg-[#F50080]"], [class~="!bg-[#F50080]"], [class~="bg-[#F50080]"], [class~="bg-red-600"], .btn-rg) svg[viewBox="0 0 256 256"]:not(.recharts-surface) :is(path, circle, rect, polygon, polyline) {
+:is(button, a):is([class~="bg-[#F50080]"], [class~="!bg-[#F50080]"], [class~="bg-red-600"], .btn-rg) :is(i[class^="ph-"], i[class*=" ph-"], i.ph) {
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+:is(button, a):is([class~="bg-[#F50080]"], [class~="!bg-[#F50080]"], [class~="bg-red-600"], .btn-rg) svg[viewBox="0 0 256 256"]:not(.recharts-surface),
+:is(button, a):is([class~="bg-[#F50080]"], [class~="!bg-[#F50080]"], [class~="bg-red-600"], .btn-rg) svg[viewBox="0 0 256 256"]:not(.recharts-surface) :is(path, circle, rect, polygon, polyline) {
   fill: #ffffff !important;
   color: #ffffff !important;
 }
 
-:is(button, a):is([class~="bg-[#F50080]"], [class~="!bg-[#F50080]"], [class~="bg-[#F50080]"], [class~="bg-red-600"], .btn-rg) :is(svg.lucide, svg[viewBox="0 0 24 24"][fill="none"]):not(.recharts-surface) :is(path, circle, rect, polygon, polyline, line) {
+:is(button, a):is([class~="bg-[#F50080]"], [class~="!bg-[#F50080]"], [class~="bg-red-600"], .btn-rg) :is(svg.lucide, svg[viewBox="0 0 24 24"][fill="none"]):not(.recharts-surface) :is(path, circle, rect, polygon, polyline, line) {
   stroke: #ffffff !important;
   fill: none !important;
 }

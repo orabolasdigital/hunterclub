@@ -163,7 +163,7 @@ export function TrialDegustacaoGuard({
           className="fixed bottom-4 left-4 z-[99990] flex items-center gap-2.5 px-3.5 py-2 rounded-lg bg-[#0d080c]/95 border border-[#F50080]/50 shadow-[0_8px_28px_rgba(0,0,0,0.65)] backdrop-blur-md select-none"
           title="Modo visualização (somente leitura — contrate os módulos para gravar ou alterar)"
         >
-          <Timer size={18} weight="bold" data-icon-keep="true" className="text-[#C084FC] no-icon-grad shrink-0" />
+          <Timer size={18} weight="bold" data-icon-keep="true" className="text-[#F50080] no-icon-grad shrink-0" />
           <div className="flex items-center gap-2 text-xs font-oswald uppercase tracking-wider">
             <span className="text-gray-300">Visualização:</span>
             <span
@@ -197,11 +197,11 @@ export function TrialDegustacaoGuard({
 
             <div className="p-7 sm:p-9 text-center flex flex-col items-center">
               <div className="w-16 h-16 rounded-lg bg-gradient-to-br from-[#C084FC]/20 via-[#F50080]/20 to-[#A855F7]/25 border border-[#F50080]/50 flex items-center justify-center mb-5">
-                <Crown size={34} weight="fill" data-icon-keep="true" className="text-[#C084FC] no-icon-grad" />
+                <Crown size={34} weight="fill" data-icon-keep="true" className="text-[#F50080] no-icon-grad" />
               </div>
 
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#F50080]/15 border border-[#F50080]/40 text-[#C084FC] font-oswald text-[11px] font-bold uppercase tracking-[0.2em] mb-3">
-                <Timer size={13} weight="bold" data-icon-keep="true" className="text-[#C084FC] no-icon-grad" />
+                <Timer size={13} weight="bold" data-icon-keep="true" className="text-[#F50080] no-icon-grad" />
                 5 Minutos de Visualização
               </span>
 
