@@ -216,14 +216,8 @@ import { AdminAcessosConfig } from "../components/admin/AdminAcessosConfig";
 import { AdminPageVisibility } from "../components/admin/AdminPageVisibility";
 import { AdminCommercialModulesConfig } from "../components/admin/AdminCommercialModulesConfig";
 
-const ITEM_MODULES: Record<string, { module: 'presenca' | 'operacoes' | 'retencao' | 'expansao'; label: string }> = {
-  // Presença
-  events: { module: 'presenca', label: 'Presença' },
-  interativosConfig: { module: 'presenca', label: 'Presença' },
-  mercadopago: { module: 'presenca', label: 'Presença' },
-  trackingConfig: { module: 'presenca', label: 'Presença' },
-  acessos: { module: 'presenca', label: 'Presença' },
-  media: { module: 'presenca', label: 'Presença' },
+const ITEM_MODULES: Record<string, { module: 'presenca' | 'operacoes' | 'retencao' | 'expansao' | 'personalizacao'; label: string }> = {
+  // Presença (todos os módulos de página, pagamento, vinculações, drive)
   homeConfig: { module: 'presenca', label: 'Presença' },
   sobreConfig: { module: 'presenca', label: 'Presença' },
   galleryConfig: { module: 'presenca', label: 'Presença' },
@@ -234,23 +228,44 @@ const ITEM_MODULES: Record<string, { module: 'presenca' | 'operacoes' | 'retenca
   termos: { module: 'presenca', label: 'Presença' },
   exibicao: { module: 'presenca', label: 'Presença' },
   eventDetailsConfig: { module: 'presenca', label: 'Presença' },
+  mercadopago: { module: 'presenca', label: 'Presença' },
+  trackingConfig: { module: 'presenca', label: 'Presença' },
+  media: { module: 'presenca', label: 'Presença' },
 
-  // Operações
+  // Operações (balcão pdv, eventos, bar, tributação, acessos)
   pdv: { module: 'operacoes', label: 'Operações' },
-  relatorios: { module: 'operacoes', label: 'Operações' },
+  events: { module: 'operacoes', label: 'Operações' },
   bar: { module: 'operacoes', label: 'Operações' },
   tributacaoConfig: { module: 'operacoes', label: 'Operações' },
+  acessos: { module: 'operacoes', label: 'Operações' },
 
-  // Retenção
+  // Retenção (relatórios, cadastros, mensagens, automações, banners)
+  relatorios: { module: 'retencao', label: 'Retenção' },
   crm: { module: 'retencao', label: 'Retenção' },
   voucherConfig: { module: 'retencao', label: 'Retenção' },
   emailConfig: { module: 'retencao', label: 'Retenção' },
+  pageBanners: { module: 'retencao', label: 'Retenção' },
 
-  // Expansão
+  // Expansão (interativos e djs, barbearia, massagem, locações, loja, frete)
+  interativosConfig: { module: 'expansao', label: 'Expansão' },
+  barbearia: { module: 'expansao', label: 'Expansão' },
+  massagem: { module: 'expansao', label: 'Expansão' },
   locationConfig: { module: 'expansao', label: 'Expansão' },
   produtos: { module: 'expansao', label: 'Expansão' },
-  pageBanners: { module: 'expansao', label: 'Expansão' },
+  storeConfig: { module: 'expansao', label: 'Expansão' },
   shippingConfig: { module: 'expansao', label: 'Expansão' },
+
+  // Personalização (todos os módulos de personalização)
+  layout_colors: { module: 'personalizacao', label: 'Personalização' },
+  layout_fonts: { module: 'personalizacao', label: 'Personalização' },
+  layout_buttons: { module: 'personalizacao', label: 'Personalização' },
+  layout_icons: { module: 'personalizacao', label: 'Personalização' },
+  layout_boxes: { module: 'personalizacao', label: 'Personalização' },
+  layout_bg: { module: 'personalizacao', label: 'Personalização' },
+  layout_anim: { module: 'personalizacao', label: 'Personalização' },
+  layout_panels: { module: 'personalizacao', label: 'Personalização' },
+  layout_preset: { module: 'personalizacao', label: 'Personalização' },
+  layout_report: { module: 'personalizacao', label: 'Personalização' },
 };
 
 
@@ -306,7 +321,8 @@ export function AdminDashboard() {
     presenca: true,
     operacoes: true,
     retencao: true,
-    expansao: true
+    expansao: true,
+    personalizacao: true,
   });
   const [commercialModules, setCommercialModules] = useState<any>(null);
 
@@ -390,31 +406,14 @@ export function AdminDashboard() {
 
   const handleCardClick = (tab: string, bypassRedirect?: boolean) => {
     return () => {
-      // Balcão PDV é ferramenta operacional prioritária do clube: acesso direto garantido a todos os usuários
+      // Balcão PDV abre diretamente na rota do PDV (em modo degustação para logins fora SUPORTE, o popup aparece após 5s)
       if (tab === "pdv" || bypassRedirect) {
         navigate("/pdv");
         return;
       }
 
-      const itemConfig = ITEM_MODULES[tab];
-      if (itemConfig && !isSuporte && currentAdminUser?.role !== 'admin') {
-        const moduleKey = itemConfig.module;
-        const isModuleActive = modules?.[moduleKey];
-        
-        if (isModuleActive === false) {
-          alert(`Este recurso pertence ao módulo ${itemConfig.label} e ainda não está habilitado para este cliente.\nEntre em contato com o suporte para ativar este módulo.`);
-          return;
-        }
-      }
-
-      // Restrição específica para PAGAMENTO (mercadopago)
-      if (tab === "mercadopago") {
-        if (currentAdminUser?.name?.toUpperCase() !== "SUPORTE" && currentAdminUser?.role !== "suporte") {
-          alert("Apenas o suporte pode alterar as credenciais e configurações de pagamento.");
-          return;
-        }
-      }
-
+      // Libera a abertura imediata de qualquer guia em modo visualização; para logins fora SUPORTE,
+      // o TrialDegustacaoGuard impede gravações e exibe o popup de contratação após 5 segundos dentro da guia.
       setActiveTab(tab);
     };
   };
@@ -631,14 +630,9 @@ export function AdminDashboard() {
                     sessionStorage.getItem("adminUsername")?.toLowerCase() === "orabolasdigital" || 
                     sessionStorage.getItem("adminUsername")?.toLowerCase() === "suporte";
 
-  const checkAccess = (tab: string | null) => {
-    if (!tab) return true;
-    if (isSuporte || currentAdminUser?.role === "admin") return true;
-    const itemConfig = ITEM_MODULES[tab];
-    if (itemConfig) {
-      const isModuleActive = modules?.[itemConfig.module];
-      if (isModuleActive === false) return false;
-    }
+  const checkAccess = (_tab: string | null) => {
+    // Em modo degustação (qualquer login fora SUPORTE), permite abrir a guia para visualização
+    // sem bloqueio inicial; o popup de contratação surge após 5 segundos dentro da guia.
     return true;
   };
 
@@ -662,21 +656,27 @@ export function AdminDashboard() {
                 { key: 'operacoes', label: 'Operações' },
                 { key: 'retencao', label: 'Retenção' },
                 { key: 'expansao', label: 'Expansão' },
+                { key: 'personalizacao', label: 'Personalização' },
               ] as const).map((mod) => {
-                const unlocked = isSuporte ? true : Boolean(modules?.[mod.key]) && false;
-                const isActiveBadge = isSuporte ? true : Boolean(modules?.[mod.key]);
+                const isUnlocked = isSuporte;
                 return (
-                  <span
+                  <button
                     key={mod.key}
-                    className={`inline-flex items-center gap-1.5 text-[10px] uppercase font-oswald tracking-widest px-2.5 py-1 rounded-md border ${
-                      isActiveBadge
-                        ? 'border-[#F50080]/60 bg-[#F50080]/15 text-white shadow-[0_0_10px_rgba(245,0,128,0.22)]'
-                        : 'border-gray-800 bg-gray-900/40 text-gray-500 opacity-60'
+                    type="button"
+                    data-trial-allow="true"
+                    onClick={() => {
+                      setActiveTab(null);
+                      setAdminCategory(mod.key);
+                    }}
+                    className={`inline-flex items-center gap-1.5 text-[10px] uppercase font-oswald tracking-widest px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
+                      isUnlocked
+                        ? 'border-[#F50080]/60 bg-[#F50080]/15 text-white shadow-[0_0_10px_rgba(245,0,128,0.22)] hover:bg-[#F50080]/25'
+                        : 'border-[#A855F7]/40 bg-[#141414] text-gray-300 hover:border-[#F50080]/60 hover:text-white'
                     }`}
                   >
-                    {!isSuporte && <i className="ph-fill ph-lock-simple text-[11px] text-[#C084FC]" title={unlocked ? '' : 'Modo demonstração / módulo bloqueado'} />}
+                    {!isUnlocked && <i className="ph-fill ph-lock-simple text-[11px] text-[#C084FC]" title="Módulo em demonstração / requer contratação" />}
                     <span>{mod.label}</span>
-                  </span>
+                  </button>
                 );
               })}
             </div>
@@ -839,18 +839,23 @@ export function AdminDashboard() {
                   { id: "operacoes", label: "OPERAÇÕES" },
                   { id: "retencao", label: "RETENÇÃO" },
                   { id: "expansao", label: "EXPANSÃO" },
-                  ...(isSuporte ? [{ id: "personalizacao", label: "PERSONALIZAÇÃO" }] : [])
+                  { id: "personalizacao", label: "PERSONALIZAÇÃO" }
                 ].map((cat) => (
                   <button
                     key={cat.id}
+                    type="button"
+                    data-trial-allow="true"
                     onClick={() => setAdminCategory(cat.id)}
-                    className={`min-h-[42px] px-4 py-2 rounded-lg font-oswald text-xs uppercase tracking-wider transition-all select-none active:scale-95 cursor-pointer border ${
+                    className={`min-h-[42px] px-4 py-2 rounded-lg font-oswald text-xs uppercase tracking-wider transition-all select-none active:scale-95 cursor-pointer border inline-flex items-center gap-1.5 ${
                       adminCategory === cat.id
                         ? "bg-[#F50080] text-white border-[#F50080] font-bold shadow-[0_0_12px_rgba(245, 0, 128,0.4)]"
                         : "bg-white/5 text-gray-400 hover:text-white border-white/10 hover:border-white/25"
                     }`}
                   >
-                    {cat.label}
+                    {!isSuporte && cat.id !== "todos" && (
+                      <i className="ph-fill ph-lock-simple text-[11px] text-[#C084FC]" />
+                    )}
+                    <span>{cat.label}</span>
                   </button>
                 ))}
               </div>
@@ -1018,12 +1023,13 @@ export function AdminDashboard() {
             )}
 
 
-            {isSuporte && (adminCategory === "todos" || adminCategory === "personalizacao") && (
+            {(adminCategory === "personalizacao" || (isSuporte && adminCategory === "todos")) && (
               <div className="mb-16">
-                <h2 className="font-oswald text-2xl uppercase tracking-widest mb-6 flex items-center gap-3 font-bold">
+                <h2 className="font-oswald md:font-alfa font-bold text-xl md:text-2xl uppercase mb-6 border-b border-white/10 pb-2 flex items-center gap-2">
+                  {!isSuporte && <i className="ph-fill ph-lock-simple text-lg text-[#C084FC]" />}
                   <i className="ph ph-paint-brush"></i>
                   <span className="bg-gradient-to-r from-[#C084FC] via-[#F50080] to-[#A855F7] bg-clip-text text-transparent">
-                    Personalização
+                    {adminCategory === "personalizacao" ? "Combo Personalização" : "Personalização"}
                   </span>
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -1033,6 +1039,7 @@ export function AdminDashboard() {
                     icon="palette"
                     color="#3b4cff"
                     description="Configurar paleta de cores primárias e secundárias."
+                    locked={!isSuporte}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_fonts")}
@@ -1040,6 +1047,7 @@ export function AdminDashboard() {
                     icon="text-aa"
                     color="#3b4cff"
                     description="Configurar estilo das fontes do sistema."
+                    locked={!isSuporte}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_buttons")}
@@ -1047,6 +1055,7 @@ export function AdminDashboard() {
                     icon="rectangle"
                     color="#3b4cff"
                     description="Configurar formato e estilo dos botões."
+                    locked={!isSuporte}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_icons")}
@@ -1054,6 +1063,7 @@ export function AdminDashboard() {
                     icon="star"
                     color="#3b4cff"
                     description="Configurar estilo dos ícones."
+                    locked={!isSuporte}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_boxes")}
@@ -1061,6 +1071,7 @@ export function AdminDashboard() {
                     icon="bounding-box"
                     color="#3b4cff"
                     description="Configurar caixas de textos e cartões."
+                    locked={!isSuporte}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_bg")}
@@ -1068,6 +1079,7 @@ export function AdminDashboard() {
                     icon="image-square"
                     color="#3b4cff"
                     description="Configurar fundo de tela."
+                    locked={!isSuporte}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_anim")}
@@ -1075,6 +1087,7 @@ export function AdminDashboard() {
                     icon="film-strip"
                     color="#3b4cff"
                     description="Configurar transições e animações."
+                    locked={!isSuporte}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_panels")}
@@ -1082,13 +1095,23 @@ export function AdminDashboard() {
                     icon="layout"
                     color="#3b4cff"
                     description="Configurar visual dos painéis de controle e cliente."
+                    locked={!isSuporte}
                   />
                   <AdminCard
                     onClick={handleCardClick("layout_preset")}
-                    title="BANCO DE LAYOUTS"
+                    title="DESIGN SYSTEM ATUAL"
                     icon="swatches"
                     color="#3b4cff"
-                    description="Pré-definições de layout salvas."
+                    description="Identidade visual oficial ativa do Hunter Club."
+                    locked={!isSuporte}
+                  />
+                  <AdminCard
+                    onClick={handleCardClick("layout_report")}
+                    title="RELATÓRIO DESIGN SYSTEM"
+                    icon="file-code"
+                    color="#3b4cff"
+                    description="Relatório completo de tokens, cores, fontes e JSON para importar em outros projetos."
+                    locked={!isSuporte}
                   />
                 </div>
               </div>
