@@ -4,13 +4,17 @@ import { getAuth } from 'firebase/auth';
 import { initializeFirestore, getFirestore, doc, getDocFromServer } from 'firebase/firestore';
 import { getStorage } from 'firebase/storage';
 
-const appletConfigModules = import.meta.glob("../../firebase-applet-config.json", {
-  eager: true,
-  import: "default",
-}) as Record<string, Record<string, any>>;
+const appletConfigModules =
+  typeof (import.meta as any)?.glob === "function"
+    ? (import.meta.glob("../../firebase-applet-config.json", {
+        eager: true,
+        import: "default",
+      }) as Record<string, Record<string, any>>)
+    : {};
 const appletConfig = Object.values(appletConfigModules)[0] || {};
 
-const metaEnv = (import.meta as any).env || {};
+const nodeEnv = typeof process !== "undefined" && process.env ? process.env : {};
+const metaEnv = (typeof import.meta !== "undefined" ? (import.meta as any).env : undefined) || nodeEnv || {};
 const cfg = (appletConfig || {}) as Record<string, any>;
 
 const hasExplicitEnvConfig = Boolean(metaEnv.VITE_FIREBASE_PROJECT_ID && metaEnv.VITE_FIREBASE_API_KEY);

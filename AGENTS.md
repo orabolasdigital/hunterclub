@@ -126,3 +126,9 @@ e solicitar a confirmação antes de prosseguir.
 * **JAMAIS** reintroduzir scripts, rotinas de boot ou código no backend (`server.ts`) ou frontend que forcem o fechamento, override ou reset automático do documento `admin_config/pdv_caixa_atual` durante a inicialização do servidor.
 * O estado do caixa (aberto/fechado, evento ativo, valor inicial e operador) no documento `admin_config/pdv_caixa_atual` é a fonte da verdade em tempo real compartilhada entre todos os computadores e deve ser alterado EXCLUSIVAMENTE pelas ações manuais do operador no painel do PDV.
 * Ao clonar ou atualizar código de repositórios/commits antigos, verificar e remover imediatamente qualquer trecho de código no servidor que force o reset do documento do caixa no boot.
+
+## 14. FLUXO OBRIGATÓRIO DE APROVAÇÃO, GITHUB, AI STUDIO E VERCEL
+* **Antes de executar qualquer alteração:** analisar todo o bloco envolvido e suas interligações no projeto, apresentar um **resumo curto em tópicos** do que será feito e aguardar o **OK** (ou acréscimos) do usuário.
+* **Após aprovação:** executar imediatamente, validar build/tipos e subir automaticamente o commit no **GitHub** (`origin/main`).
+* **Relatório final:** entregar sempre um resumo objetivo em tópicos do que foi feito.
+* **Arquitetura compartilhada (IDX / Antigravity + Google AI Studio → GitHub → Vercel):** manter o repositório 100% legível e compatível com o Google AI Studio, sem chaves sensíveis commitadas e sempre considerando variáveis de ambiente, segurança e compatibilidade de build na Vercel.
