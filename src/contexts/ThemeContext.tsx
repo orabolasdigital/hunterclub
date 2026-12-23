@@ -120,7 +120,6 @@ export const HUNTER_CLUB_OFFICIAL_PRESET = {
 };
 
 // Alias mantido por compatibilidade
-export const CLUBE_SOHO_OFFICIAL_PRESET = HUNTER_CLUB_OFFICIAL_PRESET;
 
 const THEME_STORAGE_KEY = 'hunter_club_theme_v1';
 
@@ -143,7 +142,6 @@ const isLegacyOrangeTheme = (data?: Partial<ThemeConfig> | null): boolean => {
     data.preset === 'blue-red-neon-varsity' ||
     data.preset === 'blue-red-varsity-dark' ||
     data.preset === 'blue-red-varsity-outline' ||
-    data.preset === 'clube-soho-neon-fire-pink' ||
     secondary === '#1c1a8f' ||
     secondary === '#c81143' ||
     primary === '#d10a0a' ||

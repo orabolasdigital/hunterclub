@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { getDocs, query, collection, doc, getDoc, updateDoc, where, limit } from "../../../../lib/pdvDb";
 import { db } from '../../../../lib/firebase';
-import { isAndersonProprietario } from '../../../../utils/crm';
+import { isStaffOrBlockedAdminContact } from '../../../../utils/crm';
 import { resolveEventsWithOfficialFallback } from '../../../../data/officialSchedule';
 import { 
   TICKETS_MEDIOS_5_ANOS, 
@@ -461,16 +461,16 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
                rawHourlyCounts[slotH] = (rawHourlyCounts[slotH] || 0) + 1;
             }
 
-            // Ranking de Clientes (EXCLUINDO ANDERSON ALBERTO GOMES - PROPRIETÁRIO)
+            // Ranking de Clientes (excluindo contas administrativas)
             const cNome = (c.clienteNome || '').trim();
             const cPhone = (c.clienteWhatsapp || '').replace(/\D/g, '');
             const cEmail = (c.clienteEmail || '').toLowerCase().trim();
             const cDoc = (c.clienteCpf || c.clienteDocumento || '').replace(/\D/g, '');
             const cKey = findMatchingClientKey(cNome, cPhone, cEmail);
 
-            const isAnderson = isAndersonProprietario(cNome, cEmail, cPhone, cDoc);
+            const isStaffContact = isStaffOrBlockedAdminContact(cNome, cEmail, cPhone, cDoc);
 
-            if (cKey && cKey.toLowerCase() !== 'cliente avulso' && cKey.toLowerCase() !== 'avulso' && !isAnderson) {
+            if (cKey && cKey.toLowerCase() !== 'cliente avulso' && cKey.toLowerCase() !== 'avulso' && !isStaffContact) {
                if (!clientesAgrupados[cKey]) {
                   clientesAgrupados[cKey] = {
                      nome: cNome || 'Cliente',
@@ -625,7 +625,7 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
            }
          }
 
-         // Ranking de clientes (EXCLUINDO ANDERSON ALBERTO GOMES - PROPRIETÁRIO)
+         // Ranking de Clientes (excluindo contas administrativas)
          const clienteNome = c.nome || c.clienteNome || (c.customerDetails?.firstName ? `${c.customerDetails.firstName} ${c.customerDetails.lastName || ''}`.trim() : c.customer?.firstName) || 'Cliente';
          const clientePhone = (c.clienteWhatsapp || c.whatsapp || c.telefone || c.customerDetails?.phone || '').replace(/\D/g, '');
          const clienteEmail = (c.clienteEmail || c.email || c.customerDetails?.email || '').toLowerCase().trim();
@@ -633,7 +633,7 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
          const valorIng = Number(c.valorTotal || c.price || c.valor || c.total || c.totalAmount || c.ingresso?.valor || 0);
          const cKey = findMatchingClientKey(clienteNome, clientePhone, clienteEmail);
 
-         const isAnderson = isAndersonProprietario(clienteNome, clienteEmail, clientePhone, clienteDoc);
+         const isStaffContact = isStaffOrBlockedAdminContact(clienteNome, clienteEmail, clientePhone, clienteDoc);
 
          const rawCompraEv = c.nomeEvento || c.title || (Array.isArray(c.items) ? c.items[0]?.title : c.items?.title) || 'Evento';
          let evName = rawCompraEv;
@@ -649,7 +649,7 @@ export function useDashboardData(caixaAberto: boolean, horaAbertura: Date | null
          else if (compEvLower.includes('pig rush')) evName = 'Pig Rush';
          else if (compEvLower.includes('matinê') || compEvLower.includes('ursos') || compEvLower.includes('day party')) evName = 'Matinê Ursos & Amigos (Day Party)';
 
-         if (cKey && cKey.toLowerCase() !== 'cliente avulso' && cKey.toLowerCase() !== 'avulso' && !isAnderson) {
+         if (cKey && cKey.toLowerCase() !== 'cliente avulso' && cKey.toLowerCase() !== 'avulso' && !isStaffContact) {
             if (!clientesAgrupados[cKey]) {
                clientesAgrupados[cKey] = {
                   nome: clienteNome,

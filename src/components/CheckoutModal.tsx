@@ -139,9 +139,9 @@ export const CheckoutModal = React.memo(function CheckoutModal({ isOpen, onClose
   const initialization = React.useMemo(() => ({
     amount: safeAmount,
     payer: {
-      email: (email || 'cliente@clubesoho.com.br').trim().toLowerCase(),
+      email: (email || 'cliente@hunterclub.com.br').trim().toLowerCase(),
       firstName: (firstName || 'Cliente').trim(),
-      lastName: (lastName || 'Clube Soho').trim(),
+      lastName: (lastName || 'Hunter Club').trim(),
       identification: {
         type: docType === 'Passaporte' ? 'Passaporte' : 'CPF',
         number: docType === 'CPF' ? document.replace(/\D/g, '') : document.trim()
@@ -689,7 +689,7 @@ export const CheckoutModal = React.memo(function CheckoutModal({ isOpen, onClose
                     VOCÊ GANHOU UM VOUCHER DE <span className="text-[#39b54a]">R$ 30,00</span>!
                   </h3>
                   <p className="font-barlow text-xs sm:text-sm text-gray-300 max-w-md mx-auto mt-2 leading-relaxed">
-                    Identificamos que este é o seu <strong>primeiro cadastro no Clube Soho</strong>. Como presente de boas-vindas, liberamos um crédito exclusivo de <strong>R$ 30,00 de consumação</strong> no bar para você aproveitar durante o evento!
+                    Identificamos que este é o seu <strong>primeiro cadastro no Hunter Club</strong>. Como presente de boas-vindas, liberamos um crédito exclusivo de <strong>R$ 30,00 de consumação</strong> no bar para você aproveitar durante o evento!
                   </p>
                 </div>
 
@@ -774,7 +774,7 @@ export const CheckoutModal = React.memo(function CheckoutModal({ isOpen, onClose
                         Seu cadastro foi recebido! No momento, a compra online de ingressos antecipados ainda está sendo finalizada e será liberada em breve.
                       </p>
                       <p className="font-barlow text-xs text-gray-400 max-w-md mx-auto">
-                        Por enquanto, a entrada é adquirida diretamente no balcão do Clube Soho no dia do evento.
+                        Por enquanto, a entrada é adquirida diretamente no balcão do Hunter Club no dia do evento.
                       </p>
                       <div className="pt-2">
                         <Button

@@ -299,17 +299,12 @@ export function isLegacyRemovedGuide(docItem: { id?: string; title?: string; slu
   const slug = String(docItem.slug || '').toLowerCase();
 
   if (id === '_schema_init' || id === '_init') return true;
-  if (id.startsWith('soho-') || id.startsWith('upgrade-')) return true;
-  if (
-    slug.includes('clube-soho') ||
-    slug.includes('brasilia') ||
-    slug.includes('soho-trends') ||
+    if (
     slug.includes('clube-dos-cuecas')
   ) {
     return true;
   }
   if (
-    title.includes('clube soho') ||
     title.includes('sauna') ||
     title.includes('clube dos cuecas') ||
     title.includes('setor comercial sul') ||
@@ -451,10 +446,7 @@ export async function syncOfficialHunterGuidesToFirestore(): Promise<{
       const data = d.data() as any;
       const url = String(data?.url || data?.link || '').toLowerCase();
       if (
-        url.includes('guiagaybrasilia') ||
-        url.includes('clube-soho') ||
-        url.includes('rg-bar-club') ||
-        url.includes('rgbarclub') ||
+        url.includes('hunter-') ||
         d.id.startsWith('clip_0')
       ) {
         await deleteDoc(doc(db, 'clipping', d.id));

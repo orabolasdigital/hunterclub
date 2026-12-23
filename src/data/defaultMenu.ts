@@ -29,7 +29,7 @@ export const DEFAULT_MENU_DATA = [
       { name: 'Bondage', price: 40, desc: 'Whiskey de mel, licor de amaretto, xarope de creme brûlée, suco de laranja e sumo de limão. Novidade!' },
       { name: 'Tomas Turbando', price: 40, desc: 'Xarope de maçã verde, xarope de maracujá, sumo de limão, gin (de preferência Tanqueray) e hortelã. Novidade!' },
       { name: 'Clube Tropical', price: 40, desc: 'Gin, suco de laranja, xarope grenadine, porção de maracujá e energético tropical.' },
-      { name: 'Drink Soho', price: 40, desc: 'Cachaça de jambu, vodka, shrub de frutas vermelhas com pimenta, sumo de limão, água tônica 3 limões e bitter aromático de limão siciliano defumado.' },
+      { name: 'Drink Hunter', price: 40, desc: 'Cachaça de jambu, vodka, shrub de frutas vermelhas com pimenta, sumo de limão, água tônica 3 limões e bitter aromático de limão siciliano defumado.' },
       { name: 'Pica-Mara!', price: 40, desc: 'Gin infusionado com limão, shrub de maracujá, licor de laranja, suco de limão tahiti, pimenta rosa, pimenta dedo de moça e tônica de gengibre.' },
       { name: 'Golden Shower', price: 40, desc: '50ml de vodka, sumo de limão, xarope de maracujá com mostarda dijon e energético Monster Mango Loco.' },
     ],

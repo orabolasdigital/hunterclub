@@ -693,7 +693,6 @@ export function Home() {
       if (
         !url.includes('e0732cc281a84af88a08c690e311f1ea') &&
         !url.includes('/images/@hunterclubsp') &&
-        !url.includes('rgbarclub-inicio-video.mp4') &&
         !url.includes('c90f85f3ee824087b9ceecf8f898c700') &&
         !url.includes('02c8e0_e033922eeb3a4982a6e0c02b02f3adcb') &&
         !url.includes('02c8e0_c5b2cfc594184e6389af84e8bf882ba3') &&
@@ -1427,7 +1426,7 @@ export function Home() {
                     
                     const mediaItems = rawList.slice(0, 6).map((m: any) => {
                         let portalName = (m.portal || m.source || 'Guia Gay São Paulo').trim();
-                        if (portalName.toLowerCase().includes('guia gay') && !portalName.toLowerCase().includes('brasília') && !portalName.toLowerCase().includes('brasilia')) {
+                        if (portalName.toLowerCase().includes('guia gay') ) {
                             portalName = 'Guia Gay São Paulo';
                         }
 

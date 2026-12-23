@@ -16,7 +16,7 @@ export function AdminVoucherTab() {
     discountType: 'bar',
     seoTitle: 'Voucher | Hunter Club',
     seoDescription: 'Garanta seu voucher especial no Hunter Club.',
-    seoKeywords: 'voucher, desconto, upgrade club',
+    seoKeywords: 'voucher, desconto, hunter club',
     seoImage: '',
     ogTitle: '',
     ogDescription: ''

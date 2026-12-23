@@ -49,11 +49,7 @@ const DRIVE_FOLDERS = [
 ];
 
 const LEGACY_PROJECT_MARKERS = [
-  'clubesoho',
-  'clube-soho',
-  'rgbarclub',
-  'upgradeclub',
-  'upgrade-club',
+          'upgrade-club',
   'themans',
   'rhinos',
   '/products/',

@@ -17,10 +17,8 @@ function isLegacyUpgradeRules(rawBlocks: any[]): boolean {
   if (!Array.isArray(rawBlocks) || rawBlocks.length === 0) return true;
   const joined = rawBlocks.map((b) => `${b?.title || ''} ${b?.content || ''}`).join(' ').toLowerCase();
   return (
-    joined.includes('upgrade club') ||
     joined.includes('upgrade boys') ||
     joined.includes('hunter club') ||
-    joined.includes('brasília') ||
     joined.includes('400m²')
   );
 }
@@ -163,7 +161,7 @@ export function Rules() {
       {/* Cor única rosa padrão Hunter Club (#F50080) para ícones */}
       <svg width="0" height="0" className="absolute pointer-events-none opacity-0" aria-hidden="true">
         <defs>
-          <linearGradient id="rg-rules-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="hunter-" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#F50080" />
             <stop offset="100%" stopColor="#F50080" />
           </linearGradient>
@@ -206,7 +204,7 @@ export function Rules() {
                     <IconComponent
                       className="w-7 h-7 md:w-9 md:h-9"
                       weight="duotone"
-                      style={{ fill: 'url(#rg-rules-icon-grad)' }}
+                      style={{ fill: 'url(#hunter-)' }}
                     />
                   </div>
                   <h2 className="font-alfa font-normal text-xl md:text-2xl text-white uppercase leading-snug tracking-wide">

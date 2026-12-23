@@ -1,7 +1,7 @@
 export const TRIAL_LIMIT_SECONDS = 5 * 60; // 5 minutos
 export const CONTRACT_WHATSAPP_NUMBER = "5511980295452";
 export const TRIAL_OWNERS = ["adino", "wagner"] as const;
-export const TRIAL_BLOCKED_EVENT = "soho-trial-blocked-write";
+export const TRIAL_BLOCKED_EVENT = "hunter-trial-blocked-write";
 export const TRIAL_READONLY_ERROR_CODE = "TRIAL_READONLY_BLOCKED";
 
 export function normalizeTrialKey(val?: string | null): string {

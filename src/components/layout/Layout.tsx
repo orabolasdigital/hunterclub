@@ -126,15 +126,15 @@ export function Layout({ children }: LayoutProps) {
       {/* Defs SVG globais para ícones na cor única rosa padrão Hunter Club (#F50080) */}
       <svg width="0" height="0" aria-hidden="true" className="absolute pointer-events-none opacity-0 overflow-hidden">
         <defs>
-          <linearGradient id="rg-global-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="hunter-" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#F50080" />
             <stop offset="100%" stopColor="#F50080" />
           </linearGradient>
-          <linearGradient id="rg-global-icon-grad-24" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">
+          <linearGradient id="hunter-" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24">
             <stop offset="0%" stopColor="#F50080" />
             <stop offset="100%" stopColor="#F50080" />
           </linearGradient>
-          <linearGradient id="rg-global-icon-grad-256" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="256" y2="256">
+          <linearGradient id="hunter-" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="256" y2="256">
             <stop offset="0%" stopColor="#F50080" />
             <stop offset="100%" stopColor="#F50080" />
           </linearGradient>

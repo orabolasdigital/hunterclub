@@ -39,7 +39,7 @@ Documento de referência técnica e visual do Design System atual do **Hunter Cl
 ### Cores Semânticas & Programação (Eventos HOTBAR)
 | Token | CSS Variable | Hex | Significado |
 |---|---|---|---|
-| Success | `--color-rg-success` | `#22C55E` | Confirmações, status ativo, WhatsApp (`#25D366`) |
+| Success | `--color-hunter-success` | `#22C55E` | Confirmações, status ativo, WhatsApp (`#25D366`) |
 | Warning / Amber | `--hotbar-naked` | `#EAB308` | HOTBAR NAKED (Sexta) / alertas |
 | Danger / Error | — | `#EF4444` | Erros, exclusões, caixa fechado |
 | HOTBAR Climax (Quinta) | `--hotbar-climax` | `#A855F7` | Lilás elétrico |

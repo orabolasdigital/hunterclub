@@ -447,7 +447,6 @@ export function resolveStoreProductImage(p: any): string {
 
 export function belongsToStoreGroup(p: any): boolean {
   if (!p) return false;
-  if (String(p.id || '').startsWith('soho_loja_')) return false;
   const groups = String(p.grupo || '')
     .split(',')
     .map((g) => g.trim().toLowerCase());
@@ -546,7 +545,6 @@ export async function seedStoreExampleProductsIfNeeded(): Promise<boolean> {
         (d) =>
           d.id !== '_schema_init' &&
           d.id !== '_init' &&
-          !d.id.startsWith('soho_loja_') &&
           !d.data()?.deletedPlaceholder &&
           Boolean(d.data()?.nome)
       );

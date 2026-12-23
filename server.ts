@@ -1,6 +1,6 @@
 // --- INLINED MEMBRO OURO SERVICE ---
 /**
- * Regra Mensal "Membro Ouro" - Clube Soho
+ * Regra Mensal "Membro Ouro" - Hunter Club
  * 
  * Regra de Negócio:
  * - Analisa os últimos 90 dias de fechamentos (comandas pagas + compras online).
@@ -41,59 +41,24 @@ export function isBlacklistedOrStaff(contact: { nome?: string; email?: string; w
   const emailLower = (contact.email || '').toLowerCase().trim();
   const phoneClean = (contact.whatsapp || '').replace(/\D/g, '');
 
-  // Bloqueio de donos / barman / suporte administrativo
+  // Bloqueio de suporte / contas administrativas
   const blockedNames = [
-    'anderson alberto gomes',
-    'anderson gomes',
-    'anderson a gomes',
-    'marcelo dogao',
-    'marcelo',
     'suporte',
     'admin',
-    'administrador',
-    'victor la motta',
-    'victor lamotta',
-    'eidi',
-    'eidi san'
+    'administrador'
   ];
 
   for (const bn of blockedNames) {
-    if (nomeLower === bn || nomeLower.includes('anderson gomes') || nomeLower.includes('marcelo dogao') || (nomeLower.includes('victor') && nomeLower.includes('motta')) || nomeLower === 'eidi' || nomeLower.includes('eidi san')) {
+    if (nomeLower === bn) {
       return true;
     }
   }
 
   const blockedEmails = [
-    'andergomessp@gmail.com',
-    'andersogmesx@gmail.com',
-    'rgbarclub@gmail.com',
-    'rgbarclub33@gmail.com',
-    'rgbarclubleathers@gmail.com',
-    'vip@upgradeclub.com.br',
-    'victorlamotta@hotmail.com',
-    'simplyeidi@yahoo.com',
-    'simplyeidi@gmail.com',
-    'marcos@multimaxmkt.com.br'
+    'hunterclubsp@gmail.com'
   ];
 
   if (emailLower && blockedEmails.some(be => emailLower.includes(be))) {
-    return true;
-  }
-
-  const blockedPhones = [
-    '11933145051',
-    '5511933145051',
-    '933145051',
-    '11988675200',
-    '5511988675200',
-    '988675200',
-    '11983353793',
-    '13992000505',
-    '5511983353793',
-    '5513992000505'
-  ];
-
-  if (phoneClean && blockedPhones.some(bp => phoneClean.endsWith(bp.slice(-8)))) {
     return true;
   }
 
@@ -122,7 +87,7 @@ export async function calculateTop10MembroOuro90Days(db: any, referenceDate?: Da
     }
     if (email) {
       const cleanEmail = String(email).trim().toLowerCase();
-      if (cleanEmail.includes('@') && !cleanEmail.includes('rgbarclub')) return `email_${cleanEmail}`;
+      if (cleanEmail.includes('@') && !cleanEmail.includes('hunterclubsp@gmail.com')) return `email_${cleanEmail}`;
     }
     if (nome) {
       const cleanNome = String(nome).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -184,7 +149,7 @@ export async function calculateTop10MembroOuro90Days(db: any, referenceDate?: Da
     stat.totalIngressos += ingressoValor;
     stat.faturamentoTotal += totalGasto;
     stat.visitas += 1;
-    if (!stat.email && email && !email.includes('rgbarclub')) stat.email = email;
+    if (!stat.email && email && !email.includes('hunterclubsp@gmail.com')) stat.email = email;
     if (!stat.whatsapp && wpp) stat.whatsapp = wpp;
     if (!stat.cpf && cpf) stat.cpf = cpf;
   }
@@ -230,7 +195,7 @@ export async function calculateTop10MembroOuro90Days(db: any, referenceDate?: Da
     stat.totalIngressos += valor;
     stat.faturamentoTotal += valor;
     stat.visitas += 1;
-    if (!stat.email && email && !email.includes('rgbarclub')) stat.email = email;
+    if (!stat.email && email && !email.includes('hunterclubsp@gmail.com')) stat.email = email;
     if (!stat.whatsapp && wpp) stat.whatsapp = wpp;
     if (!stat.cpf && cpf) stat.cpf = cpf;
   }
@@ -281,7 +246,7 @@ export function generateVipHtmlEmail(cliente: MembroOuroCliente, eventoDataBR: s
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Você é Membro Ouro Clube Soho!</title>
+  <title>Você é Membro Ouro Hunter Club!</title>
   <style>
     body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #0b0b0f; color: #ffffff; margin: 0; padding: 20px; }
     .container { max-width: 600px; margin: 0 auto; background: linear-gradient(180deg, #181524 0%, #0d0c14 100%); border: 1px solid #d4af37; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2); }
@@ -299,14 +264,14 @@ export function generateVipHtmlEmail(cliente: MembroOuroCliente, eventoDataBR: s
 <body>
   <div class="container">
     <div class="header">
-      <h1>★ CLUBE SOHO • MEMBRO OURO ★</h1>
+      <h1>★ HUNTER CLUB • MEMBRO OURO ★</h1>
     </div>
     <div class="content">
       <div style="text-align: center;">
         <span class="gold-badge">Top 10 Melhores Clientes • Últimos 90 Dias</span>
       </div>
       <h2 style="color: #f6e27a; margin-top: 0;">Parabéns, ${primeiroNome}!</h2>
-      <p>Graças à sua presença constante e destaque como um dos nossos clientes mais valiosos nos últimos 90 dias, você conquistou oficialmente o título de <strong>MEMBRO OURO</strong> do Clube Soho este mês!</p>
+      <p>Graças à sua presença constante e destaque como um dos nossos clientes mais valiosos nos últimos 90 dias, você conquistou oficialmente o título de <strong>MEMBRO OURO</strong> do Hunter Club este mês!</p>
       
       <p>Como reconhecimento pela sua fidelidade, você ganhou um <strong>Ingresso VIP Cortesia</strong> exclusivo com reserva garantida:</p>
 
@@ -330,11 +295,11 @@ export function generateVipHtmlEmail(cliente: MembroOuroCliente, eventoDataBR: s
       </p>
 
       <div style="text-align: center; margin-top: 30px;">
-        <a href="https://clubesoho.com.br" class="btn">Acessar Clube & Ver Programação</a>
+        <a href="https://hunterclub.vercel.app" class="btn">Acessar Clube & Ver Programação</a>
       </div>
     </div>
     <div class="footer">
-      Clube Soho • Brasília, DF<br>
+      Hunter Club • São Paulo, SP<br>
       Este é um convite VIP pessoal e intransferível.
     </div>
   </div>
@@ -478,7 +443,7 @@ export async function executeMembroOuroMonthlyRule(
     let emailStatus = 'no_email';
     if (cliente.email && cliente.email.includes('@')) {
       try {
-        const subject = `⭐ Parabéns! Você é Membro Ouro Clube Soho • Seu VIP do último sábado está garantido!`;
+        const subject = `⭐ Parabéns! Você é Membro Ouro Hunter Club • Seu VIP do último sábado está garantido!`;
         const html = generateVipHtmlEmail(cliente, eventDateBR, eventoNome, voucherCode);
         const qId = await queueEmailFn(db, cliente.email, subject, html, {
           flowId: 'membro_ouro_mensal',
@@ -622,82 +587,10 @@ const getMPConfigAsync = async (db: any) => {
 const app = express();
 app.use(compression());
 
-// MAPEAMENTO DE REDIRECIONAMENTOS 301 — LINKS ANTIGOS DOS POSTS PARA OS NOVOS LINKS DO PROJETO
-const legacyRedirectsMap: Record<string, string> = {
-  // 1. trocatrocadecuecas
-  "trocatrocadecuecas": "/guias/codigo-das-cuecas-rg-bar-club-fetiche-stank-room",
+// MAPEAMENTO DE REDIRECIONAMENTOS 301 — LINKS DE GUIAS DO HUNTER CLUB
+const legacyRedirectsMap: Record<string, string> = {};
 
-  // 2. codigohankydorgbar
-  "codigohankydorgbar": "/guias/codigo-hanky-linguagem-secreta-rgbarclub-fetiche-cruising",
-
-  // 3. grupos-de-whatsapp-do-brasil
-  "grupos-de-whatsapp-do-brasil": "/guias/grupos-whatsapp-fetiches-rg-bar-club-sp",
-
-  // 4. scat-raw-o-que-você-precisa-saber
-  "scat-raw-o-que-você-precisa-saber": "/guias/scat-raw-rg-bar-club-fetiche-escatologico-sao-paulo",
-  "scat-raw-o-que-voc%c3%aa-precisa-saber": "/guias/scat-raw-rg-bar-club-fetiche-escatologico-sao-paulo",
-  "scat-raw-o-que-voc%C3%AA-precisa-saber": "/guias/scat-raw-rg-bar-club-fetiche-escatologico-sao-paulo",
-  "scat-raw-o-que-voce-precisa-saber": "/guias/scat-raw-rg-bar-club-fetiche-escatologico-sao-paulo",
-
-  // 5. aluguel-de-toys-e-acessórios-no-rg
-  "aluguel-de-toys-e-acessórios-no-rg": "/guias/aluguel-brinquedos-eroticos-acessorios-fetiche-rg-bar-club-sp",
-  "aluguel-de-toys-e-acess%c3%b3rios-no-rg": "/guias/aluguel-brinquedos-eroticos-acessorios-fetiche-rg-bar-club-sp",
-  "aluguel-de-toys-e-acess%C3%B3rios-no-rg": "/guias/aluguel-brinquedos-eroticos-acessorios-fetiche-rg-bar-club-sp",
-  "aluguel-de-toys-e-acessorios-no-rg": "/guias/aluguel-brinquedos-eroticos-acessorios-fetiche-rg-bar-club-sp",
-
-  // 6. benefícios-membros-do-rg-bar-club
-  "benefícios-membros-do-rg-bar-club": "/guias/beneficios-membros-rg-bar-club-sp",
-  "benef%c3%adcios-membros-do-rg-bar-club": "/guias/beneficios-membros-rg-bar-club-sp",
-  "benef%C3%ADcios-membros-do-rg-bar-club": "/guias/beneficios-membros-rg-bar-club-sp",
-  "beneficios-membros-do-rg-bar-club": "/guias/beneficios-membros-rg-bar-club-sp",
-
-  // 7. sabado-rgbarclub
-  "sabado-rgbarclub": "/guias/festas-fetiche-sabado-rg-bar-club-sao-paulo",
-
-  // 8. sextas-rgbarclub
-  "sextas-rgbarclub": "/guias/sextas-fetiche-cruising-rg-bar-club-sp",
-
-  // 9. semana-rgbarclub
-  "semana-rgbarclub": "/guias/eventos-semanais-rg-bar-club-fetiche-cruising-sp",
-
-  // 10. blindbottomrgbarclub
-  "blindbottomrgbarclub": "/guias/blind-bottom-rg-bar-club-experiencia-sensorial-fetiche-sp",
-
-  // 11. como-funciona-o-rg-bar-club-o-guia-completo-para-sua-primeira-experiência
-  "como-funciona-o-rg-bar-club-o-guia-completo-para-sua-primeira-experiência": "/guias/rg-bar-club-guia-primeira-vez-fetiche-cruising-naturismo-sp",
-  "como-funciona-o-rg-bar-club-o-guia-completo-para-sua-primeira-experi%c3%aancia": "/guias/rg-bar-club-guia-primeira-vez-fetiche-cruising-naturismo-sp",
-  "como-funciona-o-rg-bar-club-o-guia-completo-para-sua-primeira-experi%C3%AAncia": "/guias/rg-bar-club-guia-primeira-vez-fetiche-cruising-naturismo-sp",
-  "como-funciona-o-rg-bar-club-o-guia-completo-para-sua-primeira-experiencia": "/guias/rg-bar-club-guia-primeira-vez-fetiche-cruising-naturismo-sp",
-
-  // 12. melhoresdiasnorgbarclub
-  "melhoresdiasnorgbarclub": "/guias/melhores-dias-horarios-rgbarclub-sp",
-
-  // 13. o-público-do-rg-bar-club-diversidade-e-fraternidade
-  "o-público-do-rg-bar-club-diversidade-e-fraternidade": "/guias/rg-bar-club-publico-diversidade-fetiche-cruising-sp",
-  "o-p%c3%babilico-do-rg-bar-club-diversidade-e-fraternidade": "/guias/rg-bar-club-publico-diversidade-fetiche-cruising-sp",
-  "o-p%C3%BAblico-do-rg-bar-club-diversidade-e-fraternidade": "/guias/rg-bar-club-publico-diversidade-fetiche-cruising-sp",
-  "o-publico-do-rg-bar-club-diversidade-e-fraternidade": "/guias/rg-bar-club-publico-diversidade-fetiche-cruising-sp",
-
-  // 14. o-universo-do-fetiche-e-bdsm-para-o-público-gay-em-são-paulo
-  "o-universo-do-fetiche-e-bdsm-para-o-público-gay-em-são-paulo": "/guias/rg-bar-club-fetiche-bdsm-cruising-gay-sao-paulo",
-  "o-universo-do-fetiche-e-bdsm-para-o-p%c3%babilico-gay-em-s%c3%a3o-paulo": "/guias/rg-bar-club-fetiche-bdsm-cruising-gay-sao-paulo",
-  "o-universo-do-fetiche-e-bdsm-para-o-p%C3%BAblico-gay-em-s%C3%A3o-paulo": "/guias/rg-bar-club-fetiche-bdsm-cruising-gay-sao-paulo",
-  "o-universo-do-fetiche-e-bdsm-para-o-publico-gay-em-sao-paulo": "/guias/rg-bar-club-fetiche-bdsm-cruising-gay-sao-paulo",
-
-  // 15. comparação-entre-fetiches-no-mundo-heterossexual-liberal-e-no-mundo-lgbtqiapn
-  "comparação-entre-fetiches-no-mundo-heterossexual-liberal-e-no-mundo-lgbtqiapn": "/guias/fetiches-comunidade-gay-rg-bar-club-sao-paulo",
-  "compara%c3%a7%c3%a3o-entre-fetiches-no-mundo-heterossexual-liberal-e-no-mundo-lgbtqiapn": "/guias/fetiches-comunidade-gay-rg-bar-club-sao-paulo",
-  "compara%C3%A7%C3%A3o-entre-fetiches-no-mundo-heterossexual-liberal-e-no-mundo-lgbtqiapn": "/guias/fetiches-comunidade-gay-rg-bar-club-sao-paulo",
-  "comparacao-entre-fetiches-no-mundo-heterossexual-liberal-e-no-mundo-lgbtqiapn": "/guias/fetiches-comunidade-gay-rg-bar-club-sao-paulo",
-
-  // 16. o-que-é-fetiche-origem-ramificações-e-relação-com-o-mundo-bdsm
-  "o-que-é-fetiche-origem-ramificações-e-relação-com-o-mundo-bdsm": "/guias/fetiche-bdsm-tipos-exploracao-rg-bar-club",
-  "o-que-%c3%a9-fetiche-origem-ramifica%c3%a7%c3%b5es-e-rela%c3%a7%a3o-com-o-mundo-bdsm": "/guias/fetiche-bdsm-tipos-exploracao-rg-bar-club",
-  "o-que-%C3%A9-fetiche-origem-ramifica%C3%A7%C3%B5es-e-rela%C3%A7%C3%A3o-com-o-mundo-bdsm": "/guias/fetiche-bdsm-tipos-exploracao-rg-bar-club",
-  "o-que-e-fetiche-origem-ramificacoes-e-relacao-com-o-mundo-bdsm": "/guias/fetiche-bdsm-tipos-exploracao-rg-bar-club"
-};
-
-app.get(["/rgbarclub/post/:slug", "/post/:slug"], (req, res) => {
+app.get(["/post/:slug"], (req, res) => {
   const slug = req.params.slug;
   if (!slug) {
     return res.redirect(301, "/guias");
@@ -824,10 +717,10 @@ app.get("/api/fix-config", async (req, res) => {
       let needsUpdate = false;
       const updates: any = {};
 
-      const OFFICIAL_HORIZONTAL_WHITE_LOGO = 'https://static.wixstatic.com/media/02c8e0_8339ee70c1ac42998413ce3e243ac3fb~mv2.png';
-      const OFFICIAL_SQUARE_COLOR_LOGO = 'https://static.wixstatic.com/media/02c8e0_5ae9bb780eba446bb4f91e6dcd1f550b~mv2.png';
+      const OFFICIAL_HORIZONTAL_WHITE_LOGO = 'https://static.wixstatic.com/media/02c8e0_5a69e40ec89b4fb29f461a805a94c9fd~mv2.png';
+      const OFFICIAL_SQUARE_COLOR_LOGO = 'https://static.wixstatic.com/media/02c8e0_7ae8a28604d34f2b81feaa6e7cbb19ab~mv2.png';
 
-      const isLegacy = (val: any) => !val || String(val).includes('wixstatic.com/media/02c8e0_c9') || String(val).includes('@rgbarclub-geral-logo');
+      const isLegacy = (val: any) => !val || String(val).includes('02c8e0_8339ee70') || String(val).includes('02c8e0_5ae9bb78');
 
       if (isLegacy(homeData.logo)) {
         updates.logo = OFFICIAL_HORIZONTAL_WHITE_LOGO;
@@ -895,22 +788,7 @@ app.get("/api/fix-config", async (req, res) => {
         }
       }
 
-      // Check team
-      if (sobreData.team && Array.isArray(sobreData.team)) {
-        const newTeam = sobreData.team.map((member: any) => {
-          let updatedImage = member.image;
-          if (!member.image || member.image.includes('wixstatic.com')) {
-            if (member.name.includes('ANDER')) updatedImage = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
-            else if (member.name.includes('MARCELO') || member.name.includes('DOGÃO')) updatedImage = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
-            else if (member.name.includes('RICK')) updatedImage = 'https://static.wixstatic.com/media/02c8e0_69764b0a2b7a431c880d6ed9dabf3a8f~mv2.jpg';
-          }
-          return { ...member, image: updatedImage };
-        });
-        if (JSON.stringify(newTeam) !== JSON.stringify(sobreData.team)) {
-          updates.team = newTeam;
-          needsUpdate = true;
-        }
-      }
+      // Equipe gerenciada exclusivamente pelo painel do Hunter Club
 
       if (needsUpdate) {
         await sobreRef.update(updates);
@@ -2866,11 +2744,6 @@ const OFFICIAL_ADMIN_ACCOUNTS = [
 const isBlockedLegacyAdmin = (value?: string) => {
   const norm = normalizeAdminIdentifier(value);
   return (
-    norm.includes("sergio") ||
-    norm.includes("evaldo") ||
-    norm.includes("anderson") ||
-    norm.includes("marcelo") ||
-    norm.includes("rodrigo") ||
     norm.includes("freela") ||
     norm.includes("frila") ||
     norm === "recepcao" ||
@@ -3007,7 +2880,7 @@ app.post("/api/admin/login", async (req, res) => {
 });
 
 app.all(["/api/admin/list-public-users", "/api/admin/public-users"], async (_req, res) => {
-  // Painel de Controle sincronizado com os 3 perfis oficiais (Suporte, Sérgio e Evaldo)
+  // Painel de Controle sincronizado com os perfis oficiais do Hunter Club (Suporte, Ádino e Wagner)
   const officialPublicUsers = OFFICIAL_ADMIN_ACCOUNTS.map((acc) => ({
     id: acc.id,
     name: acc.name,
@@ -3775,24 +3648,7 @@ app.post("/api/admin/scrape-guides", async (req, res) => {
     const admin = await getFirebaseAdmin();
     const db = await getFirestoreDB(admin);
 
-    const urls = [
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/trocatrocadecuecas",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/codigohankydorgbar",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/grupos-de-whatsapp-do-brasil",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/scat-raw-o-que-voc%C3%AA-precisa-saber",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/aluguel-de-toys-e-acess%C3%B3rios-no-rg",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/benef%C3%ADcios-membros-do-rg-bar-club",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/sabado-rgbarclub",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/sextas-rgbarclub",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/semana-rgbarclub",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/blindbottomrgbarclub",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/como-funciona-o-rg-bar-club-o-guia-completo-para-sua-primeira-experi%C3%AAncia",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/melhoresdiasnorgbarclub",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/o-p%C3%BAblico-do-rg-bar-club-diversidade-e-fraternidade",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/o-universo-do-fetiche-e-bdsm-para-o-p%C3%BAblico-gay-em-s%C3%A3o-paulo",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/compara%C3%A7%C3%A3o-entre-fetiches-no-mundo-heterossexual-liberal-e-no-mundo-lgbtqiapn",
-      "https://orabolasdigital.wixsite.com/rgbarclub/post/o-que-%C3%A9-fetiche-origem-ramifica%C3%A7%C3%B5es-e-rela%C3%A7%C3%A3o-com-o-mundo-bdsm"
-    ];
+    const urls: string[] = [];
 
     // Delete existing
     const snapshot = await db.collection("guides").get();
@@ -4207,19 +4063,19 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
     const admin = await getFirebaseAdmin();
     const db = await getFirestoreDB(admin);
 
-    // Mapeamento oficial dos 24 fluxos de e-mail do Clube Soho
+    // Mapeamento oficial dos 24 fluxos de e-mail do Hunter Club
     const defaultFlowTemplates: Record<string, { subject: string; body: (d: any) => string }> = {
-      // 1. Notificações Administrativas (Clube + CC Anderson)
+      // 1. Notificações Administrativas (Hunter Club)
       n_ingresso: {
         subject: "[ADMIN] NOVO INGRESSO COMPRADO! - {evento}",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">NOVO INGRESSO COMPRADO!</h3>
+          <h3 style="color:#F50080;margin-top:0;">NOVO INGRESSO COMPRADO!</h3>
           <p>Um novo ingresso antecipado foi comprado e aprovado com sucesso.</p>
           <ul style="background:#111;padding:15px 25px;border-radius:6px;list-style:none;line-height:1.8;">
             <li><strong>Cliente:</strong> ${d.nome || ''} ${d.sobrenome || ''}</li>
             <li><strong>E-mail:</strong> ${d.email || ''}</li>
             <li><strong>WhatsApp:</strong> ${d.whatsapp || d.telefone || ''}</li>
-            <li><strong>Código do Ingresso:</strong> <span style="color:#d10a0a;font-family:monospace;">${d.codigo || d.codigoIngresso || ''}</span></li>
+            <li><strong>Código do Ingresso:</strong> <span style="color:#F50080;font-family:monospace;">${d.codigo || d.codigoIngresso || ''}</span></li>
             <li><strong>Evento:</strong> ${d.evento || d.eventoNome || ''}</li>
             <li><strong>Data do Evento:</strong> ${d.data || ''}</li>
             <li><strong>Valor:</strong> R$ ${(Number(d.valor || d.totalAmount || 0)).toFixed(2).replace('.', ',')}</li>
@@ -4231,7 +4087,7 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
       n_agendamento: {
         subject: "[ADMIN] NOVO AGENDAMENTO! - {servico}",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">NOVO AGENDAMENTO RECEBIDO!</h3>
+          <h3 style="color:#F50080;margin-top:0;">NOVO AGENDAMENTO RECEBIDO!</h3>
           <p>Uma nova solicitação de agendamento foi enviada pelo site.</p>
           <ul style="background:#111;padding:15px 25px;border-radius:6px;list-style:none;line-height:1.8;">
             <li><strong>Solicitante:</strong> ${d.nome || ''} ${d.sobrenome || ''}</li>
@@ -4248,7 +4104,7 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
       n_whatsapp: {
         subject: "[ADMIN] NOVO WHATSAPP! - {assunto}",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">NOVO FORMULÁRIO DE WHATSAPP!</h3>
+          <h3 style="color:#F50080;margin-top:0;">NOVO FORMULÁRIO DE WHATSAPP!</h3>
           <p>O pop-up de WhatsApp foi preenchido por um visitante do site.</p>
           <ul style="background:#111;padding:15px 25px;border-radius:6px;list-style:none;line-height:1.8;">
             <li><strong>Nome:</strong> ${d.nome || ''}</li>
@@ -4264,27 +4120,27 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
 
       // 2. Aba Eventos
       ev_interesse: {
-        subject: "[Clube Soho] Não perca seu lugar no evento {evento}!",
+        subject: "[Hunter Club] Não perca seu lugar no evento {evento}!",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Interesse no Evento: ${d.evento || ''}</h3>
+          <h3 style="color:#F50080;margin-top:0;">Interesse no Evento: ${d.evento || ''}</h3>
           <p>Olá <strong>${d.nome || 'Cliente'}</strong>,</p>
-          <p>Notamos que você iniciou o processo de compra para o evento <strong>${d.evento || ''}</strong> no Clube Soho.</p>
+          <p>Notamos que você iniciou o processo de compra para o evento <strong>${d.evento || ''}</strong> no Hunter Club.</p>
           <p>Esse evento está despertando grande interesse e os ingressos antecipados oferecem desconto especial e entrada facilitada!</p>
           ${d.descricao ? `<p style="font-style:italic;color:#aaa;">"${d.descricao}"</p>` : ''}
           <p>Data: <strong>${d.data || ''}</strong> às <strong>${d.horario || '22:00'}</strong></p>
           <p style="margin-top:25px;text-align:center;">
-            <a href="${d.link || 'https://clubesoho.com.br/agenda'}" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Garantir Ingresso Antecipado</a>
+            <a href="${d.link || 'https://hunterclub.vercel.app/agenda'}" style="background:#F50080;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Garantir Ingresso Antecipado</a>
           </p>
         `
       },
       ev_aprovada: {
-        subject: "[Clube Soho] INGRESSO COMPRADO | {evento}",
+        subject: "[Hunter Club] INGRESSO COMPRADO | {evento}",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Seu Ingresso foi Confirmado!</h3>
+          <h3 style="color:#F50080;margin-top:0;">Seu Ingresso foi Confirmado!</h3>
           <p>Olá <strong>${d.nome || ''} ${d.sobrenome || ''}</strong>,</p>
           <p>Seu pagamento para o evento <strong>${d.evento || ''}</strong> foi confirmado com sucesso!</p>
-          <div style="background:#111;border-left:4px solid #d10a0a;padding:15px;margin:20px 0;border-radius:0 6px 6px 0;">
-            <p style="margin:0 0 8px 0;"><strong>Código do Ingresso/Voucher:</strong> <span style="font-family:monospace;color:#d10a0a;font-weight:bold;font-size:16px;">${d.codigo || d.codigoIngresso || ''}</span></p>
+          <div style="background:#111;border-left:4px solid #F50080;padding:15px;margin:20px 0;border-radius:0 6px 6px 0;">
+            <p style="margin:0 0 8px 0;"><strong>Código do Ingresso/Voucher:</strong> <span style="font-family:monospace;color:#F50080;font-weight:bold;font-size:16px;">${d.codigo || d.codigoIngresso || ''}</span></p>
             <p style="margin:0 0 8px 0;"><strong>Evento:</strong> ${d.evento || ''}</p>
             <p style="margin:0 0 8px 0;"><strong>Data e Horário:</strong> ${d.data || ''} às ${d.horario || '22:00'}</p>
             <p style="margin:0;"><strong>Valor Pago:</strong> R$ ${(Number(d.valor || d.totalAmount || 0)).toFixed(2).replace('.', ',')}</p>
@@ -4300,20 +4156,20 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
         `
       },
       ev_abertura: {
-        subject: "[Clube Soho] O Clube Soho abre em 1 hora! Prepare-se para {evento}",
+        subject: "[Hunter Club] O Hunter Club abre em 1 hora! Prepare-se para {evento}",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">O RG abre em 1 hora. Já pode ir se preparando...</h3>
+          <h3 style="color:#F50080;margin-top:0;">O RG abre em 1 hora. Já pode ir se preparando...</h3>
           <p>Olá <strong>${d.nome || 'Cliente'}</strong>,</p>
           <p>Falta apenas 1 hora para a abertura das portas para o evento <strong>${d.evento || ''}</strong>!</p>
           ${d.descricao ? `<p style="color:#aaa;background:#111;padding:12px;border-radius:4px;">${d.descricao}</p>` : ''}
-          <p>Endereço: <strong>SCS Qd 5, Bloco A, Loja 18 (Subsolo) • Asa Sul, Brasília/DF</strong> (Setor Comercial Sul — Asa Sul).</p>
+          <p>Endereço: <strong>Avenida São João, 1570 — Loja 05 • Santa Cecília, São Paulo/SP</strong> (próximo ao metrô Santa Cecília).</p>
           <p>Temos armários individuais e chapelaria à disposição para seu conforto.</p>
         `
       },
       ev_mudanca: {
-        subject: "[Clube Soho] AVISO IMPORTANTE: Mudança no evento {evento}",
+        subject: "[Hunter Club] AVISO IMPORTANTE: Mudança no evento {evento}",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Atualização Relevante no Evento</h3>
+          <h3 style="color:#F50080;margin-top:0;">Atualização Relevante no Evento</h3>
           <p>Olá <strong>${d.nome || 'Cliente'}</strong>,</p>
           <p>Informamos uma alteração operacional importante sobre o evento <strong>${d.evento || ''}</strong>:</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
@@ -4321,27 +4177,27 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
             <p style="color:#22c55e;margin:0 0 8px 0;"><strong>Nova Informação:</strong> ${d.info_nova || d.data || ''}</p>
             <p style="margin:0;"><strong>Data / Horário Atualizado:</strong> ${d.data || ''} às ${d.horario || ''}</p>
           </div>
-          <p>Acesse o link atualizado: <a href="${d.link || 'https://clubesoho.com.br/agenda'}" style="color:#d10a0a;">Ver Evento no Site</a></p>
+          <p>Acesse o link atualizado: <a href="${d.link || 'https://hunterclub.vercel.app/agenda'}" style="color:#F50080;">Ver Evento no Site</a></p>
         `
       },
       ev_avaliacao: {
-        subject: "[Clube Soho] Como foi sua experiência no evento {evento}?",
+        subject: "[Hunter Club] Como foi sua experiência no evento {evento}?",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Obrigado pela sua presença!</h3>
+          <h3 style="color:#F50080;margin-top:0;">Obrigado pela sua presença!</h3>
           <p>Olá <strong>${d.nome || 'Cliente'}</strong>,</p>
-          <p>Foi um prazer receber você no evento <strong>${d.evento || 'Clube Soho'}</strong>!</p>
+          <p>Foi um prazer receber você no evento <strong>${d.evento || 'Hunter Club'}</strong>!</p>
           <p>Sua opinião é fundamental para aprimorarmos continuamente nossa infraestrutura, atendimento e eventos.</p>
           <p style="text-align:center;margin:25px 0;">
-            <a href="https://g.page/r/CbG9r7mR-3kQEBM/review" target="_blank" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Avaliar no Google Meu Negócio</a>
+            <a href="https://g.page/r/CbG9r7mR-3kQEBM/review" target="_blank" style="background:#F50080;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Avaliar no Google Meu Negócio</a>
           </p>
         `
       },
 
       // 3. Aba Agendamentos
       age_solicita: {
-        subject: "[Clube Soho] Solicitação de Agendamento Recebida - {servico}",
+        subject: "[Hunter Club] Solicitação de Agendamento Recebida - {servico}",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Solicitação de Agendamento Recebida</h3>
+          <h3 style="color:#F50080;margin-top:0;">Solicitação de Agendamento Recebida</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Recebemos sua solicitação para o serviço <strong>${d.servico || d.tipo || 'Agendamento'}</strong>.</p>
           <ul style="background:#111;padding:15px 25px;border-radius:6px;list-style:none;line-height:1.8;">
@@ -4355,54 +4211,54 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
         `
       },
       age_confirma: {
-        subject: "[Clube Soho] Confirmação de Agendamento - {servico}",
+        subject: "[Hunter Club] Confirmação de Agendamento - {servico}",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Seu Agendamento está Confirmado!</h3>
+          <h3 style="color:#F50080;margin-top:0;">Seu Agendamento está Confirmado!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
-          <p>Confirmamos seu agendamento de <strong>${d.servico || d.tipo || ''}</strong> no Clube Soho.</p>
-          <div style="background:#111;border-left:4px solid #d10a0a;padding:15px;margin:15px 0;">
+          <p>Confirmamos seu agendamento de <strong>${d.servico || d.tipo || ''}</strong> no Hunter Club.</p>
+          <div style="background:#111;border-left:4px solid #F50080;padding:15px;margin:15px 0;">
             <p style="margin:0 0 6px 0;"><strong>Serviço:</strong> ${d.servico || d.tipo || ''}</p>
             <p style="margin:0 0 6px 0;"><strong>Data:</strong> ${d.data || ''}</p>
             <p style="margin:0 0 6px 0;"><strong>Horário:</strong> ${d.horario || d.hora || ''}</p>
-            <p style="margin:0;"><strong>Endereço:</strong> Setor SCS Quadra 5, Bloco A, Loja 18, nº 34 (Subsolo), Asa Sul, Brasília/DF</p>
+            <p style="margin:0;"><strong>Endereço:</strong> Avenida São João, 1570 — Loja 05, Santa Cecília, São Paulo/SP</p>
           </div>
           ${d.orientacoes ? `<p style="color:#ccc;font-size:13px;"><strong>Orientações:</strong> ${d.orientacoes}</p>` : ''}
         `
       },
       age_avaliacao: {
-        subject: "[Clube Soho] Como foi seu atendimento de {servico}?",
+        subject: "[Hunter Club] Como foi seu atendimento de {servico}?",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Agradecemos sua visita!</h3>
+          <h3 style="color:#F50080;margin-top:0;">Agradecemos sua visita!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Esperamos que sua experiência com <strong>${d.servico || d.tipo || 'nosso serviço'}</strong> tenha sido impecável.</p>
           <p>Avalie nosso atendimento no Google para ajudar a comunidade:</p>
           <p style="text-align:center;margin:20px 0;">
-            <a href="https://g.page/r/CbG9r7mR-3kQEBM/review" target="_blank" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Avaliar Atendimento no Google</a>
+            <a href="https://g.page/r/CbG9r7mR-3kQEBM/review" target="_blank" style="background:#F50080;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Avaliar Atendimento no Google</a>
           </p>
         `
       },
 
       // 4. Aba Loja
       loj_abandono: {
-        subject: "[Clube Soho] Não perca seus itens da Loja Clube Soho!",
+        subject: "[Hunter Club] Não perca seus itens da Loja Hunter Club!",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Seu carrinho te espera!</h3>
+          <h3 style="color:#F50080;margin-top:0;">Seu carrinho te espera!</h3>
           <p>Olá <strong>${d.nome || 'Cliente'}</strong>,</p>
-          <p>Você iniciou a compra de <strong>${d.produto || 'produtos oficiais'}</strong> na Loja Clube Soho.</p>
+          <p>Você iniciou a compra de <strong>${d.produto || 'produtos oficiais'}</strong> na Loja Hunter Club.</p>
           <p>Nossas peças e acessórios são exclusivos e com estoque limitado. Conclua seu pedido para garantir os itens!</p>
           <p style="text-align:center;margin:25px 0;">
-            <a href="${d.link || 'https://clubesoho.com.br/loja'}" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Retornar à Compra</a>
+            <a href="${d.link || 'https://hunterclub.vercel.app/loja'}" style="background:#F50080;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Retornar à Compra</a>
           </p>
         `
       },
       loj_aprovada: {
-        subject: "[Clube Soho] Compra Aprovada na Loja Oficial! Pedido #{codigo}",
+        subject: "[Hunter Club] Compra Aprovada na Loja Oficial! Pedido #{codigo}",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Pagamento Confirmado na Loja Clube Soho!</h3>
+          <h3 style="color:#F50080;margin-top:0;">Pagamento Confirmado na Loja Hunter Club!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
-          <p>Sua compra na Loja Oficial Clube Soho foi aprovada com sucesso.</p>
+          <p>Sua compra na Loja Oficial Hunter Club foi aprovada com sucesso.</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
-            <p style="margin:0 0 6px 0;"><strong>Código do Pedido:</strong> <span style="color:#d10a0a;font-family:monospace;">#${d.codigo || d.orderId || ''}</span></p>
+            <p style="margin:0 0 6px 0;"><strong>Código do Pedido:</strong> <span style="color:#F50080;font-family:monospace;">#${d.codigo || d.orderId || ''}</span></p>
             <p style="margin:0 0 6px 0;"><strong>Itens:</strong> ${d.itens || d.produto || ''}</p>
             <p style="margin:0 0 6px 0;"><strong>Total:</strong> R$ ${(Number(d.total || d.valor || 0)).toFixed(2).replace('.', ',')}</p>
             <p style="margin:0 0 6px 0;"><strong>Forma de Pagamento:</strong> ${d.forma_pagamento || 'Mercado Pago'}</p>
@@ -4411,22 +4267,22 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
         `
       },
       loj_avaliacao: {
-        subject: "[Clube Soho] O que achou da sua compra na Loja Clube Soho?",
+        subject: "[Hunter Club] O que achou da sua compra na Loja Hunter Club?",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Sua compra foi entregue/retirada!</h3>
+          <h3 style="color:#F50080;margin-top:0;">Sua compra foi entregue/retirada!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
-          <p>Conte-nos o que achou da qualidade dos produtos e da sua experiência de compra no Clube Soho.</p>
+          <p>Conte-nos o que achou da qualidade dos produtos e da sua experiência de compra no Hunter Club.</p>
           <p style="text-align:center;margin:20px 0;">
-            <a href="https://g.page/r/CbG9r7mR-3kQEBM/review" target="_blank" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Avaliar Produtos</a>
+            <a href="https://g.page/r/CbG9r7mR-3kQEBM/review" target="_blank" style="background:#F50080;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Avaliar Produtos</a>
           </p>
         `
       },
 
       // 5. Aba Balcão (PDV)
       pdv_cadastro: {
-        subject: "[Clube Soho] Bem-vindo à Área de Membros do Clube Soho!",
+        subject: "[Hunter Club] Bem-vindo à Área de Membros do Hunter Club!",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Bem-vindo ao Clube Soho!</h3>
+          <h3 style="color:#F50080;margin-top:0;">Bem-vindo ao Hunter Club!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Seu cadastro foi realizado com sucesso em nosso balcão. Agora você é oficialmente um <strong>Membro RG</strong>!</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
@@ -4440,14 +4296,14 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
           </div>
           <p>Acesse o portal usando seu e-mail e CPF cadastrados.</p>
           <p style="text-align:center;margin:25px 0;">
-            <a href="https://clubesoho.com.br/membros" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Acessar Área de Membros</a>
+            <a href="https://hunterclub.vercel.app/membros" style="background:#F50080;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Acessar Área de Membros</a>
           </p>
         `
       },
       pdv_fechamento: {
-        subject: "[Clube Soho] Resumo do seu consumo - {evento}",
+        subject: "[Hunter Club] Resumo do seu consumo - {evento}",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Resumo da sua noite no Clube Soho</h3>
+          <h3 style="color:#F50080;margin-top:0;">Resumo da sua noite no Hunter Club</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Agradecemos sua visita! Abaixo segue o demonstrativo informativo da sua comanda referente ao evento <strong>${d.evento || ''}</strong>.</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
@@ -4455,15 +4311,15 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
             <p style="margin:0 0 6px 0;"><strong>Entrada / Saída:</strong> ${d.entrada || ''} às ${d.saida || ''}</p>
             <p style="margin:0 0 6px 0;"><strong>Consumo:</strong> ${d.itens || ''}</p>
             ${d.desconto ? `<p style="margin:0 0 6px 0;color:#22c55e;"><strong>Descontos/Vouchers:</strong> R$ ${(Number(d.desconto)).toFixed(2).replace('.', ',')}</p>` : ''}
-            <p style="margin:0 0 6px 0;"><strong>Total Final:</strong> <span style="color:#d10a0a;font-weight:bold;">R$ ${(Number(d.total || d.valorTotal || 0)).toFixed(2).replace('.', ',')}</span></p>
+            <p style="margin:0 0 6px 0;"><strong>Total Final:</strong> <span style="color:#F50080;font-weight:bold;">R$ ${(Number(d.total || d.valorTotal || 0)).toFixed(2).replace('.', ',')}</span></p>
             <p style="margin:0;"><strong>Forma(s) de Pagamento:</strong> ${d.forma_pagamento || ''}</p>
           </div>
         `
       },
       pdv_fatura: {
-        subject: "[Clube Soho] Fechamento de Caixa e Relatório Diário - {data}",
+        subject: "[Hunter Club] Fechamento de Caixa e Relatório Diário - {data}",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Relatório Oficial de Fechamento de Caixa</h3>
+          <h3 style="color:#F50080;margin-top:0;">Relatório Oficial de Fechamento de Caixa</h3>
           <p>Relatório administrativo gerado automaticamente no encerramento do turno.</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
             <p style="margin:0 0 6px 0;"><strong>Evento:</strong> ${d.evento || 'N/A'}</p>
@@ -4478,9 +4334,9 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
         `
       },
       pdv_estoque: {
-        subject: "[Clube Soho] Fechamento e Conferência de Estoque - {data}",
+        subject: "[Hunter Club] Fechamento e Conferência de Estoque - {data}",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Relatório de Conferência de Estoque</h3>
+          <h3 style="color:#F50080;margin-top:0;">Relatório de Conferência de Estoque</h3>
           <p>Relatório administrativo periódico de movimentação de produtos.</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
             <p style="margin:0 0 6px 0;"><strong>Data:</strong> ${d.data || new Date().toLocaleDateString('pt-BR')}</p>
@@ -4497,9 +4353,9 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
 
       // 6. Aba Membros
       mem_inscricao: {
-        subject: "[Clube Soho] Bem-vindo ao Clube! Conheça seus benefícios de Membro",
+        subject: "[Hunter Club] Bem-vindo ao Clube! Conheça seus benefícios de Membro",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Você agora faz parte da comunidade Clube Soho!</h3>
+          <h3 style="color:#F50080;margin-top:0;">Você agora faz parte da comunidade Hunter Club!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Seu cadastro de membro foi ativado com sucesso. Você tem acesso a:</p>
           <ul style="background:#111;padding:15px 25px;border-radius:6px;list-style:none;line-height:1.8;">
@@ -4509,47 +4365,47 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
             <li>🔐 <strong>Área de Membros:</strong> Acesso rápido via E-mail + CPF</li>
           </ul>
           <p style="text-align:center;margin:25px 0;">
-            <a href="https://clubesoho.com.br/membros" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Acessar Portal de Membros</a>
+            <a href="https://hunterclub.vercel.app/membros" style="background:#F50080;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;">Acessar Portal de Membros</a>
           </p>
         `
       },
       vou_cadastro: {
-        subject: "[Clube Soho] Seu Voucher de R$30 está liberado!",
+        subject: "[Hunter Club] Seu Voucher de R$30 está liberado!",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Seu Voucher de R$ 30,00 foi Gerado!</h3>
+          <h3 style="color:#F50080;margin-top:0;">Seu Voucher de R$ 30,00 foi Gerado!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Seu voucher de primeira visita foi emitido com sucesso! Apresente o código abaixo na entrada/caixa do clube.</p>
-          <div style="background:#111;border:1px solid #d10a0a;padding:20px;text-align:center;border-radius:8px;margin:20px 0;">
+          <div style="background:#111;border:1px solid #F50080;padding:20px;text-align:center;border-radius:8px;margin:20px 0;">
             <p style="margin:0 0 5px 0;font-size:12px;color:#aaa;text-transform:uppercase;">Código do seu Voucher</p>
-            <p style="margin:0;font-family:monospace;font-size:24px;color:#d10a0a;font-weight:bold;letter-spacing:2px;">${d.codigo || d.voucherCode || ''}</p>
+            <p style="margin:0;font-family:monospace;font-size:24px;color:#F50080;font-weight:bold;letter-spacing:2px;">${d.codigo || d.voucherCode || ''}</p>
             <p style="margin:10px 0 0 0;color:#22c55e;font-size:15px;font-weight:bold;">Crédito de R$ 30,00</p>
             <p style="margin:5px 0 0 0;color:#888;font-size:12px;">Válido até: <strong>${d.validade || '7 dias'}</strong></p>
           </div>
-          <p style="color:#d10a0a;font-weight:bold;text-align:center;">Você tem 7 dias para usar seu voucher no clube.</p>
+          <p style="color:#F50080;font-weight:bold;text-align:center;">Você tem 7 dias para usar seu voucher no clube.</p>
         `
       },
       vou_vence: {
-        subject: "[Clube Soho] ÚLTIMO DIA: Seu Voucher de R$30 vence hoje!",
+        subject: "[Hunter Club] ÚLTIMO DIA: Seu Voucher de R$30 vence hoje!",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Última oportunidade de usar seu Voucher!</h3>
+          <h3 style="color:#F50080;margin-top:0;">Última oportunidade de usar seu Voucher!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Atenção: seu voucher de primeira visita no valor de <strong>R$ 30,00</strong> expira <strong>HOJE às 23:59</strong>!</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;text-align:center;">
-            <p style="margin:0 0 5px 0;font-family:monospace;font-size:20px;color:#d10a0a;font-weight:bold;">${d.codigo || ''}</p>
+            <p style="margin:0 0 5px 0;font-family:monospace;font-size:20px;color:#F50080;font-weight:bold;">${d.codigo || ''}</p>
             <p style="margin:0;color:#fff;">Crédito: R$ 30,00 para consumo no clube</p>
           </div>
-          <p>Não perca o benefício! Esperamos você hoje no Clube Soho.</p>
+          <p>Não perca o benefício! Esperamos você hoje no Hunter Club.</p>
         `
       },
       mem_bonus: {
-        subject: "[Clube Soho] Atualização de Pontos e Fidelidade Clube Soho",
+        subject: "[Hunter Club] Atualização de Pontos e Fidelidade Hunter Club",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Você acumulou novos pontos!</h3>
+          <h3 style="color:#F50080;margin-top:0;">Você acumulou novos pontos!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
-          <p>Sua pontuação no programa de fidelidade do Clube Soho foi atualizada:</p>
+          <p>Sua pontuação no programa de fidelidade do Hunter Club foi atualizada:</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
             <p style="margin:0 0 6px 0;"><strong>Promoção Ativa:</strong> ${d.promocao || 'Fidelidade RG'}</p>
-            <p style="margin:0 0 6px 0;"><strong>Pontos Atuais:</strong> <span style="color:#d10a0a;font-weight:bold;">${d.pontos || 0} pts</span></p>
+            <p style="margin:0 0 6px 0;"><strong>Pontos Atuais:</strong> <span style="color:#F50080;font-weight:bold;">${d.pontos || 0} pts</span></p>
             <p style="margin:0 0 6px 0;"><strong>Meta Necessária:</strong> ${d.meta || 0} pts</p>
             <p style="margin:0 0 6px 0;"><strong>Falta para o Benefício:</strong> ${d.restante || 0} pts</p>
             <p style="margin:0;"><strong>Prêmio ao Atingir:</strong> ${d.beneficio || 'Entrada VIP'}</p>
@@ -4557,59 +4413,59 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
         `
       },
       not_resgate_vip: {
-        subject: "[Clube Soho] PARABÉNS! Você conquistou um benefício VIP resgatável!",
+        subject: "[Hunter Club] PARABÉNS! Você conquistou um benefício VIP resgatável!",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Benefício VIP Conquistado!</h3>
+          <h3 style="color:#F50080;margin-top:0;">Benefício VIP Conquistado!</h3>
           <p>Olá <strong>${d.nome || ''}</strong>,</p>
           <p>Parabéns! Sua pontuação atingiu a meta do programa de fidelidade.</p>
           <div style="background:#111;border:1px solid #22c55e;padding:20px;border-radius:8px;text-align:center;margin:20px 0;">
             <p style="margin:0 0 5px 0;color:#22c55e;font-weight:bold;text-transform:uppercase;">${d.promocao || 'VIP RG'}</p>
             <h2 style="margin:0 0 10px 0;color:#fff;">${d.beneficio || 'Entrada VIP Gratuita'}</h2>
-            <p style="margin:0;font-family:monospace;font-size:20px;color:#d10a0a;font-weight:bold;">${d.codigo || 'VIP-' + Date.now()}</p>
+            <p style="margin:0;font-family:monospace;font-size:20px;color:#F50080;font-weight:bold;">${d.codigo || 'VIP-' + Date.now()}</p>
             <p style="margin:10px 0 0 0;color:#888;font-size:12px;">Válido até: <strong>${d.validade || '30 dias'}</strong></p>
           </div>
           <p style="text-align:center;">Apresente este código na portaria para usufruir do seu VIP.</p>
         `
       },
       promo_replay: {
-        subject: "[Clube Soho] 🔥 PROMOÇÃO REPLAY ATIVADA! Seu VIP para Segunda ({data_segunda}) está garantido",
+        subject: "[Hunter Club] 🔥 PROMOÇÃO REPLAY ATIVADA! Seu VIP para Segunda ({data_segunda}) está garantido",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">🔥 VOCÊ GANHOU UM VIP NA PROMOÇÃO REPLAY!</h3>
+          <h3 style="color:#F50080;margin-top:0;">🔥 VOCÊ GANHOU UM VIP NA PROMOÇÃO REPLAY!</h3>
           <p>Olá <strong>${d.nome || 'Membro'}</strong>,</p>
-          <p>Por ter garantido seu ingresso de fim de semana (${d.evento || 'Sexta, Sábado ou Domingo'}), você acaba de desbloquear automaticamente <strong>1 Entrada VIP Cortesia</strong> para a próxima <strong>Segunda-feira</strong> no Clube Soho!</p>
-          <div style="background:#111;border:2px solid #d10a0a;padding:20px;border-radius:8px;text-align:center;margin:20px 0;">
-            <p style="margin:0 0 6px 0;color:#d10a0a;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">PROMOÇÃO REPLAY — AUTOMÁTICO NO CADASTRO</p>
+          <p>Por ter garantido seu ingresso de fim de semana (${d.evento || 'Sexta, Sábado ou Domingo'}), você acaba de desbloquear automaticamente <strong>1 Entrada VIP Cortesia</strong> para a próxima <strong>Segunda-feira</strong> no Hunter Club!</p>
+          <div style="background:#111;border:2px solid #F50080;padding:20px;border-radius:8px;text-align:center;margin:20px 0;">
+            <p style="margin:0 0 6px 0;color:#F50080;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">PROMOÇÃO REPLAY — AUTOMÁTICO NO CADASTRO</p>
             <h2 style="margin:0 0 10px 0;color:#ffffff;font-size:22px;">1 ENTRADA VIP NA SEGUNDA-FEIRA</h2>
-            <p style="margin:0 0 8px 0;font-family:monospace;font-size:20px;color:#d10a0a;font-weight:bold;">${d.codigo || ''}</p>
+            <p style="margin:0 0 8px 0;font-family:monospace;font-size:20px;color:#F50080;font-weight:bold;">${d.codigo || ''}</p>
             <p style="margin:0;color:#cccccc;font-size:13px;">Válido exclusivamente em: <strong style="color:#ffffff;">Segunda-feira, ${d.data_segunda || ''}</strong></p>
           </div>
           <p style="font-size:13px;color:#cccccc;"><strong>Como usar:</strong> Não precisa resgatar nada! Ao chegar na segunda-feira, basta informar seus dados no balcão — seu VIP Replay já aparecerá ativo automaticamente no seu cadastro.</p>
           <p style="font-size:12px;color:#888888;"><em>Importante: Benefício pessoal e não cumulativo. Compras de sexta, sábado e domingo da mesma semana garantem 1 VIP válido exclusivamente para a próxima segunda-feira. Após essa data, o benefício expira automaticamente.</em></p>
           <p style="text-align:center;margin-top:24px;">
-            <a href="https://clubesoho.com.br/clientes" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Acessar Minha Área de Membro</a>
+            <a href="https://hunterclub.vercel.app/clientes" style="background:#F50080;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Acessar Minha Área de Membro</a>
           </p>
         `
       },
       not_news: {
-        subject: "[Clube Soho] PROGRAMAÇÃO DA SEMANA | {data_inicio} a {data_fim}",
+        subject: "[Hunter Club] PROGRAMAÇÃO DA SEMANA | {data_inicio} a {data_fim}",
         body: (d) => `
-          <h3 style="color:#d10a0a;margin-top:0;">Programação da Semana no Clube Soho</h3>
+          <h3 style="color:#F50080;margin-top:0;">Programação da Semana no Hunter Club</h3>
           <p>Olá <strong>${d.nome || 'Membro'}</strong>,</p>
           <p>Confira os destaques dos nossos eventos para esta semana (${d.data_inicio || ''} a ${d.data_fim || ''}):</p>
           <div style="margin:20px 0;">
             ${d.eventosHtml || '<p style="color:#aaa;">Consulte nossa agenda completa no site!</p>'}
           </div>
           <p style="text-align:center;margin-top:25px;">
-            <a href="https://clubesoho.com.br/agenda" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Ver Agenda & Ingressos</a>
+            <a href="https://hunterclub.vercel.app/agenda" style="background:#F50080;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Ver Agenda & Ingressos</a>
           </p>
         `
       },
       ev_sabado: {
-        subject: "[Clube Soho] {evento_nome} | HOJE NO CLUBE SOHO!",
+        subject: "[Hunter Club] {evento_nome} | HOJE NO HUNTER CLUB!",
         body: (d: any) => `
-          <h3 style="color:${d.evento_cor || '#d10a0a'};margin-top:0;">${d.evento_nome || 'Evento de Sábado'}</h3>
+          <h3 style="color:${d.evento_cor || '#F50080'};margin-top:0;">${d.evento_nome || 'Evento de Sábado'}</h3>
           <p>Olá <strong>${d.nome || 'Membro'}</strong>,</p>
-          <p>${d.evento_descricao || 'Hoje é dia de evento especial no Clube Soho!'}</p>
+          <p>${d.evento_descricao || 'Hoje é dia de evento especial no Hunter Club!'}</p>
           <div style="background:#111;padding:15px;border-radius:6px;margin:15px 0;">
             <p style="margin:0 0 6px 0;"><strong>Horário:</strong> ${d.evento_horario || '18h às 02h'}</p>
             <p style="margin:0 0 6px 0;"><strong>Ingressos:</strong> ${d.evento_ingresso || 'R$ 60 antecipado | R$ 70 balcão'}</p>
@@ -4618,15 +4474,15 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
             <p style="margin:0;"><strong>Público:</strong> ${d.evento_publico || 'Comunidade e admiradores'}</p>
           </div>
           <p style="text-align:center;margin-top:25px;">
-            <a href="https://clubesoho.com.br/agenda" style="background:${d.evento_cor || '#d10a0a'};color:#000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Comprar Ingresso Antecipado</a>
+            <a href="https://hunterclub.vercel.app/agenda" style="background:${d.evento_cor || '#F50080'};color:#000;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Comprar Ingresso Antecipado</a>
           </p>
         `
       }
     };
 
     const template = defaultFlowTemplates[flowId] || {
-      subject: `[Clube Soho] Notificação - ${flowId}`,
-      body: (d: any) => `<p>Olá ${d?.nome || 'Cliente'}, você recebeu uma atualização do Clube Soho.</p>`
+      subject: `[Hunter Club] Notificação - ${flowId}`,
+      body: (d: any) => `<p>Olá ${d?.nome || 'Cliente'}, você recebeu uma atualização do Hunter Club.</p>`
     };
 
     let rawSubject = template.subject;
@@ -4660,17 +4516,17 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
       <head><meta charset="utf-8"/></head>
       <body style="background-color: #000000; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 25px; margin: 0;">
         <div style="max-width: 600px; margin: 0 auto; background-color: #0a0a0a; border: 1px solid #222222; border-radius: 8px; overflow: hidden;">
-          <div style="background-color: #000000; padding: 20px; text-align: center; border-bottom: 2px solid #d10a0a;">
-            <h2 style="color: #d10a0a; margin: 0; font-size: 22px; text-transform: uppercase; letter-spacing: 2px;">CLUBE SOHO</h2>
+          <div style="background-color: #000000; padding: 20px; text-align: center; border-bottom: 2px solid #F50080;">
+            <h2 style="color: #F50080; margin: 0; font-size: 22px; text-transform: uppercase; letter-spacing: 2px;">HUNTER CLUB</h2>
             <p style="color: #888888; font-size: 11px; margin: 4px 0 0 0; text-transform: uppercase; letter-spacing: 1px;">Leather, Rubber, Naturism & Cruising</p>
           </div>
           <div style="padding: 25px; font-size: 14px; line-height: 1.6; color: #cccccc;">
             ${innerContent}
           </div>
           <div style="background-color: #050505; border-top: 1px solid #1a1a1a; padding: 15px 20px; text-align: center; font-size: 11px; color: #666666;">
-            <p style="margin: 0 0 4px 0; color: #888888; font-weight: bold;">CLUBE SOHO</p>
-            <p style="margin: 0 0 4px 0;">Setor SCS Quadra 5, Bloco A, Loja 18, nº 34 (Subsolo), Asa Sul, Brasília/DF</p>
-            <p style="margin: 0;">WhatsApp: (61) 98163-0364 | sohoclube@gmail.com</p>
+            <p style="margin: 0 0 4px 0; color: #888888; font-weight: bold;">HUNTER CLUB</p>
+            <p style="margin: 0 0 4px 0;">Avenida São João, 1570 — Loja 05, Santa Cecília, São Paulo/SP</p>
+            <p style="margin: 0;">WhatsApp: (11) 92185-8990 | hunterclubsp@gmail.com</p>
           </div>
         </div>
       </body>
@@ -4678,9 +4534,9 @@ app.post("/api/admin/automations/trigger-flow", async (req, res) => {
     `;
 
     const isAdministrativeFlow = flowId.startsWith('n_') || flowId === 'pdv_fatura' || flowId === 'pdv_estoque';
-    const targetRecipient = isAdministrativeFlow ? "sohoclube@gmail.com" : recipient;
-    // O único e-mail em cópia para o Anderson é o relatório de fechamento de caixa (pdv_fatura)
-    const targetCc = flowId === 'pdv_fatura' ? "andergomes.sp@gmail.com" : (payload.cc || null);
+    const targetRecipient = isAdministrativeFlow ? "hunterclubsp@gmail.com" : recipient;
+    // Cópia configurável via payload para fechamento de caixa
+    const targetCc = payload.cc || null;
 
     const cleanKey = idempotencyKey || `${targetRecipient}_${flowId}_${payload.codigo || payload.comandaId || payload.id || Date.now()}`;
     const queueId = await queueEmail(db, targetRecipient, finalSubject, fullHtml, {
@@ -4724,7 +4580,7 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
     const db = await getFirestoreDB(admin);
     const smtpConfig = await getSmtpConfig(db);
 
-    const destinatario = smtpConfig.user || "sohoclube@gmail.com";
+    const destinatario = smtpConfig.user || "hunterclubsp@gmail.com";
     const dataFechamento = relatorio.dataFechamento ? new Date(relatorio.dataFechamento) : new Date();
     const dataAbertura = relatorio.dataAbertura ? new Date(relatorio.dataAbertura) : null;
 
@@ -4759,8 +4615,8 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
     );
 
     const defaultSubject = isAutoFechado
-      ? `[FECHADO PELO SISTEMA - FORA DO PRAZO] [CLUBE SOHO] Relatório de Fechamento de Caixa - ${dataFechamento.toLocaleDateString("pt-BR")} (${eventoNome})`
-      : `[CLUBE SOHO] Relatório de Fechamento de Caixa - ${dataFechamento.toLocaleDateString("pt-BR")} (${eventoNome})`;
+      ? `[FECHADO PELO SISTEMA - FORA DO PRAZO] [HUNTER CLUB] Relatório de Fechamento de Caixa - ${dataFechamento.toLocaleDateString("pt-BR")} (${eventoNome})`
+      : `[HUNTER CLUB] Relatório de Fechamento de Caixa - ${dataFechamento.toLocaleDateString("pt-BR")} (${eventoNome})`;
 
     let subject = req.body.subject || defaultSubject;
     if (isAutoFechado && !subject.includes("FECHADO PELO SISTEMA") && !subject.includes("FORA DO PRAZO")) {
@@ -4771,7 +4627,7 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
     if (Array.isArray(comandas) && comandas.length > 0) {
       comandasRowsHtml = comandas.map((c: any) => `
         <tr style="border-bottom: 1px solid #222222;">
-          <td style="padding: 8px; font-weight: bold; color: #d10a0a; text-align: center;">${c.armarioNumero || '-'}</td>
+          <td style="padding: 8px; font-weight: bold; color: #F50080; text-align: center;">${c.armarioNumero || '-'}</td>
           <td style="padding: 8px; color: #ffffff;">${c.clienteNome || 'Cliente'}</td>
           <td style="padding: 8px; color: #aaaaaa;">${c.formaPagamento || 'N/A'}</td>
           <td style="padding: 8px; color: #22c55e; font-weight: bold; text-align: right;">R$ ${Number(c.totalPago || 0).toFixed(2).replace('.', ',')}</td>
@@ -4790,8 +4646,8 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
         <div style="max-width: 650px; margin: 0 auto; background-color: #121212; border: 1px solid #282828; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.8);">
           
           <!-- Header -->
-          <div style="background-color: #000000; border-bottom: 3px solid ${isAutoFechado ? '#ef4444' : '#d10a0a'}; padding: 25px 30px; text-align: center;">
-            <h1 style="margin: 0; color: ${isAutoFechado ? '#ef4444' : '#d10a0a'}; font-size: 24px; letter-spacing: 2px; text-transform: uppercase;">CLUBE SOHO</h1>
+          <div style="background-color: #000000; border-bottom: 3px solid ${isAutoFechado ? '#ef4444' : '#F50080'}; padding: 25px 30px; text-align: center;">
+            <h1 style="margin: 0; color: ${isAutoFechado ? '#ef4444' : '#F50080'}; font-size: 24px; letter-spacing: 2px; text-transform: uppercase;">HUNTER CLUB</h1>
             <p style="margin: 5px 0 0 0; color: #888888; font-size: 13px; letter-spacing: 1px; text-transform: uppercase;">Relatório Oficial de Fechamento de Caixa</p>
             ${isAutoFechado ? `
             <div style="margin-top: 12px;">
@@ -4828,7 +4684,7 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
 
             <!-- Dados Operacionais -->
             <div style="background-color: #181818; border: 1px solid #2a2a2a; border-radius: 8px; padding: 18px; margin-bottom: 20px;">
-              <h3 style="margin-top: 0; margin-bottom: 12px; color: #d10a0a; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333333; padding-bottom: 6px;">📋 Informações do Turno</h3>
+              <h3 style="margin-top: 0; margin-bottom: 12px; color: #F50080; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333333; padding-bottom: 6px;">📋 Informações do Turno</h3>
               <table style="width: 100%; font-size: 13px; line-height: 1.8;">
                 <tr>
                   <td style="color: #888888; width: 40%;">Evento:</td>
@@ -4863,9 +4719,9 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
 
             <!-- Resumo Financeiro -->
             <div style="background-color: #181818; border: 1px solid #2a2a2a; border-radius: 8px; padding: 18px; margin-bottom: 20px;">
-              <h3 style="margin-top: 0; margin-bottom: 12px; color: #d10a0a; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333333; padding-bottom: 6px;">💰 Resumo Financeiro</h3>
+              <h3 style="margin-top: 0; margin-bottom: 12px; color: #F50080; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333333; padding-bottom: 6px;">💰 Resumo Financeiro</h3>
               
-              <div style="background-color: #0a0a0a; border: 1px solid #d10a0a; border-radius: 6px; padding: 15px; text-align: center; margin-bottom: 15px;">
+              <div style="background-color: #0a0a0a; border: 1px solid #F50080; border-radius: 6px; padding: 15px; text-align: center; margin-bottom: 15px;">
                 <span style="font-size: 11px; text-transform: uppercase; color: #aaaaaa; letter-spacing: 1px; display: block;">Faturamento Total do Turno</span>
                 <span style="font-size: 28px; font-weight: bold; color: #22c55e;">R$ ${faturamentoTotal.toFixed(2).replace('.', ',')}</span>
                 ${totalAntecipado > 0 ? `
@@ -4910,7 +4766,7 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
                 </tr>
                 <tr>
                   <td style="padding: 6px 0; color: #888888;">Ingressos Antecipados (Site):</td>
-                  <td style="padding: 6px 0; color: #d10a0a; text-align: right; font-weight: bold;">
+                  <td style="padding: 6px 0; color: #F50080; text-align: right; font-weight: bold;">
                     R$ ${totalAntecipado.toFixed(2).replace('.', ',')} ${qtdIngressosAntecipados > 0 ? `(${qtdIngressosAntecipados} ingressos)` : ''}
                   </td>
                 </tr>
@@ -4928,7 +4784,7 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
             <!-- Tabela de Comandas -->
             ${comandasRowsHtml ? `
             <div style="background-color: #181818; border: 1px solid #2a2a2a; border-radius: 8px; padding: 18px; margin-bottom: 20px;">
-              <h3 style="margin-top: 0; margin-bottom: 12px; color: #d10a0a; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333333; padding-bottom: 6px;">🎟️ Detalhamento das Comandas do Turno</h3>
+              <h3 style="margin-top: 0; margin-bottom: 12px; color: #F50080; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #333333; padding-bottom: 6px;">🎟️ Detalhamento das Comandas do Turno</h3>
               <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
                 <thead>
                   <tr style="border-bottom: 2px solid #333333; color: #888888; text-transform: uppercase; font-size: 11px;">
@@ -4946,8 +4802,8 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
             ` : ''}
 
             <p style="font-size: 12px; color: #777777; text-align: center; margin-top: 30px; border-top: 1px solid #222222; padding-top: 15px;">
-              Este e-mail foi gerado automaticamente pelo Sistema PDV do Clube Soho.<br/>
-              Setor SCS Quadra 5, Bloco A, Loja 18, nº 34 (Subsolo), Asa Sul, Brasília/DF
+              Este e-mail foi gerado automaticamente pelo Sistema PDV do Hunter Club.<br/>
+              Avenida São João, 1570 — Loja 05, Santa Cecília, São Paulo/SP
             </p>
           </div>
         </div>
@@ -4973,7 +4829,7 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
       // Buscar possíveis e-mails adicionais configurados no CRM
       const settingsSnap = await db.collection("crm_config").doc("settings").get();
       const settings = settingsSnap.exists ? settingsSnap.data() : {};
-      const ccList: string[] = ["andergomes.sp@gmail.com"];
+      const ccList: string[] = [];
       if (settings?.emailCopyTo && typeof settings.emailCopyTo === "string") {
         const copyTo = settings.emailCopyTo.toLowerCase().trim();
         if (copyTo && !ccList.includes(copyTo) && copyTo !== destinatario) {
@@ -4993,7 +4849,7 @@ app.post("/api/pdv/enviar-fechamento-email", async (req, res) => {
       console.log(`[FECHAMENTO CAIXA EMAIL] E-mail de fechamento enviado com sucesso para ${destinatario} (CC: ${ccList.join(", ")}):`, info.messageId);
     } catch (smtpErr) {
       console.warn("[FECHAMENTO CAIXA EMAIL] Falha no envio direto SMTP, enfileirando na fila de e-mails:", smtpErr);
-      const ccListFallback = ["andergomes.sp@gmail.com"];
+      const ccListFallback: string[] = [];
       try {
         const settingsSnap = await db.collection("crm_config").doc("settings").get();
         const settings = settingsSnap.exists ? settingsSnap.data() : {};
@@ -5098,19 +4954,19 @@ app.post("/api/resend-ticket-email", async (req, res) => {
       return res.status(400).json({ error: "E-mail do cliente não informado ou não encontrado." });
     }
 
-    const itemTitle = orderData?.items?.title || orderData?.ingresso?.eventoNome || "Ingresso Antecipado Clube Soho";
+    const itemTitle = orderData?.items?.title || orderData?.ingresso?.eventoNome || "Ingresso Antecipado Hunter Club";
     const totalAmount = Number(orderData?.totalAmount || orderData?.total || orderData?.price || 0);
-    const code = orderData?.voucherCode || voucherCode || foundId || "RG-VOUCHER";
+    const code = orderData?.voucherCode || voucherCode || foundId || "HUNTER-VOUCHER";
 
-    const subject = `[Clube Soho] Seu Ingresso / Voucher - ${itemTitle}`;
+    const subject = `[Hunter Club] Seu Ingresso / Voucher - ${itemTitle}`;
     const emailBody = `
-      <div style="font-family: sans-serif; color: #ffffff; background-color: #050505; padding: 25px; border-radius: 8px; border: 1px solid #d10a0a;">
-        <h2 style="color: #d10a0a; text-transform: uppercase; margin-top: 0;">Seu Ingresso / Voucher — Clube Soho</h2>
+      <div style="font-family: sans-serif; color: #ffffff; background-color: #050505; padding: 25px; border-radius: 8px; border: 1px solid #F50080;">
+        <h2 style="color: #F50080; text-transform: uppercase; margin-top: 0;">Seu Ingresso / Voucher — Hunter Club</h2>
         <p>Olá ${orderData?.customerDetails?.firstName || 'Cliente'},</p>
         <p>Aqui está a confirmação do seu ingresso antecipado:</p>
-        <div style="background-color: #111111; padding: 20px; border-left: 4px solid #d10a0a; margin: 20px 0; border-radius: 4px;">
+        <div style="background-color: #111111; padding: 20px; border-left: 4px solid #F50080; margin: 20px 0; border-radius: 4px;">
            <p style="margin: 0 0 10px 0;"><strong>Evento / Item:</strong> ${itemTitle}</p>
-           <p style="margin: 0 0 10px 0;"><strong>Código do Voucher:</strong> <span style="font-size: 18px; color: #d10a0a; font-weight: bold; font-family: monospace;">${code}</span></p>
+           <p style="margin: 0 0 10px 0;"><strong>Código do Voucher:</strong> <span style="font-size: 18px; color: #F50080; font-weight: bold; font-family: monospace;">${code}</span></p>
            <p style="margin: 0 0 10px 0;"><strong>Valor Pago:</strong> R$ ${totalAmount.toFixed(2).replace('.', ',')}</p>
            <p style="margin: 0;"><strong>Data:</strong> ${orderData?.eventDate || 'Consulte a programação no site'}</p>
         </div>
@@ -5138,7 +4994,7 @@ app.post("/api/resend-ticket-email", async (req, res) => {
           <li>O ingresso é pessoal, intransferível e possui validade de 7 dias a partir da data do evento.</li>
         </ul>
         <br/>
-        <p style="font-size: 12px; color: #888888;">Clube Soho — <a href="https://clubesoho.com.br" style="color: #d10a0a;">upgradeclub.com.br</a></p>
+        <p style="font-size: 12px; color: #888888;">Hunter Club — <a href="https://hunterclub.vercel.app" style="color: #F50080;">hunterclub.vercel.app</a></p>
       </div>
     `;
 
@@ -5277,7 +5133,7 @@ app.get("/api/cron/reminders", async (req, res) => {
         const uniqueKey = `${compra.id || compra.codigoIngresso || compra.email}_ev_abertura`;
         const logSnap = await db.collection("automation_logs").doc(uniqueKey).get();
         if (!logSnap.exists) {
-          await queueEmail(db, compra.email.toLowerCase(), `[Clube Soho] O Clube Soho abre em 1 hora! Prepare-se para ${matchedEvent.title}`, "", {
+          await queueEmail(db, compra.email.toLowerCase(), `[Hunter Club] O Hunter Club abre em 1 hora! Prepare-se para ${matchedEvent.title}`, "", {
             flowId: "ev_abertura",
             idempotencyKey: uniqueKey,
             data: {
@@ -5299,7 +5155,7 @@ app.get("/api/cron/reminders", async (req, res) => {
         const uniqueKey = `${compra.id || compra.codigoIngresso || compra.email}_ev_avaliacao`;
         const logSnap = await db.collection("automation_logs").doc(uniqueKey).get();
         if (!logSnap.exists) {
-          await queueEmail(db, compra.email.toLowerCase(), `[Clube Soho] Como foi sua experiência no evento ${matchedEvent.title}?`, "", {
+          await queueEmail(db, compra.email.toLowerCase(), `[Hunter Club] Como foi sua experiência no evento ${matchedEvent.title}?`, "", {
             flowId: "ev_avaliacao",
             idempotencyKey: uniqueKey,
             data: {
@@ -5333,7 +5189,7 @@ app.get("/api/cron/reminders", async (req, res) => {
           const uniqueKey = `${aDoc.id}_age_confirma`;
           const logSnap = await db.collection("automation_logs").doc(uniqueKey).get();
           if (!logSnap.exists) {
-            await queueEmail(db, ag.email.toLowerCase(), `[Clube Soho] Lembrete: Seu agendamento de ${ag.servico || 'Serviço'} é em 1 hora!`, "", {
+            await queueEmail(db, ag.email.toLowerCase(), `[Hunter Club] Lembrete: Seu agendamento de ${ag.servico || 'Serviço'} é em 1 hora!`, "", {
               flowId: "age_confirma",
               idempotencyKey: uniqueKey,
               data: {
@@ -5354,7 +5210,7 @@ app.get("/api/cron/reminders", async (req, res) => {
           const uniqueKey = `${aDoc.id}_age_avaliacao`;
           const logSnap = await db.collection("automation_logs").doc(uniqueKey).get();
           if (!logSnap.exists) {
-            await queueEmail(db, ag.email.toLowerCase(), `[Clube Soho] Como foi seu atendimento de ${ag.servico || 'Serviço'}?`, "", {
+            await queueEmail(db, ag.email.toLowerCase(), `[Hunter Club] Como foi seu atendimento de ${ag.servico || 'Serviço'}?`, "", {
               flowId: "age_avaliacao",
               idempotencyKey: uniqueKey,
               data: {
@@ -5393,7 +5249,7 @@ app.get("/api/cron/reminders", async (req, res) => {
             const uniqueKey = `${d.id}_vou_vence_${todayIsoDate}`;
             const logSnap = await db.collection("automation_logs").doc(uniqueKey).get();
             if (!logSnap.exists) {
-              await queueEmail(db, cData.email.toLowerCase(), `[Clube Soho] ÚLTIMO DIA: Seu Voucher de R$30 vence hoje!`, "", {
+              await queueEmail(db, cData.email.toLowerCase(), `[Hunter Club] ÚLTIMO DIA: Seu Voucher de R$30 vence hoje!`, "", {
                 flowId: "vou_vence",
                 idempotencyKey: uniqueKey,
                 data: {
@@ -5429,7 +5285,7 @@ app.get("/api/cron/reminders", async (req, res) => {
           // Buscar eventos da semana
           const upcomingEvents = eventsList.slice(0, 5);
           const eventosHtml = upcomingEvents.map(e => `
-            <div style="background:#111;padding:12px 16px;border-radius:6px;margin-bottom:10px;border-left:3px solid #d10a0a;">
+            <div style="background:#111;padding:12px 16px;border-radius:6px;margin-bottom:10px;border-left:3px solid #F50080;">
               <h4 style="margin:0 0 4px 0;color:#fff;font-size:15px;">${e.title || 'Evento'}</h4>
               <p style="margin:0;color:#aaa;font-size:12px;">📅 ${e.date || 'Esta semana'} | ⏰ ${e.time || '22:00'}</p>
             </div>
@@ -5453,7 +5309,7 @@ app.get("/api/cron/reminders", async (req, res) => {
             }
 
             const uniqueKey = `${cDoc.id}_${weekKey}`;
-            await queueEmail(db, email, `[Clube Soho] PROGRAMAÇÃO DA SEMANA | Clube Soho`, "", {
+            await queueEmail(db, email, `[Hunter Club] PROGRAMAÇÃO DA SEMANA | Hunter Club`, "", {
               flowId: "not_news",
               idempotencyKey: uniqueKey,
               data: {
@@ -5703,7 +5559,7 @@ function getSaturdayEvent(eventsList: any[], referenceDate = new Date()) {
   return { event: fallbackSat, saturdayDate: targetSaturday, isoDate: targetIsoDate, weekNumber };
 }
 
-// Gera o template HTML de alta fidelidade visual com o logo oficial do Clube Soho e dados do evento
+// Gera o template HTML de alta fidelidade visual com o logo oficial do Hunter Club e dados do evento
 function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDate: Date, weekNumber: number): string {
   const saudacaoNome = recipientName && recipientName.trim() && recipientName.trim().toLowerCase() !== "cliente" ? recipientName.trim() : "Membro";
   const corEvento = event.color || "#ddbe17";
@@ -5716,9 +5572,9 @@ function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDa
   
   let imageUrl = event.imageUrl || "";
   if (imageUrl.startsWith("/")) {
-    imageUrl = `https://clubesoho.com.br${imageUrl}`;
+    imageUrl = `https://hunterclub.vercel.app${imageUrl}`;
   }
-  if (!imageUrl || imageUrl.includes("@rgbarclub-agenda-pissparty.webp")) {
+  if (!imageUrl || imageUrl.includes("pissparty")) {
     imageUrl = "https://static.wixstatic.com/media/02c8e0_7d8df224e8ab4d4a896ca6b81b9b6a23~mv2.jpeg";
   }
 
@@ -5731,7 +5587,7 @@ function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDa
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${event.title || 'Evento de Sábado'} | Clube Soho</title>
+  <title>${event.title || 'Evento de Sábado'} | Hunter Club</title>
 </head>
 <body style="margin: 0; padding: 0; background-color: #0b0c10; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #f3f4f6; -webkit-font-smoothing: antialiased;">
   <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #0b0c10; padding: 25px 10px;">
@@ -5751,7 +5607,7 @@ function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDa
                 </tr>
                 <tr>
                   <td align="center">
-                    <span style="font-size: 24px; font-weight: 900; letter-spacing: 3px; color: #ffffff; text-transform: uppercase;">CLUBE SOHO</span>
+                    <span style="font-size: 24px; font-weight: 900; letter-spacing: 3px; color: #ffffff; text-transform: uppercase;">HUNTER CLUB</span>
                     <div style="font-size: 11px; color: ${corEvento}; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-top: 4px;">Leather • Fetish • Freedom • São Paulo</div>
                   </td>
                 </tr>
@@ -5762,8 +5618,8 @@ function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDa
           <!-- Banner / Imagem de Destaque do Evento -->
           <tr>
             <td align="center" style="background-color: #000000; line-height: 0;">
-              <a href="https://clubesoho.com.br/agenda" target="_blank" style="text-decoration: none; display: block;">
-                <img src="${imageUrl}" alt="${event.title || 'Evento'} - CLUBE SOHO" style="width: 100%; max-width: 600px; height: auto; display: block; border: 0;" />
+              <a href="https://hunterclub.vercel.app/agenda" target="_blank" style="text-decoration: none; display: block;">
+                <img src="${imageUrl}" alt="${event.title || 'Evento'} - HUNTER CLUB" style="width: 100%; max-width: 600px; height: auto; display: block; border: 0;" />
               </a>
             </td>
           </tr>
@@ -5825,7 +5681,7 @@ function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDa
               <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 28px;">
                 <tr>
                   <td align="center">
-                    <a href="https://clubesoho.com.br/agenda" target="_blank" style="display: block; background: linear-gradient(135deg, ${corEvento} 0%, #b45309 100%); color: #000000; text-decoration: none; font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; padding: 16px 28px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); text-align: center;">
+                    <a href="https://hunterclub.vercel.app/agenda" target="_blank" style="display: block; background: linear-gradient(135deg, ${corEvento} 0%, #b45309 100%); color: #000000; text-decoration: none; font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; padding: 16px 28px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); text-align: center;">
                       🎟️ COMPRAR INGRESSO ANTECIPADO (${precoAntecipado})
                     </a>
                   </td>
@@ -5839,8 +5695,8 @@ function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDa
                     <div style="font-size: 13px; color: #9ca3af; margin-bottom: 10px; font-weight: 600;">
                       🎬 VEJA O VÍDEO OFICIAL DO EVENTO NO INSTAGRAM:
                     </div>
-                    <a href="https://www.instagram.com/rgbarclub/" target="_blank" style="display: inline-block; background-color: #e1306c; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 8px;">
-                      Assistir Teaser no Instagram (@rgbarclub) ➔
+                    <a href="https://www.instagram.com/hunterclubsp/" target="_blank" style="display: inline-block; background-color: #e1306c; color: #ffffff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 8px;">
+                      Assistir Teaser no Instagram (@hunterclubsp) ➔
                     </a>
                   </td>
                 </tr>
@@ -5870,15 +5726,15 @@ function generateSaturdayEventHtml(event: any, recipientName: string, saturdayDa
           <tr>
             <td style="background-color: #0d0e12; padding: 25px 20px; text-align: center; border-top: 1px solid #1f2430;">
               <p style="color: #ffffff; font-size: 13px; font-weight: 700; margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 1px;">
-                CLUBE SOHO
+                HUNTER CLUB
               </p>
               <p style="color: #6b7280; font-size: 12px; margin: 0 0 14px 0; line-height: 1.5;">
                 Rua Rio Grande, 33 • Vila Mariana • São Paulo - SP<br/>
                 Próximo às estações Ana Rosa e Vila Mariana do Metrô
               </p>
               <p style="color: #4b5563; font-size: 11px; margin: 0; line-height: 1.4;">
-                Você está recebendo este convite exclusivo porque faz parte da base de membros do Clube Soho.<br/>
-                Para gerenciar suas preferências ou cancelar o recebimento, <a href="https://clubesoho.com.br" style="color: #6b7280; text-decoration: underline;">clique aqui</a>.
+                Você está recebendo este convite exclusivo porque faz parte da base de membros do Hunter Club.<br/>
+                Para gerenciar suas preferências ou cancelar o recebimento, <a href="https://hunterclub.vercel.app" style="color: #6b7280; text-decoration: underline;">clique aqui</a>.
               </p>
             </td>
           </tr>
@@ -5914,7 +5770,7 @@ async function dispatchSabadoCampaign(db: any, manualTrigger = false, testEmail?
     // Disparo de teste individual
     if (testEmail) {
       const emailHtml = generateSaturdayEventHtml(event, "Teste", saturdayDate, weekNumber);
-      const subject = `[Clube Soho] ${event.title.toUpperCase()} | HOJE NO CLUBE SOHO!`;
+      const subject = `[Hunter Club] ${event.title.toUpperCase()} | HOJE NO HUNTER CLUB!`;
       await queueEmail(db, testEmail, subject, emailHtml, {
         flowId: "ev_sabado",
         data: {
@@ -6005,7 +5861,7 @@ async function dispatchSabadoCampaign(db: any, manualTrigger = false, testEmail?
 
     console.log(`[SABADO CAMPAIGN] Disparando lote de ${batchSlice.length} e-mails (Offset: ${currentOffset} a ${currentOffset + batchSlice.length} de ${totalContacts} contatos, Ciclo: ${currentCycle})...`);
 
-    const subject = `[Clube Soho] ${event.title.toUpperCase()} | HOJE NO CLUBE SOHO!`;
+    const subject = `[Hunter Club] ${event.title.toUpperCase()} | HOJE NO HUNTER CLUB!`;
     let queuedCount = 0;
 
     for (const c of batchSlice) {
@@ -6166,7 +6022,7 @@ async function loadBlockedInvalidEmails(db: any) {
 async function scanInboxForBounces(db: any): Promise<{ success: boolean; scannedCount: number; purgedEmails: string[]; message: string }> {
   try {
     const smtpConfig = await getSmtpConfig(db);
-    const user = smtpConfig.user || "sohoclube@gmail.com";
+    const user = smtpConfig.user || "hunterclubsp@gmail.com";
     const pass = smtpConfig.pass;
     if (!pass) {
       return { success: false, scannedCount: 0, purgedEmails: [], message: "Credenciais de e-mail ausentes para conexão IMAP." };
@@ -6225,8 +6081,7 @@ async function scanInboxForBounces(db: any): Promise<{ success: boolean; scanned
               const em = raw.toLowerCase().trim();
               if (
                 em &&
-                !em.includes("rgbarclubleather") &&
-                !em.includes("andergomes") &&
+                !em.includes("hunterclubsp@gmail.com") &&
                 !em.includes("google.com") &&
                 !em.includes("gmail.com") &&
                 !em.includes("rfc822") &&
@@ -6295,7 +6150,7 @@ app.get("/api/admin/automations/sabado-campaign-status", async (req, res) => {
       },
       resolvedEvent: {
         title: event?.title || "Evento não configurado",
-        color: event?.color || "#d10a0a",
+        color: event?.color || "#F50080",
         imageUrl: event?.imageUrl || "",
         saturdayDate: saturdayDate.toLocaleDateString("pt-BR"),
         isoDate,
@@ -6861,15 +6716,15 @@ app.post("/api/vouchers/send-email", async (req, res) => {
     let htmlContent = "";
 
     if (type === 'success') {
-      subject = "[Clube Soho] Voucher - Primeira Vez";
+      subject = "[Hunter Club] Voucher - Primeira Vez";
       htmlContent = `
         <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 40px; text-align: center; border-radius: 8px; max-width: 600px; margin: 0 auto; border: 1px solid #1a1a1a;">
-          <h1 style="color: #d10a0a; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">Clube Soho</h1>
+          <h1 style="color: #F50080; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">Hunter Club</h1>
           <p style="font-size: 16px; color: #cccccc; margin-top: 20px;">Olá <strong>${nome || "Cliente"}</strong>,</p>
-          <p style="font-size: 16px; color: #cccccc;">Seja muito bem-vindo ao Clube Soho!</p>
-          <div style="background-color: #1a1a1a; border: 1px solid #d10a0a; border-radius: 6px; padding: 20px; margin: 30px 0; display: inline-block;">
+          <p style="font-size: 16px; color: #cccccc;">Seja muito bem-vindo ao Hunter Club!</p>
+          <div style="background-color: #1a1a1a; border: 1px solid #F50080; border-radius: 6px; padding: 20px; margin: 30px 0; display: inline-block;">
             <p style="font-size: 14px; text-transform: uppercase; margin: 0 0 10px 0; color: #888888; letter-spacing: 1px;">Voucher de Consumação</p>
-            <p style="font-size: 32px; font-weight: bold; color: #d10a0a; margin: 0 0 10px 0;">R$ 30,00</p>
+            <p style="font-size: 32px; font-weight: bold; color: #F50080; margin: 0 0 10px 0;">R$ 30,00</p>
             <p style="font-size: 18px; font-family: monospace; font-weight: bold; color: #ffffff; background-color: #000000; padding: 8px 15px; border-radius: 4px; display: inline-block; margin: 0;">${codigo}</p>
           </div>
           <p style="font-size: 14px; color: #888888; margin-bottom: 30px;">Validade de utilização: <strong>${validade}</strong></p>
@@ -6878,15 +6733,15 @@ app.post("/api/vouchers/send-email", async (req, res) => {
         </div>
       `;
     } else if (type === 'safadinho') {
-      subject = "[Clube Soho] Voucher - Safadinho!";
+      subject = "[Hunter Club] Voucher - Safadinho!";
       htmlContent = `
         <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 40px; text-align: center; border-radius: 8px; max-width: 600px; margin: 0 auto; border: 1px solid #1a1a1a;">
-          <h1 style="color: #d10a0a; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">Clube Soho</h1>
+          <h1 style="color: #F50080; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">Hunter Club</h1>
           <p style="font-size: 16px; color: #cccccc; margin-top: 20px;">Olá <strong>${nome || "Cliente"}</strong>,</p>
           <p style="font-size: 16px; color: #cccccc; line-height: 1.6;">Identificamos que você já possui um cadastro recente em nosso banco de dados. Para garantir o uso justo do nosso benefício de boas-vindas, limitamos a emissão de novos vouchers a um período de carência de <strong>90 dias</strong>.</p>
           <div style="background-color: #1a1a1a; border: 1px solid #333333; border-radius: 6px; padding: 20px; margin: 30px 0; display: inline-block;">
             <p style="font-size: 14px; text-transform: uppercase; margin: 0 0 10px 0; color: #888888; letter-spacing: 1px;">Carência Restante</p>
-            <p style="font-size: 28px; font-weight: bold; color: #d10a0a; margin: 0;">${diasRestantes} dias</p>
+            <p style="font-size: 28px; font-weight: bold; color: #F50080; margin: 0;">${diasRestantes} dias</p>
           </div>
           <p style="font-size: 14px; color: #888888; margin-bottom: 30px;">Após este período, você poderá solicitar um novo voucher promocional.</p>
           <hr style="border: 0; border-top: 1px solid #222222; margin: 30px 0;" />
@@ -6917,40 +6772,11 @@ app.post("/api/vouchers/send-email", async (req, res) => {
 // =========================================================================
 // LISTA NEGRA CENTRAL E BLOQUEIO DE COMPRAS / FORMULÁRIOS NO SERVIDOR
 // =========================================================================
-const SERVER_BLOCKED_EMAILS = [
-  'andergomes.sp@gmail.com',
-  'andergomesx@gmail.com',
-  'jornalistarogeraugusto@hotmail.com',
-  'jornalisstarogeraugusto@hotmail.com',
-  'naouestrada@gmail.com',
-  'victorlamotta@hotmail.com',
-  'simplyeidi@yahoo.com',
-  'simplyeidi@gmail.com',
-  'marcos@multimaxmkt.com.br',
-  'ssmdlca@gmail.com',
-  'klebercol@gmail.com',
-  'roberthol@gmail.com'
-];
+const SERVER_BLOCKED_EMAILS: string[] = [];
 
-const SERVER_BLOCKED_PHONES = [
-  '11983353793',
-  '5511983353793',
-  '19996806912',
-  '5519996806912',
-  '996806912',
-  '11933145051',
-  '5511933145051',
-  '933145051',
-  '11988675200',
-  '5511988675200',
-  '988675200'
-];
+const SERVER_BLOCKED_PHONES: string[] = [];
 
-const SERVER_BLOCKED_CPFS = [
-  '10213960877',
-  '29597096838',
-  '37626480856'
-];
+const SERVER_BLOCKED_CPFS: string[] = [];
 
 function isBlockedCustomer(data: { email?: string; phone?: string; whatsapp?: string; document?: string; cpf?: string; name?: string; firstName?: string; lastName?: string }): { blocked: boolean; reason?: string } {
   const email = String(data.email || '').trim().toLowerCase();
@@ -6962,37 +6788,22 @@ function isBlockedCustomer(data: { email?: string; phone?: string; whatsapp?: st
     if (SERVER_BLOCKED_EMAILS.some(e => email === e || email.includes(e))) {
       return { blocked: true, reason: "E-mail bloqueado para operações no sistema." };
     }
-    if (email.includes('jornalistarogeraugusto') || email.includes('jornalisstarogeraugusto') || email.includes('simplyeidi') || email.includes('multimaxmkt')) {
-      return { blocked: true, reason: "E-mail bloqueado para operações no sistema." };
-    }
+    
   }
 
   if (phone) {
     if (SERVER_BLOCKED_PHONES.some(p => phone.includes(p) || phone === p || p.includes(phone))) {
       return { blocked: true, reason: "Telefone/WhatsApp bloqueado para operações no sistema." };
     }
-    if (phone.includes('19996806912') || phone.endsWith('996806912') || phone.includes('988675200')) {
-      return { blocked: true, reason: "Telefone/WhatsApp bloqueado para operações no sistema." };
-    }
+    
   }
 
   if (cpf) {
-    if (SERVER_BLOCKED_CPFS.includes(cpf) || cpf.includes('29597096838')) {
+    if (SERVER_BLOCKED_CPFS.includes(cpf)) {
       return { blocked: true, reason: "CPF/Documento bloqueado para operações no sistema." };
     }
   }
 
-  if (fullName === 'eidi' || fullName.includes('eidi san') || (fullName.startsWith('eidi ') && fullName.length < 15)) {
-    return { blocked: true, reason: 'Cadastro/Compra não autorizada no sistema (Blacklist).' };
-  }
-
-  if (fullName.includes('victor') && fullName.includes('motta')) {
-    return { blocked: true, reason: "Cadastro/Compra não autorizada no sistema (Blacklist)." };
-  }
-
-  if (fullName.includes('rogerio') && fullName.includes('filgueiras')) {
-    return { blocked: true, reason: "Cadastro não autorizado para operações no sistema." };
-  }
 
   return { blocked: false };
 }
@@ -7401,15 +7212,15 @@ app.post("/api/vouchers/verify-and-issue", async (req, res) => {
 
         // Disparar e-mail Safadinho
         try {
-          const subject = "[Clube Soho] Voucher - Safadinho!";
+          const subject = "[Hunter Club] Voucher - Safadinho!";
           const htmlContent = `
             <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 40px; text-align: center; border-radius: 8px; max-width: 600px; margin: 0 auto; border: 1px solid #1a1a1a;">
-              <h1 style="color: #d10a0a; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">Clube Soho</h1>
+              <h1 style="color: #F50080; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">Hunter Club</h1>
               <p style="font-size: 16px; color: #cccccc; margin-top: 20px;">Olá <strong>${nome || "Cliente"}</strong>,</p>
               <p style="font-size: 16px; color: #cccccc; line-height: 1.6;">Identificamos que você já possui um cadastro recente com voucher emitido em nosso banco de dados. Para garantir o uso justo do nosso benefício de boas-vindas, limitamos a emissão de novos vouchers a um período de carência de <strong>90 dias</strong>.</p>
               <div style="background-color: #1a1a1a; border: 1px solid #333333; border-radius: 6px; padding: 20px; margin: 30px 0; display: inline-block;">
                 <p style="font-size: 14px; text-transform: uppercase; margin: 0 0 10px 0; color: #888888; letter-spacing: 1px;">Carência Restante</p>
-                <p style="font-size: 28px; font-weight: bold; color: #d10a0a; margin: 0;">${daysRemaining} dias</p>
+                <p style="font-size: 28px; font-weight: bold; color: #F50080; margin: 0;">${daysRemaining} dias</p>
               </div>
               <p style="font-size: 14px; color: #888888; margin-bottom: 30px;">Após este período, você poderá solicitar um novo voucher promocional.</p>
               <hr style="border: 0; border-top: 1px solid #222222; margin: 30px 0;" />
@@ -7559,15 +7370,15 @@ app.post("/api/vouchers/verify-and-issue", async (req, res) => {
 
     // 3. Enviar e-mail de voucher de boas-vindas
     try {
-      const subject = "[Clube Soho] Voucher - Primeira Vez";
+      const subject = "[Hunter Club] Voucher - Primeira Vez";
       const htmlContent = `
         <div style="font-family: Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; padding: 40px; text-align: center; border-radius: 8px; max-width: 600px; margin: 0 auto; border: 1px solid #1a1a1a;">
-          <h1 style="color: #d10a0a; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">Clube Soho</h1>
+          <h1 style="color: #F50080; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">Hunter Club</h1>
           <p style="font-size: 16px; color: #cccccc; margin-top: 20px;">Olá <strong>${nomeCompleto}</strong>,</p>
-          <p style="font-size: 16px; color: #cccccc;">Seja muito bem-vindo ao Clube Soho!</p>
-          <div style="background-color: #1a1a1a; border: 1px solid #d10a0a; border-radius: 6px; padding: 20px; margin: 30px 0; display: inline-block;">
+          <p style="font-size: 16px; color: #cccccc;">Seja muito bem-vindo ao Hunter Club!</p>
+          <div style="background-color: #1a1a1a; border: 1px solid #F50080; border-radius: 6px; padding: 20px; margin: 30px 0; display: inline-block;">
             <p style="font-size: 14px; text-transform: uppercase; margin: 0 0 10px 0; color: #888888; letter-spacing: 1px;">Voucher de Consumação</p>
-            <p style="font-size: 32px; font-weight: bold; color: #d10a0a; margin: 0 0 10px 0;">R$ 30,00</p>
+            <p style="font-size: 32px; font-weight: bold; color: #F50080; margin: 0 0 10px 0;">R$ 30,00</p>
             <p style="font-size: 18px; font-family: monospace; font-weight: bold; color: #ffffff; background-color: #000000; padding: 8px 15px; border-radius: 4px; display: inline-block; margin: 0;">${codigoVoucher}</p>
           </div>
           <p style="font-size: 14px; color: #888888; margin-bottom: 30px;">Validade de utilização: <strong>${validadeStr}</strong></p>
@@ -8204,7 +8015,7 @@ app.post("/api/mercadopago/create-preference", async (req, res) => {
     if (type === "evento") {
       const singleItem = Array.isArray(items) ? items[0] : items;
       mpItems.push({
-        title: singleItem?.title || "Ingresso Clube Soho",
+        title: singleItem?.title || "Ingresso Hunter Club",
         quantity: Number(singleItem?.quantity) || 1,
         unit_price: Number(singleItem?.price),
         currency_id: "BRL",
@@ -8604,7 +8415,7 @@ export const getFirestoreDB = async (admin: any) => {
   }
 
   // Fallback seguro usando CLIENT-SIDE SDK apontando para o projeto configurado em firebase-applet-config.json
-  console.log("[FIRESTORE] Inicializando conexão via Client-Side SDK para:", config.projectId || "clubesoho-cloud");
+  console.log("[FIRESTORE] Inicializando conexão via Client-Side SDK para:", config.projectId || "hunterclub-cloud");
   const { initializeApp: initClientApp, getApps: getClientApps } = await import("firebase/app");
   const firestoreModule = await import("firebase/firestore");
   const { getFirestore: getClientFirestore } = firestoreModule;
@@ -8684,7 +8495,7 @@ async function getSmtpConfig(db: any) {
           user: data.user,
           pass: data.pass,
           from: data.from || data.user,
-          fromName: data.fromName || "Clube Soho"
+          fromName: data.fromName || "Hunter Club"
         };
       }
     }
@@ -8697,10 +8508,10 @@ async function getSmtpConfig(db: any) {
           host: data.smtp_host || "smtp.gmail.com",
           port: data.smtp_port || 587,
           secure: data.smtp_secure === true,
-          user: data.emailSenderAddress || "sohoclube@gmail.com",
+          user: data.emailSenderAddress || "hunterclubsp@gmail.com",
           pass: data.smtp_password,
-          from: data.emailSenderAddress || "sohoclube@gmail.com",
-          fromName: data.emailSenderName || "Clube Soho"
+          from: data.emailSenderAddress || "hunterclubsp@gmail.com",
+          fromName: data.emailSenderName || "Hunter Club"
         };
       }
     }
@@ -8715,7 +8526,7 @@ async function getSmtpConfig(db: any) {
     user: process.env.SMTP_USER || "",
     pass: process.env.SMTP_PASSWORD || "",
     from: process.env.SMTP_FROM || "",
-    fromName: "Clube Soho"
+    fromName: "Hunter Club"
   };
 }
 
@@ -8725,7 +8536,7 @@ function replaceTemplateVariables(template: string, data: Record<string, any> = 
 
   const mapping: Record<string, string> = {
     assunto: data.assunto || data.subject || data.motivo || data.origem || "Contato",
-    evento: data.evento || data.eventTitle || data.eventoNome || data.itemTitle || data.title || "Clube Soho",
+    evento: data.evento || data.eventTitle || data.eventoNome || data.itemTitle || data.title || "Hunter Club",
     produto: data.produto || data.itemTitle || data.title || "Produto",
     tipo: data.tipo || data.serviceType || data.modalidade || "Agendamento",
     nome: data.nome || data.name || data.clienteNome || (data.firstName ? `${data.firstName} ${data.lastName || ''}`.trim() : "") || "Cliente",
@@ -8743,7 +8554,7 @@ function replaceTemplateVariables(template: string, data: Record<string, any> = 
     voucher: data.voucher || data.codigoVoucher || data.codigoIngresso || data.voucherCode || data.codigo || "",
     pontos: data.pontos !== undefined ? String(data.pontos) : "",
     periodo: data.periodo || new Date().toLocaleDateString("pt-BR"),
-    titulo: data.titulo || data.title || "Clube Soho"
+    titulo: data.titulo || data.title || "Hunter Club"
   };
 
   for (const [key, val] of Object.entries(mapping)) {
@@ -8853,19 +8664,11 @@ async function queueEmail(
     ));
 
     if (isNotifyFlow) {
-      finalToEmail = settings.emailSenderAddress || "sohoclube@gmail.com";
-      // O ÚNICO e-mail que vai em cópia para o Anderson é o relatório de fechamento de caixa
-      if (isFechamentoCaixa) {
-        ccEmail = "andergomes.sp@gmail.com";
-      } else {
-        ccEmail = "";
-      }
-    }
-
-    // Trava de segurança estrita: andergomesx@gmail.com ou andergomes.sp@gmail.com nunca em cópia fora do fechamento de caixa
-    if (!isFechamentoCaixa && ccEmail && (ccEmail.includes("andergomes.sp@gmail.com") || ccEmail.includes("andergomesx@gmail.com"))) {
+      finalToEmail = settings.emailSenderAddress || "hunterclubsp@gmail.com";
       ccEmail = "";
     }
+
+    
 
     // Deduplicação em memória rápida (impede envios concorrentes disparados em milissegundos)
     const nowMs = Date.now();
@@ -9296,24 +9099,24 @@ async function processEmailAutomations(
     if (type === "evento") {
       if (status === "approved") {
         flowId = "ev_aprovada";
-        subjectTemplate = "[Clube Soho] Ingresso Comprado! - {evento}";
+        subjectTemplate = "[Hunter Club] Ingresso Comprado! - {evento}";
       } else if (status === "pending") {
         flowId = "ev_interesse"; // mapping pending pix here
-        subjectTemplate = "[Clube Soho] Pagamento Pendente - {evento}";
+        subjectTemplate = "[Hunter Club] Pagamento Pendente - {evento}";
       } else if (status === "rejected" || status === "cancelled") {
         flowId = "ev_recusada";
-        subjectTemplate = "[Clube Soho] Pagamento Recusado - {evento}";
+        subjectTemplate = "[Hunter Club] Pagamento Recusado - {evento}";
       }
     } else if (type === "produto") {
       if (status === "approved") {
         flowId = "loj_aprovada";
-        subjectTemplate = "[Clube Soho] Compra Aprovada - {produto}";
+        subjectTemplate = "[Hunter Club] Compra Aprovada - {produto}";
       } else if (status === "pending") {
         flowId = "loj_abandono";
-        subjectTemplate = "[Clube Soho] Pagamento Pendente - {produto}";
+        subjectTemplate = "[Hunter Club] Pagamento Pendente - {produto}";
       } else if (status === "rejected" || status === "cancelled") {
         flowId = "loj_recusada";
-        subjectTemplate = "[Clube Soho] Pagamento Recusado - {produto}";
+        subjectTemplate = "[Hunter Club] Pagamento Recusado - {produto}";
       }
     }
 
@@ -9375,10 +9178,10 @@ async function processEmailAutomations(
 
     const defaultEmailBody = `
       <div style="font-family: sans-serif; color: #fff; background-color: #000; padding: 20px;">
-        <h2 style="color: #d10a0a;">${finalSubject}</h2>
+        <h2 style="color: #F50080;">${finalSubject}</h2>
         <p>Olá ${payer.firstName},</p>
         <p>O status do seu pedido é: <strong style="text-transform: uppercase;">${status}</strong>.</p>
-        <div style="background-color: #111; padding: 15px; border-left: 4px solid #d10a0a; margin: 15px 0;">
+        <div style="background-color: #111; padding: 15px; border-left: 4px solid #F50080; margin: 15px 0;">
            <p style="margin: 0 0 10px 0;"><strong>Item:</strong> ${itemTitle}</p>
            <p style="margin: 0 0 10px 0;"><strong>Valor Total:</strong> R$ ${totalAmount.toFixed(2).replace('.', ',')}</p>
            ${codigoVoucher ? `<p style="margin: 0;"><strong>Referência/Voucher:</strong> ${codigoVoucher}</p>` : ''}
@@ -9389,7 +9192,7 @@ async function processEmailAutomations(
              🎉 PARABÉNS! VOCÊ GANHOU R$ 30,00 DE CONSUMAÇÃO!
            </h3>
            <p style="margin: 0 0 10px 0; font-size: 13px; color: #e5e5e5;">
-             Por ser o seu 1º cadastro no Clube Soho, você ganhou um voucher exclusivo de <strong>R$ 30,00 de consumação</strong> no bar durante o evento!
+             Por ser o seu 1º cadastro no Hunter Club, você ganhou um voucher exclusivo de <strong>R$ 30,00 de consumação</strong> no bar durante o evento!
            </p>
            <p style="margin: 0 0 6px 0; font-size: 14px;">
              <strong>Código do seu Voucher de Consumo:</strong> 
@@ -9405,7 +9208,7 @@ async function processEmailAutomations(
         ${status === 'approved' ? `<p>Sua compra foi aprovada! O comprovante ou voucher está garantido. Em breve entraremos em contato com mais detalhes ou basta apresentar a referência na portaria.</p>` : ''}
         ${status === 'rejected' || status === 'cancelled' ? `<p>Infelizmente não foi possível concluir sua compra. Por favor, tente novamente utilizando outra forma de pagamento.</p>` : ''}
         <br/><br/>
-        <p>Obrigado,<br/>Clube Soho</p>
+        <p>Obrigado,<br/>Hunter Club</p>
       </div>
     `;
 
@@ -9435,8 +9238,8 @@ async function processEmailAutomations(
        const internalSubject = type === "evento" ? `NOVO Ingresso Comprado - ${itemTitle}` : `NOVO Compra Feita - ${itemTitle}`;
        const internalBody = `
           <div style="font-family: sans-serif; color: #fff; background-color: #000; padding: 20px;">
-            <h2 style="color: #d10a0a;">Notificação Interna: Compra Aprovada</h2>
-            <div style="background-color: #111; padding: 15px; border-left: 4px solid #d10a0a;">
+            <h2 style="color: #F50080;">Notificação Interna: Compra Aprovada</h2>
+            <div style="background-color: #111; padding: 15px; border-left: 4px solid #F50080;">
                <p><strong>Cliente:</strong> ${payer.firstName} ${payer.lastName}</p>
                <p><strong>Email:</strong> ${payer.email}</p>
                <p><strong>Telefone:</strong> ${payer.phone}</p>
@@ -9449,7 +9252,7 @@ async function processEmailAutomations(
           </div>
        `;
        const internalFlowId = type === "evento" ? "n_ingresso" : "n_loja";
-       await queueEmail(db, "sohoclube@gmail.com", internalSubject, internalBody, {
+       await queueEmail(db, "hunterclubsp@gmail.com", internalSubject, internalBody, {
          flowId: internalFlowId,
          idempotencyKey: `internal_${logId}`,
          data: emailDataPayload
@@ -9510,7 +9313,7 @@ async function syncContactToGoogleContacts(
     }
 
     const tagsStr = (contactData.tags || []).join(", ");
-    const biographyText = `Clube Soho - Cliente sincronizado automaticamente.\nTags: ${tagsStr}\nWhatsApp: ${phone}`;
+    const biographyText = `Hunter Club - Cliente sincronizado automaticamente.\nTags: ${tagsStr}\nWhatsApp: ${phone}`;
 
     const contactPayload: any = {
       names: [
@@ -9606,17 +9409,17 @@ function setupCaixasFechadosRealtimeSync(db: any) {
         
         const emailBody = `
           <div style="font-family: sans-serif; color: #fff; background-color: #000; padding: 20px; max-width: 600px; margin: 0 auto; border: 1px solid #222;">
-            <h2 style="color: #d10a0a; text-align: center; border-bottom: 2px solid #d10a0a; padding-bottom: 10px; margin-bottom: 20px;">
+            <h2 style="color: #F50080; text-align: center; border-bottom: 2px solid #F50080; padding-bottom: 10px; margin-bottom: 20px;">
               RELATÓRIO DE FECHAMENTO DE CAIXA
             </h2>
-            <div style="background-color: #111; padding: 15px; border-left: 4px solid #d10a0a; margin-bottom: 20px;">
+            <div style="background-color: #111; padding: 15px; border-left: 4px solid #F50080; margin-bottom: 20px;">
               <p style="margin: 5px 0;"><strong>Evento:</strong> ${reportData.evento || "Sem Evento"}</p>
               <p style="margin: 5px 0;"><strong>Abertura:</strong> ${reportData.dataAbertura ? new Date(reportData.dataAbertura).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "N/A"}</p>
               <p style="margin: 5px 0;"><strong>Fechamento:</strong> ${reportData.dataFechamento ? new Date(reportData.dataFechamento).toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" }) : "N/A"}</p>
               <p style="margin: 5px 0;"><strong>Operador:</strong> ${reportData.funcionarioFechamento || "N/A"}</p>
             </div>
             
-            <h3 style="color: #d10a0a; margin-top: 20px; border-bottom: 1px solid #333; padding-bottom: 5px;">VALORES DO SISTEMA</h3>
+            <h3 style="color: #F50080; margin-top: 20px; border-bottom: 1px solid #333; padding-bottom: 5px;">VALORES DO SISTEMA</h3>
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
               <tr>
                 <td style="padding: 8px 0; color: #aaa;">Fundo de Caixa (Inicial):</td>
@@ -9631,11 +9434,11 @@ function setupCaixasFechadosRealtimeSync(db: any) {
                 <td style="padding: 8px 0; text-align: right; font-weight: bold;">${formatCurrency(reportData.totalMaquininhaSistema)}</td>
               </tr>
               <tr style="border-top: 1px solid #333;">
-                <td style="padding: 8px 0; font-weight: bold; color: #d10a0a;">Faturamento Líquido:</td>
-                <td style="padding: 8px 0; text-align: right; font-weight: bold; color: #d10a0a;">${formatCurrency(reportData.faturamentoLiquido)}</td>
+                <td style="padding: 8px 0; font-weight: bold; color: #F50080;">Faturamento Líquido:</td>
+                <td style="padding: 8px 0; text-align: right; font-weight: bold; color: #F50080;">${formatCurrency(reportData.faturamentoLiquido)}</td>
               </tr>
             </table>
-            <h3 style="color: #d10a0a; margin-top: 20px; border-bottom: 1px solid #333; padding-bottom: 5px;">VALORES CONFERIDOS (INFORMADOS)</h3>
+            <h3 style="color: #F50080; margin-top: 20px; border-bottom: 1px solid #333; padding-bottom: 5px;">VALORES CONFERIDOS (INFORMADOS)</h3>
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
               <tr>
                 <td style="padding: 8px 0; color: #aaa;">Dinheiro em Caixa:</td>
@@ -9646,7 +9449,7 @@ function setupCaixasFechadosRealtimeSync(db: any) {
                 <td style="padding: 8px 0; text-align: right; font-weight: bold;">${formatCurrency(reportData.valorInformadoMaquininha)}</td>
               </tr>
             </table>
-            <h3 style="color: #d10a0a; margin-top: 20px; border-bottom: 1px solid #333; padding-bottom: 5px;">DIVERGÊNCIAS</h3>
+            <h3 style="color: #F50080; margin-top: 20px; border-bottom: 1px solid #333; padding-bottom: 5px;">DIVERGÊNCIAS</h3>
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
               <tr>
                 <td style="padding: 8px 0; color: #aaa;">Diferença em Dinheiro:</td>
@@ -9673,13 +9476,13 @@ function setupCaixasFechadosRealtimeSync(db: any) {
             `}
             
             <p style="text-align: center; color: #666; font-size: 11px; margin-top: 30px; border-top: 1px solid #222; padding-top: 15px;">
-              Este é um e-mail automático gerado pelo sistema PDV do Clube Soho.
+              Este é um e-mail automático gerado pelo sistema PDV do Hunter Club.
             </p>
           </div>
         `;
-        const sent = await queueEmail(db, "sohoclube@gmail.com", subject, emailBody, {
+        const sent = await queueEmail(db, "hunterclubsp@gmail.com", subject, emailBody, {
           flowId: "pdv_fatura",
-          cc: "andergomes.sp@gmail.com"
+          cc: ""
         });
         
         try {
@@ -9771,7 +9574,7 @@ app.post("/api/admin/gmail/export-csv", express.json({ limit: "50mb" }), async (
     const mailOptions = {
       from: fromString,
       to: smtpConfig.from, // Send it to the administrator sender account
-      subject: "Exportação de Contatos - Clube Soho",
+      subject: "Exportação de Contatos - Hunter Club",
       html: "<p>Segue em anexo a exportação dos contatos para importação no Google Contacts.</p>",
       attachments: [
         {
@@ -9944,7 +9747,7 @@ async function grantReplayVipIfEligible(
     if (targetEmail && targetEmail.includes("@") && !BLOCKED_INVALID_EMAILS.has(targetEmail)) {
       try {
         let isFlowActive = true;
-        let subjectTemplate = "[Clube Soho] 🔥 PROMOÇÃO REPLAY ATIVADA! Seu VIP para Segunda ({data_segunda}) está garantido";
+        let subjectTemplate = "[Hunter Club] 🔥 PROMOÇÃO REPLAY ATIVADA! Seu VIP para Segunda ({data_segunda}) está garantido";
         let customHtml = "";
 
         const flowSnap = await db.collection("email_flows").doc("promo_replay").get();
@@ -9969,19 +9772,19 @@ async function grantReplayVipIfEligible(
           const innerContent = customHtml
             ? replaceTemplateVariables(customHtml, payload)
             : `
-              <h3 style="color:#d10a0a;margin-top:0;">🔥 VOCÊ GANHOU UM VIP NA PROMOÇÃO REPLAY!</h3>
+              <h3 style="color:#F50080;margin-top:0;">🔥 VOCÊ GANHOU UM VIP NA PROMOÇÃO REPLAY!</h3>
               <p>Olá <strong>${memberName}</strong>,</p>
-              <p>Por ter garantido seu ingresso de fim de semana (${safeEvent}), você acaba de desbloquear automaticamente <strong>1 Entrada VIP Cortesia</strong> para a próxima <strong>Segunda-feira</strong> no Clube Soho!</p>
-              <div style="background:#111;border:2px solid #d10a0a;padding:20px;border-radius:8px;text-align:center;margin:20px 0;">
-                <p style="margin:0 0 6px 0;color:#d10a0a;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">PROMOÇÃO REPLAY — AUTOMÁTICO NO CADASTRO</p>
+              <p>Por ter garantido seu ingresso de fim de semana (${safeEvent}), você acaba de desbloquear automaticamente <strong>1 Entrada VIP Cortesia</strong> para a próxima <strong>Segunda-feira</strong> no Hunter Club!</p>
+              <div style="background:#111;border:2px solid #F50080;padding:20px;border-radius:8px;text-align:center;margin:20px 0;">
+                <p style="margin:0 0 6px 0;color:#F50080;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">PROMOÇÃO REPLAY — AUTOMÁTICO NO CADASTRO</p>
                 <h2 style="margin:0 0 10px 0;color:#ffffff;font-size:22px;">1 ENTRADA VIP NA SEGUNDA-FEIRA</h2>
-                <p style="margin:0 0 8px 0;font-family:monospace;font-size:20px;color:#d10a0a;font-weight:bold;">${code}</p>
+                <p style="margin:0 0 8px 0;font-family:monospace;font-size:20px;color:#F50080;font-weight:bold;">${code}</p>
                 <p style="margin:0;color:#cccccc;font-size:13px;">Válido exclusivamente em: <strong style="color:#ffffff;">Segunda-feira, ${validadeBR}</strong></p>
               </div>
               <p style="font-size:13px;color:#cccccc;"><strong>Como usar:</strong> Não precisa resgatar nada! Ao chegar na segunda-feira, basta informar seus dados no balcão — seu VIP Replay já aparecerá ativo automaticamente no seu cadastro.</p>
               <p style="font-size:12px;color:#888888;"><em>Importante: Benefício pessoal e não cumulativo. Compras de sexta, sábado e domingo da mesma semana garantem 1 VIP válido exclusivamente para a próxima segunda-feira. Após essa data, o benefício expira automaticamente.</em></p>
               <p style="text-align:center;margin-top:24px;">
-                <a href="https://clubesoho.com.br/clientes" style="background:#d10a0a;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Acessar Minha Área de Membro</a>
+                <a href="https://hunterclub.vercel.app/clientes" style="background:#F50080;color:#ffffff;padding:12px 24px;text-decoration:none;font-weight:bold;border-radius:4px;display:inline-block;text-transform:uppercase;">Acessar Minha Área de Membro</a>
               </p>
             `;
 
@@ -9991,17 +9794,17 @@ async function grantReplayVipIfEligible(
             <head><meta charset="utf-8"/></head>
             <body style="background-color:#000000;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;padding:25px;margin:0;">
               <div style="max-width:600px;margin:0 auto;background-color:#0a0a0a;border:1px solid #222222;border-radius:8px;overflow:hidden;">
-                <div style="background-color:#000000;padding:20px;text-align:center;border-bottom:2px solid #d10a0a;">
-                  <h2 style="color:#d10a0a;margin:0;font-size:22px;text-transform:uppercase;letter-spacing:2px;">CLUBE SOHO</h2>
+                <div style="background-color:#000000;padding:20px;text-align:center;border-bottom:2px solid #F50080;">
+                  <h2 style="color:#F50080;margin:0;font-size:22px;text-transform:uppercase;letter-spacing:2px;">HUNTER CLUB</h2>
                   <p style="color:#888888;font-size:11px;margin:4px 0 0 0;text-transform:uppercase;letter-spacing:1px;">Promoção Replay • VIP Segunda-feira</p>
                 </div>
                 <div style="padding:25px;font-size:14px;line-height:1.6;color:#cccccc;">
                   ${innerContent}
                 </div>
                 <div style="background-color:#050505;border-top:1px solid #1a1a1a;padding:15px 20px;text-align:center;font-size:11px;color:#666666;">
-                  <p style="margin:0 0 4px 0;color:#888888;font-weight:bold;">CLUBE SOHO</p>
-                  <p style="margin:0 0 4px 0;">Setor SCS Quadra 5, Bloco A, Loja 18, nº 34 (Subsolo), Asa Sul, Brasília/DF</p>
-                  <p style="margin:0;">WhatsApp: (61) 98163-0364 | sohoclube@gmail.com</p>
+                  <p style="margin:0 0 4px 0;color:#888888;font-weight:bold;">HUNTER CLUB</p>
+                  <p style="margin:0 0 4px 0;">Avenida São João, 1570 — Loja 05, Santa Cecília, São Paulo/SP</p>
+                  <p style="margin:0;">WhatsApp: (11) 92185-8990 | hunterclubsp@gmail.com</p>
                 </div>
               </div>
             </body>
@@ -10064,8 +9867,7 @@ async function syncPurchaseToCRM(
     let phoneClean = String(payer.phone || "").replace(/\D/g, "");
     const documentClean = String(payer.document || "").replace(/\D/g, "");
 
-    // Strip Anderson's staff credentials if passed for client purchase
-    if (emailLower === 'andergomes.sp@gmail.com') emailLower = '';
+    
     if (phoneClean.includes('11983353793') || phoneClean.includes('983353793')) phoneClean = '';
     
     if (emailLower && BLOCKED_INVALID_EMAILS.has(emailLower)) {
@@ -10550,140 +10352,7 @@ const COMMON_DOMAIN_TYPOS: Record<string, string> = {
   "yaho.com.br": "yahoo.com.br"
 };
 
-const BLOCKED_INVALID_EMAILS = new Set([
-  'aaa@yahoo.com',
-  'adrianinhogurulhos@gmail.com',
-  'aisian_brito@hotmail.com',
-  'alexandrepusch14@gmail.com',
-  'andergomes.sp@gmail',
-  'andergomes.sp@gmail.com',
-  'andergomesx@gmail.com',
-  'andersonfranceschini64@gmail.com',
-  'andreo@gmail.com',
-  'arthurgsanches98@gmail.con',
-  'cadusp@usp.br',
-  'carvalho1.tiago@gmail.com',
-  'causa@usp.br',
-  'coelhogustav@gmail.com',
-  'comissariomarcosherwig@gmail.com',
-  'marcos@multimaxmkt.com.br',
-  'isaacporpinobraz@yahoo.com',
-  'adrianonegreiros@icloud.com',
-  'guztavosilva@icloud.com',
-  'smauelsme@hormail.com',
-  'leandrocarmostro@gmail.com',
-  'kayguy97@gmail.com',
-  'carlos.pirespanzarini@gmail.com',
-  'gabriel.albiere91@gmail.com',
-  'costamarron076@gmail.com',
-  'fabriciocardoso2025@putlook.com',
-  'hnrqalmada@gmail.com',
-  'tomrufino2018@gmail.com',
-  'arquomedesborges58@gmail.com',
-  'eduardo@gmail.com',
-  'jhon@uol.com.br',
-  'arnaldogula13@gmail.com',
-  'wadsonsmachado@gmail.com',
-  'ocris@gmail.com',
-  'edsongeraldo2025@gmail.com',
-  'jhsnajed@gmail.com',
-  'rosariooliveirarosario0333@gmail.com',
-  'izaquelosblanco@usp.br',
-  'redias1005@gmail.com',
-  'valter_paws@yahoo.com',
-  'eloriachar.possani@gmail.com',
-  'leonardoramos221002@gmail.com',
-  'marciogouvs@yahoo.com',
-  'mendespk78@gmail.com',
-  'mariacicera0811989@gmail.com',
-  'euguioliver@gmail.com',
-  'alexabdre.com@hotmail.com',
-  'ascavalcante1987@gmail.com',
-  'accounts@blockchainshipping.com',
-  'souzamc14@gmail.com',
-  'danibotelho101223@gmail.com',
-  'danielapolloh869@icloud.com',
-  'delcigomes88@gmail.com',
-  'diasevangivaldo373@gmail.com',
-  'eduardo@usp.br',
-  'englishmaster@ig.com.br',
-  'errantedirtyroulette@gmail.com',
-  'fabioisrael@hotamail.com',
-  'fatoctbap@gotmail.com',
-  'fe-henmrique@hotmail.com',
-  'fernandofdimiao@gmail.com',
-  'fishgiro@hotmail.co',
-  'gabrielcabralpt@gmail.com',
-  'gigho@glail.com',
-  'glsbus@yahoo.com',
-  'guestevam@seventhinkers.com',
-  'guiilhermeyago@yahoo.com',
-  'heeygus@icloud.com',
-  'incognito.discr@outlook.com',
-  'infinitykitchenmex@gmail.com',
-  'isaqueoliver10@hmail.com',
-  'jleme888@gmail.com',
-  'joaogaspa.brr@gmail.com',
-  'joaogaspar.br@gmail.co',
-  'jon.holguon17@gmail.com',
-  'jonesmiguelsouza@gmail.com',
-  'josenirsous@uol.com.br',
-  'juliomaia8@proton.com',
-  'juliomassoterapeutacesar@gmail.com',
-  'jun.ju@hotmail.com',
-  'junior@gmail.com',
-  'kleberparta@hotmail.com',
-  'leandromuradj.free@gmail.com',
-  'leomrlima@gmail.com',
-  'leonardoleo6641@gmail.com',
-  'levi.tavares.jr@gmail.com',
-  'levitavares@globo.com',
-  'limaferreirajoelson@gmail.com',
-  'litosp2020@otmail.com',
-  'loastoloasto&@gmail.com',
-  'loirodotadosubisso@gmail.com',
-  'lucasbrazz000@outlook.com',
-  'lucasfrwncisco80@hotmail.com',
-  'lucca_guy@gmail.com',
-  'marciopereiraoliveira93@gmail.com',
-  'markuslevu@gmail.com',
-  'martinswalisson39@gmail.com',
-  'matheustoledodecampos@gmail.com',
-  'mhgobbi@hot.com',
-  'mr.gratida@gmail.com',
-  'naotem@gmail.com',
-  'nd@gmail.com',
-  'nyllsouza@gmail.com',
-  'o_quim99@yahoo.com',
-  'orabolds@gmail.com',
-  'osmarferreiraosmar82@gmail.com',
-  'oswaldo2020h@gmail.com',
-  'pablohenrickleite@gmail.com',
-  'paulinhacd@proton.me',
-  'paulo.everton@live.com',
-  'pauloramos1996@hotmai.com',
-  'pedro_tancini@gmail.com',
-  'pedroasi7@gmail.com',
-  'penetra@gmail.com',
-  'praianosol2012@outlook.com',
-  'reinaldoarteixeira@gmail.co',
-  'renata.2013.freitas@gmail.com',
-  'sohoclube@gmail.com',
-  'rodrigovedeschi@gmail.com',
-  'rogger.fernandes10@gmail.co',
-  'samuel.pereir.2012@gmail.com',
-  'silvaarcanjo_6@hotmai.com',
-  'silverthechoixe@gmail.com',
-  'snsj@gmail.com',
-  'spicom83@gmail.com.br',
-  'ssabatine@hotmai.com',
-  'summerdado10@hotmail.com',
-  'teusil2013@gmail.com',
-  'tgoncalves2__@gmail.com',
-  'thiago.tavares.silva98@gmail.com',
-  'vitor.neri93@icloud.com.br',
-  'yousaf@gamil.com'
-]);
+const BLOCKED_INVALID_EMAILS = new Set<string>([]);
 
 // Provedores e domínios permitidos em todos os cadastros e formulários do sistema:
 // 1. Gmail / Google: @gmail.com
@@ -11485,7 +11154,7 @@ app.post("/api/mercadopago/create-payment", async (req, res) => {
          if (items.length === 1 && items[0].title) {
            description = items[0].title;
          } else {
-           description = `Loja Clube Soho (${items.length} itens)`;
+           description = `Loja Hunter Club (${items.length} itens)`;
          }
       }
     }
@@ -11995,14 +11664,14 @@ app.get("/api/mercadopago/status", async (req, res) => {
   }
 });
 
-// SITEMAP XML DINÂMICO OFICIAL CLUBE SOHO (TODAS AS PÁGINAS, EVENTOS E ARTIGOS DO BLOG)
+// SITEMAP XML DINÂMICO OFICIAL HUNTER CLUB (TODAS AS PÁGINAS, EVENTOS E ARTIGOS DO BLOG)
 app.get("/sitemap.xml", async (req, res) => {
   try {
     const { OFFICIAL_UPGRADE_GUIDES, mergeWithOfficialGuides } = await import("./src/data/officialGuides");
     const { OFFICIAL_EVENTS } = await import("./src/data/officialSchedule");
     const host = req.get("host");
     const isLocal = !host || host.includes("localhost") || host.includes("127.0.0.1");
-    const baseUrl = process.env.APP_URL || (isLocal ? "https://clubesoho.com.br" : `https://${host}`);
+    const baseUrl = process.env.APP_URL || (isLocal ? "https://hunterclub.vercel.app" : `https://${host}`);
     const cleanBase = baseUrl.replace(/\/$/, "");
     const today = new Date().toISOString().split("T")[0];
 
@@ -12054,7 +11723,7 @@ app.get("/sitemap.xml", async (req, res) => {
 
     for (const ev of OFFICIAL_EVENTS) {
       const imgBlock = ev.imageUrl
-        ? `\n    <image:image>\n      <image:loc>${escXml(ev.imageUrl)}</image:loc>\n      <image:title>${escXml(`${ev.title} — Clube Soho Brasília`)}</image:title>\n    </image:image>`
+        ? `\n    <image:image>\n      <image:loc>${escXml(ev.imageUrl)}</image:loc>\n      <image:title>${escXml(`${ev.title} — Hunter Club São Paulo`)}</image:title>\n    </image:image>`
         : "";
       urlBlocks.push(
         `  <url>\n    <loc>${escXml(`${cleanBase}/agenda/evento/${ev.id}`)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${ev.clubeDosCuecas ? "0.90" : "0.85"}</priority>${imgBlock}\n  </url>`
@@ -12077,7 +11746,7 @@ app.get("/sitemap.xml", async (req, res) => {
         .toISOString()
         .split("T")[0];
       const imgBlock = g.imageUrl
-        ? `\n    <image:image>\n      <image:loc>${escXml(g.imageUrl)}</image:loc>\n      <image:title>${escXml(g.title || "Clube Soho")}</image:title>\n    </image:image>`
+        ? `\n    <image:image>\n      <image:loc>${escXml(g.imageUrl)}</image:loc>\n      <image:title>${escXml(g.title || "Hunter Club")}</image:title>\n    </image:image>`
         : "";
       urlBlocks.push(
         `  <url>\n    <loc>${escXml(`${cleanBase}/guias/${gSlug}`)}</loc>\n    <lastmod>${lastmodDate}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.90</priority>${imgBlock}\n  </url>`
@@ -12122,7 +11791,7 @@ app.get(["/llms.txt", "/llms-full.txt"], async (req, res) => {
     }
 
     if (!baseContent) {
-      baseContent = `# Clube Soho\n\n> Sauna e cruising bar masculino em Brasília - DF (SCS QD 5 Bloco A, Loja 18, Ed. Nicolas Caminha).\nSite oficial: https://clubesoho.com.br\n`;
+      baseContent = `# Hunter Club\n\n> Clube de entretenimento adulto, música, festas e cruising masculino em São Paulo - SP (Av. São João, 1570 — Loja 05, Santa Cecília).\nSite oficial: https://hunterclub.vercel.app\n`;
     }
 
     // Enriquecimento dinâmico com os artigos oficiais e do Firestore
@@ -12139,12 +11808,12 @@ app.get(["/llms.txt", "/llms-full.txt"], async (req, res) => {
       }
 
       if (mergedGuides.length > 0) {
-        let guidesMarkdown = `\n\n## Artigos Atualizados do Blog e Soho Trends\n`;
+        let guidesMarkdown = `\n\n## Artigos Atualizados do Blog e Guias Hunter\n`;
         mergedGuides.forEach((g: any) => {
           if (g.visible !== false && g.status !== "draft" && g.title) {
             const cleanSlug = g.slug || g.title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
             const desc = g.seoDescription || g.excerpt || (g.content ? g.content.replace(/<[^>]*>/g, '').substring(0, 180) + '...' : '');
-            guidesMarkdown += `- **[${g.title}](https://clubesoho.com.br/guias/${cleanSlug})** (${g.category || 'Curiosidades'})\n  ${desc}\n`;
+            guidesMarkdown += `- **[${g.title}](https://hunterclub.vercel.app/guias/${cleanSlug})** (${g.category || 'Curiosidades'})\n  ${desc}\n`;
           }
         });
         baseContent += guidesMarkdown;
@@ -12193,13 +11862,13 @@ app.get([
       db = null;
     }
 
-    const host = req.get("host") || "clubesoho.com.br";
+    const host = req.get("host") || "hunterclub.vercel.app";
     const isLocalHost = host.includes("localhost") || host.includes("127.0.0.1");
     const origin = isLocalHost ? `http://${host}` : `https://${host}`;
 
-    let title = "Clube Soho | Sauna, Cruising Bar, Eventos e Massagens em Brasília - DF";
-    let description = "Clube Soho no Setor Comercial Sul (SCS QD 5 Bloco A, Loja 18, Ed. Nicolas Caminha), Brasília - DF. Aberto todos os dias a partir das 15h com eventos diários, DJs, Interativos, Karaokê, Bingo e Massagens.";
-    let keywords = "clube soho, clube soho brasília, sauna gay brasília, cruising bar df, clube dos cuecas, soho trends, programação 2026 27";
+    let title = "Hunter Club | Música, Festas e Cruising Masculino em São Paulo - SP";
+    let description = "Hunter Club no Setor Comercial Sul (Av. São João, 1570 — Loja 05, Santa Cecília), São Paulo - SP. Aberto todos os dias a partir das 15h com eventos diários, DJs, Interativos, Karaokê, Bingo e Massagens.";
+    let keywords = "hunter club, hunter club são paulo, cruising bar são paulo, hotbar, santa cecília sp, guias hunter, programação 2026 27";
     let image = DEFAULT_SITE_THUMBNAIL;
     let ogType = "website";
     let canonicalUrl = `${origin}${req.path}`;
@@ -12265,14 +11934,14 @@ app.get([
       }
 
       if (eventDoc) {
-        title = eventDoc.socialShareTitle || (eventDoc.title ? `${eventDoc.title} | Clube Soho` : title);
+        title = eventDoc.socialShareTitle || (eventDoc.title ? `${eventDoc.title} | Hunter Club` : title);
         description = eventDoc.socialShareDesc || eventDoc.description || eventDoc.highlight || description;
         image = eventDoc.socialShareImage || eventDoc.imageUrl || image;
       }
     } else if (isGuideList) {
-      title = "Curiosidades, Soho Trends e Clipping | Clube Soho";
-      description = "Confira a Programação 2026/27, matérias Soho Trends dos DJs residentes, novidades, dicas de bem-estar, massagens e matérias na mídia sobre o Clube Soho em Brasília.";
-      keywords = "blog clube soho, soho trends, djs clube soho brasília, programação 2026 27 clube soho, clube dos cuecas, sauna masculina brasília";
+      title = "Curiosidades, Guias Hunter e Clipping | Hunter Club";
+      description = "Confira a Programação oficial, guias das noites HOTBAR, eventos parceiros e matérias sobre o Hunter Club em Santa Cecília, São Paulo.";
+      keywords = "blog hunter club, guias hunter, djs hunter club são paulo, programação hunter club, hotbar, cruising bar sp são paulo";
       canonicalUrl = `${origin}/guias`;
 
       let allGuides: any[] = OFFICIAL_UPGRADE_GUIDES;
@@ -12295,7 +11964,7 @@ app.get([
           },
           {
             "@type": "ItemList",
-            name: "Artigos e Matérias Soho Trends do Clube Soho",
+            name: "Artigos e Matérias Guias Hunter do Hunter Club",
             numberOfItems: allGuides.length,
             itemListElement: allGuides.map((g: any, idx: number) => ({
               "@type": "ListItem",
@@ -12332,7 +12001,7 @@ app.get([
 
         const canonicalSlug = guideDoc.slug || slug;
         canonicalUrl = `${origin}/guias/${canonicalSlug}`;
-        title = guideDoc.socialShareTitle || guideDoc.seoTitle || `${guideDoc.title} | Clube Soho`;
+        title = guideDoc.socialShareTitle || guideDoc.seoTitle || `${guideDoc.title} | Hunter Club`;
         description = guideDoc.socialShareDesc || guideDoc.seoDescription || guideDoc.excerpt || (guideDoc.content ? guideDoc.content.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().substring(0, 160) : description);
         keywords = guideDoc.keywords || (Array.isArray(guideDoc.tags) ? guideDoc.tags.join(", ") : keywords);
         image = guideDoc.socialShareImage || guideDoc.imageUrl || guideDoc.image || image;
@@ -12340,7 +12009,7 @@ app.get([
 
         const publishedIso = new Date(guideDoc.dataPublicacaoOriginal || guideDoc.createdAt || Date.now()).toISOString();
         const modifiedIso = new Date(guideDoc.dataUltimaAtualizacao || guideDoc.createdAt || Date.now()).toISOString();
-        const authorName = guideDoc.author || guideDoc.authors?.[0] || "Portal Clube Soho";
+        const authorName = guideDoc.author || guideDoc.authors?.[0] || "Portal Hunter Club";
         const sectionName = guideDoc.category || "Curiosidades";
 
         extraMetaTags += `
@@ -12374,11 +12043,11 @@ app.get([
               keywords,
               datePublished: publishedIso,
               dateModified: modifiedIso,
-              author: { "@type": "Organization", name: authorName, url: "https://clubesoho.com.br" },
+              author: { "@type": "Organization", name: authorName, url: "https://hunterclub.vercel.app" },
               publisher: {
                 "@type": "Organization",
-                name: "Clube Soho",
-                url: "https://clubesoho.com.br",
+                name: "Hunter Club",
+                url: "https://hunterclub.vercel.app",
                 logo: { "@type": "ImageObject", url: DEFAULT_SITE_THUMBNAIL },
               },
             },
@@ -12386,7 +12055,7 @@ app.get([
               "@type": "BreadcrumbList",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Início", item: `${origin}/` },
-                { "@type": "ListItem", position: 2, name: "Curiosidades e Soho Trends", item: `${origin}/guias` },
+                { "@type": "ListItem", position: 2, name: "Curiosidades e Guias Hunter", item: `${origin}/guias` },
                 { "@type": "ListItem", position: 3, name: guideDoc.title, item: canonicalUrl },
               ],
             },
@@ -12399,7 +12068,7 @@ app.get([
         const docSnap = await db.collection("pdv_produtos").doc(productId).get().catch(() => null);
         if (docSnap?.exists) {
           const prodDoc = docSnap.data();
-          title = (prodDoc.nome || prodDoc.name) ? `${prodDoc.nome || prodDoc.name} | Loja Clube Soho` : title;
+          title = (prodDoc.nome || prodDoc.name) ? `${prodDoc.nome || prodDoc.name} | Loja Hunter Club` : title;
           description = prodDoc.descricao || prodDoc.description || description;
           image = (prodDoc.images && prodDoc.images[0]) || prodDoc.imagem || prodDoc.image || image;
         }
@@ -12457,7 +12126,7 @@ app.get([
     <meta property="og:image:height" content="630" />
     <meta property="og:url" content="${escAttr(canonicalUrl)}" />
     <meta property="og:type" content="${ogType}" />
-    <meta property="og:site_name" content="Clube Soho" />
+    <meta property="og:site_name" content="Hunter Club" />
     <meta property="og:locale" content="pt_BR" />${extraMetaTags}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escAttr(title)}" />
@@ -12538,7 +12207,7 @@ async function startViteServer() {
               await db.collection("crm_config").doc("settings").set({
                 emailCopyTo: "",
                 emailCopyToEnable: false,
-                emailSenderAddress: "sohoclube@gmail.com"
+                emailSenderAddress: "hunterclubsp@gmail.com"
               }, { merge: true });
               console.log("[BOOT] Configurações de e-mail atualizadas com sucesso!");
             } catch (settingsErr: any) {

@@ -773,7 +773,7 @@ export function PDVFechamento({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           flowId: 'pdv_fatura',
-          recipient: 'sohoclube@gmail.com',
+          recipient: 'hunterclubsp@gmail.com',
           data: {
             data: new Date().toLocaleDateString('pt-BR'),
             total: totaisCaixa.totDinheiro + totaisCaixa.totMaquininha
@@ -787,7 +787,7 @@ export function PDVFechamento({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           flowId: 'pdv_estoque',
-          recipient: 'sohoclube@gmail.com',
+          recipient: 'hunterclubsp@gmail.com',
           data: {
             data: new Date().toLocaleDateString('pt-BR')
           },

@@ -110,7 +110,7 @@ export function AdminHomeConfig({ onBack }: { onBack: () => void }) {
 
     // FEED DE BLOG / NA MÍDIA
     mediaTitle: 'NA MÍDIA',
-    internalMediaTag: 'GUIA SOHO',
+    internalMediaTag: 'GUIA HUNTER',
     mediaSource: 'internal', // 'internal' or 'external'
     mediaLinks: DEFAULT_CLIPPING_ITEMS,
 
@@ -142,7 +142,7 @@ export function AdminHomeConfig({ onBack }: { onBack: () => void }) {
     footerHoursText: 'Segunda-feira: 15:00 às 22:00\nTerça-feira: 15:00 às 22:00\nQuarta-feira: 15:00 às 23:00\nQuinta-feira: 15:00 às 23:00\nSexta-feira: 15:00 às 00:00\nSábado: 15:00 às 00:00\nDomingo: 15:00 às 22:00',
     footerHoursWarning: '*Entrada permitida até 1h antes do fechamento. Em feriados ou eventos especiais, os valores e horários podem mudar.',
     footerEmail: 'contato@hunterclub.vercel.app',
-    footerAddress: 'SCS QD 5 BLOCO A | LOJA 18 | ED NICOLAS CAMINHA | SÃO PAULO - DF | CEP: 70305-919'
+    footerAddress: 'AV. SÃO JOÃO, 1570 — LOJA 05 | SANTA CECÍLIA | SÃO PAULO - SP | CEP: 01211-000'
   });
 
   useEffect(() => {
@@ -266,7 +266,7 @@ export function AdminHomeConfig({ onBack }: { onBack: () => void }) {
               { title: '[Hunter Club] PIG & PISS', link: 'https://chat.whatsapp.com/Hc5bOpMLbjJ16pNXp1qlT1', icon: 'pig', desc: 'Apenas frequentadores e membros que residem em São Paulo. Grupo destinado para quem curte pig, piss, spit e fluidos corporais. Qualquer compartilhamento inadequado ou ofensa resulta em remoção e bloqueio imediato.' },
               { title: '[Hunter Club] FIST CLUB', link: 'https://chat.whatsapp.com/L4L0YjackAr1kC3PX4xJmJ', icon: 'fist', desc: 'Apenas frequentadores e membros das noites de Fisting do clube. Grupo destinado para quem é praticante e frequentador de fist. Saiu por qualquer motivo, só entra fazendo cadastro presencialmente no evento de fisting' },
               { title: '[Hunter Club] SCAT CLUB', link: 'https://chat.whatsapp.com/IWvYLyrrG7nAxCGauh0Rr6', icon: 'poop', desc: 'Apenas frequentadores e membros do evento Scat Raw do clube. Grupo destinado para quem é praticante de scat e praticas extremas. Saiu por qualquer motivo, só entra com o próximo voucher de compra do evento.' },
-              { title: '[Hunter Club] BRASIL', link: 'https://hunterclub.vercel.app/guias/gruposwhatsapprgbarclub', icon: 'whatsapp', desc: 'Lista de links de grupos de whatsapp do Brasil todo' }
+              { title: '[Hunter Club] BRASIL', link: 'https://hunterclub.vercel.app/guias/comunidade-hunter-club', icon: 'whatsapp', desc: 'Lista de links de grupos de whatsapp do Brasil todo' }
           ];
 
           let mergedCommunities = Array.isArray(data.communities) && data.communities.length > 0 ? [...data.communities] : [...fallbackCommunities];

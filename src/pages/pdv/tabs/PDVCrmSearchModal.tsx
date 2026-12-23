@@ -4,7 +4,7 @@ import { collection, query, where, getDocs, getDoc, setDoc, doc, updateDoc, addD
 import { db } from '../../../lib/firebase';
 import { ValidatedInput } from '../../../components/ValidatedInput';
 import { validateName, validateSobrenome, validatePhone, formatPhone, validateEmail, validateCPF, formatName, formatCPF } from '../../../lib/validations';
-import { arePhonesEquivalent, areCpfsEquivalent, areEmailsEquivalent, areNamesEquivalent, isAndersonProprietario, isStaffOrBlockedAdminContact, isVipVitalicio } from '../../../utils/crm';
+import { arePhonesEquivalent, areCpfsEquivalent, areEmailsEquivalent, areNamesEquivalent, isStaffOrBlockedAdminContact, isVipVitalicio } from '../../../utils/crm';
 import { getSaoPauloDayOfWeek, getSaoPauloHour } from '../../../utils/promocoes';
 
 const checkIsVoucherExpired = (validityStr: string | undefined): boolean => {

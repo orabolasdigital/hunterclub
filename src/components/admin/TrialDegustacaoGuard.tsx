@@ -30,7 +30,7 @@ export function TrialDegustacaoGuard({
     [username, displayName]
   );
 
-  const storageKey = activeIdentifier ? `soho_trial_5min_v2_${activeIdentifier}` : "";
+  const storageKey = activeIdentifier ? `hunter_trial_5min_v2_${activeIdentifier}` : "";
 
   const [usedSeconds, setUsedSeconds] = useState<number>(() => {
     if (!storageKey || typeof window === "undefined") return 0;

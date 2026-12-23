@@ -386,30 +386,14 @@ export function isStaffOrBlockedAdminContact(nome?: string, email?: string, phon
   if (nome && isBlockedName(nome)) return true;
   if (email && isBlockedEmail(email)) return true;
   if (phone && isBlockedPhone(phone)) return true;
-  if (cpfOrDoc && (isBlockedCPF(cpfOrDoc) || cpfOrDoc.replace(/\D/g, '').includes('37626480856'))) return true;
+  if (cpfOrDoc && isBlockedCPF(cpfOrDoc)) return true;
 
-  if (nome) {
-    const norm = nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-    if (norm.includes('anderson') && norm.includes('gomes')) return true;
-    if (norm.includes('marcelo') && norm.includes('dogao')) return true;
-    if (norm.includes('rogerio') && norm.includes('filgueiras')) return true;
-    if (norm.includes('victor') && norm.includes('motta')) return true;
-    if (norm === 'eidi' || norm.includes('eidi san') || (norm.startsWith('eidi ') && norm.length < 15)) return true;
-  }
   if (email) {
     const eNorm = email.trim().toLowerCase();
-    if (eNorm.includes('andergomes') || eNorm.includes('andersogmes') || eNorm.includes('rgbarclub') || eNorm.includes('victorlamotta') || eNorm.includes('simplyeidi') || eNorm.includes('multimaxmkt')) return true;
-  }
-  if (phone) {
-    const digits = phone.replace(/\D/g, '');
-    if (digits.length >= 8 && (digits.includes('11983353793') || digits.includes('13992000505') || digits.includes('19996806912') || digits.includes('983353793') || digits.includes('992000505') || digits.includes('933145051') || digits.includes('988675200') || digits.includes('11988675200'))) {
-      return true;
-    }
+    if (eNorm === 'hunterclubsp@gmail.com') return true;
   }
   return false;
 }
-
-export const isAndersonProprietario = isStaffOrBlockedAdminContact;
 
 export function isVipVitalicio(clientOrData?: any): boolean {
   if (!clientOrData) return false;
@@ -432,14 +416,6 @@ export function isVipVitalicio(clientOrData?: any): boolean {
 
 export const addOrUpdateCRMContact = async (data: Partial<CRMContact>, originCanal: string, historyDesc: string, addValue: number = 0) => {
     try {
-        // Strip Anderson's staff credentials if passed
-        if (data.email && data.email.trim().toLowerCase() === 'andergomes.sp@gmail.com') {
-          data.email = '';
-        }
-        if (data.whatsapp && (data.whatsapp.replace(/\D/g, '').includes('11983353793') || data.whatsapp.replace(/\D/g, '').includes('983353793'))) {
-          data.whatsapp = '';
-        }
-
         if (
           (data.email && isBlockedEmail(data.email)) ||
           (data.whatsapp && isBlockedPhone(data.whatsapp)) ||

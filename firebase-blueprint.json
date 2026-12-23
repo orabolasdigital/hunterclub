@@ -194,7 +194,7 @@
     },
     "ClippingItem": {
       "title": "ClippingItem",
-      "description": "Press clipping or directory listing featuring Upgrade Club",
+      "description": "Press clipping or directory listing featuring Hunter Club",
       "type": "object",
       "properties": {
         "order": { "type": "number" },

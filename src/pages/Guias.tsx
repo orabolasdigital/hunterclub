@@ -145,16 +145,16 @@ export function Guias() {
       '@type': 'CollectionPage',
       '@id': `${siteOrigin}/guias#webpage`,
       url: `${siteOrigin}/guias`,
-      name: 'Curiosidades, Soho Trends e Clipping | Hunter Club',
+      name: 'Curiosidades, Guias Hunter e Clipping | Hunter Club',
       description:
-        'Acompanhe a Programação 2026/27, matérias Soho Trends com os DJs residentes, novidades, dicas de bem-estar, massagens e clipping do Hunter Club em São Paulo.',
+        'Acompanhe a Programação 2026/27, matérias Guias Hunter com os DJs residentes, novidades, dicas de bem-estar, massagens e clipping do Hunter Club em São Paulo.',
       inLanguage: 'pt-BR',
       isPartOf: { '@id': `${siteOrigin}/#website` },
     },
     {
       '@type': 'Blog',
       '@id': `${siteOrigin}/guias#blog`,
-      name: 'Portal Hunter Club • Curiosidades & Soho Trends',
+      name: 'Portal Hunter Club • Curiosidades & Guias Hunter',
       url: `${siteOrigin}/guias`,
       inLanguage: 'pt-BR',
       publisher: {
@@ -177,7 +177,7 @@ export function Guias() {
     },
     {
       '@type': 'ItemList',
-      name: 'Artigos e Matérias Soho Trends do Hunter Club',
+      name: 'Artigos e Matérias Guias Hunter do Hunter Club',
       numberOfItems: guides.length,
       itemListElement: guides.map((g, index) => ({
         '@type': 'ListItem',
@@ -190,7 +190,7 @@ export function Guias() {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Início', item: `${siteOrigin}/` },
-        { '@type': 'ListItem', position: 2, name: 'Curiosidades e Soho Trends', item: `${siteOrigin}/guias` },
+        { '@type': 'ListItem', position: 2, name: 'Curiosidades e Guias Hunter', item: `${siteOrigin}/guias` },
       ],
     },
   ];
@@ -198,9 +198,9 @@ export function Guias() {
   return (
     <div className="w-full flex-grow flex flex-col items-center bg-[#050505] min-h-screen text-white">
       <SEO 
-         title="Curiosidades, Soho Trends e Clipping | Hunter Club" 
-         description="Confira a Programação 2026/27, matérias Soho Trends dos DJs residentes, novidades, dicas de bem-estar, massagens e matérias na mídia sobre o Hunter Club em São Paulo." 
-         keywords="blog hunter club, soho trends, djs hunter club brasília, programação 2026 27 hunter club, clube dos cuecas, sauna masculina brasília, curiosidades hunter club"
+         title="Curiosidades, Guias Hunter e Clipping | Hunter Club" 
+         description="Confira a Programação 2026/27, matérias Guias Hunter dos DJs residentes, novidades, dicas de bem-estar, massagens e matérias na mídia sobre o Hunter Club em São Paulo." 
+         keywords="blog hunter club, guias hunter, djs hunter club são paulo, programação hunter club, hotbar, cruising bar sp, curiosidades hunter club"
          url={`${siteOrigin}/guias`}
          jsonLd={blogJsonLd}
          noindex={false}

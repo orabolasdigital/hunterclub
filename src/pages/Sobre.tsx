@@ -143,10 +143,7 @@ function isLegacySobreData(data: Partial<SobreConfig> | null | undefined): boole
   if (!data) return true;
   const blob = `${data.seoTitle || ''} ${data.introText1 || ''} ${data.historyText || ''} ${data.teamTitle || ''}`.toLowerCase();
   return (
-    blob.includes('upgrade club') ||
     blob.includes('hunter club') ||
-    blob.includes('brasília') ||
-    blob.includes('evaldo amorim') ||
     blob.includes('rodrigo camilo') ||
     blob.includes('vila buarque')
   );

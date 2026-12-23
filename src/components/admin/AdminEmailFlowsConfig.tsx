@@ -49,7 +49,7 @@ export const FLOWS_MOCK: Record<string, FlowItem[]> = {
   'Balcão': [
     { id: 'pdv_cadastro', name: '[Hunter Club] CADASTRO NOVO', trigger: 'Primeiro cadastro real pelo PDV', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'user-plus', active: true },
     { id: 'pdv_fechamento', name: '[Hunter Club] FECHAMENTO CLIENTE', trigger: 'Comanda finalizada e paga', time: 'Imediato', recipient: 'E-mail do Cliente', icon: 'receipt', active: true },
-    { id: 'pdv_fatura', name: '[Hunter Club] FECHAMENTO EVENTO', trigger: 'Fechamento oficial do caixa/evento', time: 'Imediato', recipient: 'Clube Oficial + CC: Anderson', icon: 'chart-bar', active: true },
+    { id: 'pdv_fatura', name: '[Hunter Club] FECHAMENTO EVENTO', trigger: 'Fechamento oficial do caixa/evento', time: 'Imediato', recipient: 'Clube Oficial', icon: 'chart-bar', active: true },
     { id: 'pdv_estoque', name: '[Hunter Club] FECHAMENTO ESTOQUE', trigger: 'Fechamento/conferência de estoque', time: 'Imediato', recipient: 'Clube Oficial', icon: 'warning-octagon', active: true },
   ],
   'Membros': [

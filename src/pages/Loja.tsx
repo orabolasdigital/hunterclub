@@ -132,7 +132,7 @@ export function Loja() {
 
       const lojaMap = new Map<string, StoreCatalogProduct & { updatedAt?: number }>();
       lojaSnap.docs.forEach(d => {
-        if (d.id === '_schema_init' || d.id === '_init' || d.id.startsWith('soho_loja_')) return;
+        if (d.id === '_schema_init' || d.id === '_init') return;
         const raw = d.data() as any;
         if (!raw || raw.deletedPlaceholder || !raw.nome) return;
         lojaMap.set(d.id, {
@@ -150,7 +150,6 @@ export function Loja() {
       });
 
       produtosSnap.docs.forEach(d => {
-        if (d.id.startsWith('soho_loja_')) return;
         const item = { id: d.id, ...(d.data() as any) } as StoreCatalogProduct & { updatedAt?: number };
         if (!belongsToStoreGroup(item) && !lojaMap.has(d.id)) return;
         if (item.deletedPlaceholder) {

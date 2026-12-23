@@ -601,7 +601,7 @@ export function StoreCheckoutModal({ isOpen, onClose, cartItems, shippingConfig,
                 <button onClick={() => { setDeliveryData({...deliveryData, type: 'pickup'}); setShippingOption(null); }} className={`p-4 border rounded-xl flex flex-col items-center justify-center gap-2 transition-all relative cursor-pointer ${deliveryData.type === 'pickup' ? 'border-[#3b4cff] bg-[#3b4cff]/10 text-white' : 'border-white/5 hover:border-white/10'}`}>
                   <span className="absolute top-2 right-2 bg-gradient-to-r from-[#1c1a8f] to-[#F50080] text-white font-oswald text-[9px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider">ISENTO</span>
                   <House size={28} />
-                  <span className="font-oswald font-bold text-xs text-center">Retirar no Clube Soho<br/><span className="text-[10px] text-green-400 font-bold font-barlow">Prazo: 3 dias úteis</span></span>
+                  <span className="font-oswald font-bold text-xs text-center">Retirar no Hunter Club<br/><span className="text-[10px] text-green-400 font-bold font-barlow">Prazo: 3 dias úteis</span></span>
                 </button>
                 
                 <button onClick={() => setDeliveryData({...deliveryData, type: 'delivery'})} className={`p-4 border rounded-xl flex flex-col items-center justify-center gap-2 transition-all cursor-pointer ${deliveryData.type === 'delivery' ? 'border-[#3b4cff] bg-[#3b4cff]/10 text-white' : 'border-white/5 hover:border-white/10'}`}>
@@ -614,8 +614,8 @@ export function StoreCheckoutModal({ isOpen, onClose, cartItems, shippingConfig,
                 <div className="bg-[#1c1a8f]/15 border border-[#3b4cff]/30 p-3.5 rounded-xl text-xs text-gray-200 font-barlow flex items-start gap-3 animate-fadeIn">
                   <span className="text-xl">📍</span>
                   <div>
-                    <strong className="text-[#3b4cff] font-oswald uppercase block mb-1 text-xs">Ponto de Retirada no Clube Soho:</strong>
-                    <p className="text-gray-300">SCS QD 5 BLOCO A | LOJA 18 | ED NICOLAS CAMINHA | BRASÍLIA - DF | CEP: 70305-919</p>
+                    <strong className="text-[#3b4cff] font-oswald uppercase block mb-1 text-xs">Ponto de Retirada no Hunter Club:</strong>
+                    <p className="text-gray-300">AV. SÃO JOÃO, 1570 — LOJA 05 | SANTA CECÍLIA | SÃO PAULO - SP | CEP: 01211-000</p>
                     <p className="mt-1 text-green-400 font-semibold">✓ Prazo: Seu pedido estará disponível para retirada em até <strong>3 dias úteis</strong> após a aprovação.</p>
                   </div>
                 </div>
@@ -713,7 +713,7 @@ export function StoreCheckoutModal({ isOpen, onClose, cartItems, shippingConfig,
               <label className="flex items-start gap-3 p-4 border border-white/5 cursor-pointer hover:border-white/10 transition-colors bg-white/2 rounded-xl select-none">
                 <input type="checkbox" checked={agreedToPolicies} onChange={e => {setAgreedToPolicies(e.target.checked); setErrorMsg('');}} className="mt-1 accent-[#F50080] w-5 h-5 cursor-pointer"/>
                 <span className="font-barlow text-xs text-gray-400 leading-normal">
-                  Declaro que li, compreendi e aceito integralmente todas as diretrizes de envio, prazos de entrega e políticas de troca da loja digital da Clube Soho.
+                  Declaro que li, compreendi e aceito integralmente todas as diretrizes de envio, prazos de entrega e políticas de troca da loja digital da Hunter Club.
                 </span>
               </label>
             </div>

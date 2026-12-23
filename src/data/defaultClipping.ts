@@ -22,18 +22,11 @@ export function isLegacyRgClippingList(items: any[]): boolean {
     const desc = String(m?.desc || '').toLowerCase();
     const img = String(m?.img || m?.image || '').toLowerCase();
     return (
-      url.includes('rg-bar-club') ||
-      url.includes('rgbarclub') ||
-      url.includes('guiagaybrasilia') ||
-      url.includes('clube-soho') ||
+      url.includes('hunter-') ||
       url.includes('upgrade-club') ||
       img.includes('wixstatic.com') ||
       title.includes('stank room') ||
-      title.includes('upgrade club') ||
-      title.includes('sauna gay soho') ||
-      desc.includes('rg bar') ||
-      desc.includes('setor comercial sul') ||
-      desc.includes('upgrade club')
+      desc.includes('setor comercial sul') ||false
     );
   });
 }

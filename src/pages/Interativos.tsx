@@ -6,7 +6,7 @@ import { PromoBannerRenderer } from '../components/PromoBannerRenderer';
 import {
   Interativo,
   InterativoPosicao,
-  OFFICIAL_SOHO_DJS,
+  OFFICIAL_HUNTER_DJS,
   isInterativoPublished,
   getInterativoPhotoUrl,
   getSafeExternalUrl,
@@ -90,22 +90,13 @@ export function Interativos() {
         const list: Interativo[] = snap.docs
           .map((d) => ({ id: d.id, ...(d.data() as any) } as Interativo))
           .filter((item) => item.id !== '_init' && isInterativoPublished(item));
-        const hasPetson = list.some(
-          (item) =>
-            item.id === 'dj_petson' ||
-            (item.nome || '').toLowerCase().includes('petson')
-        );
-        const petsonDefault = OFFICIAL_SOHO_DJS.find((d) => d.id === 'dj_petson');
-        if (list.length > 0 && !hasPetson && petsonDefault) {
-          list.push(petsonDefault);
-        }
         list.sort((a, b) =>
           (a.apelido || a.nome || '').localeCompare(b.apelido || b.nome || '', 'pt-BR')
         );
-        setInterativos(list.length > 0 ? list : OFFICIAL_SOHO_DJS);
+        setInterativos(list.length > 0 ? list : OFFICIAL_HUNTER_DJS);
       } catch (err) {
         console.error('Erro ao carregar casting de interativos e DJs:', err);
-        if (active) setInterativos(OFFICIAL_SOHO_DJS);
+        if (active) setInterativos(OFFICIAL_HUNTER_DJS);
       } finally {
         if (active) setLoading(false);
       }
@@ -215,7 +206,7 @@ export function Interativos() {
       <SEO
         title="Interativos & DJs | Casting Oficial Hunter Club"
         description="Conheça os Interativos e DJs convidados que animam as festas do Hunter Club em São Paulo e faça sua inscrição no casting."
-        keywords="interativos, djs hunter club, casting brasilia, clube dos cuecas, domingayra, sexta hot"
+        keywords="interativos, djs hunter club, casting sao paulo, hotbar, festas parceiras, santa cecilia"
       />
 
       <div className="w-full max-w-7xl mx-auto px-4 md:px-8 pt-20 md:pt-24 pb-16 flex flex-col items-center">
@@ -231,7 +222,7 @@ export function Interativos() {
                   <span>Casting Aberto • Avaliação Interna</span>
                 </div>
                 <h1 className="font-alfa text-2xl sm:text-3xl md:text-4xl text-white uppercase tracking-[0.04em] leading-tight">
-                  QUER SER RESIDENTE NA SOHO?
+                  QUER SER RESIDENTE NO HUNTER?
                 </h1>
                 <p className="font-barlow text-gray-300 text-sm md:text-[15px] leading-relaxed max-w-2xl">
                   Você pode se inscrever como DJ ou como interativo. Envie seus dados, foto e redes sociais através da ficha de inscrição — nosso time avalia cada perfil internamente e, após a aprovação, sua ficha entra no casting oficial do Hunter Club.

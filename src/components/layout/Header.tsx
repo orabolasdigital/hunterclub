@@ -117,7 +117,7 @@ export function Header() {
                   referrerPolicy="no-referrer"
                 />
               ) : (
-                <UserCircle size={22} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                <UserCircle size={22} weight="duotone" style={{ fill: 'url(#hunter-)' }} />
               )}
               <span className="font-oswald text-base tracking-wide text-white">{firstName}</span>
             </Link>
@@ -129,7 +129,7 @@ export function Header() {
               }} 
               className="text-xs font-oswald text-gray-400 hover:text-[#F50080] uppercase transition-colors px-3 py-2 flex items-center gap-2 min-h-[40px]"
             >
-              <SignOut size={16} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+              <SignOut size={16} weight="duotone" style={{ fill: 'url(#hunter-)' }} />
               <span>Sair da Conta</span>
             </button>
           </div>
@@ -150,7 +150,7 @@ export function Header() {
                 referrerPolicy="no-referrer"
               />
             ) : (
-              <UserCircle size={19} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+              <UserCircle size={19} weight="duotone" style={{ fill: 'url(#hunter-)' }} />
             )}
             <span>{firstName}</span>
           </Link>
@@ -163,7 +163,7 @@ export function Header() {
             className="text-xs font-oswald text-gray-400 hover:text-[#F50080] uppercase transition-colors px-1.5 py-1 flex items-center gap-1"
             title="Sair da Conta"
           >
-            <SignOut size={15} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+            <SignOut size={15} weight="duotone" style={{ fill: 'url(#hunter-)' }} />
             <span>Sair</span>
           </button>
         </div>
@@ -180,7 +180,7 @@ export function Header() {
         } 
         onClick={isMobile ? toggleMenu : undefined}
       >
-        <UserCircle size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+        <UserCircle size={17} weight="duotone" style={{ fill: 'url(#hunter-)' }} />
         <span className="font-oswald font-bold tracking-wider uppercase text-xs text-white">Membros</span>
       </Link>
     );
@@ -195,15 +195,15 @@ export function Header() {
       {/* Cor única rosa padrão Hunter Club (#F50080) para ícones do cabeçalho */}
       <svg width="0" height="0" className="absolute pointer-events-none opacity-0" aria-hidden="true">
         <defs>
-          <linearGradient id="rg-header-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="hunter-" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#F50080" />
             <stop offset="100%" stopColor="#F50080" />
           </linearGradient>
         </defs>
       </svg>
 
-      <header className={`rg-header ${isScrolled ? 'scrolled' : ''}`} id="main-header">
-          <Link to="/" className="rg-logo flex items-center shrink-0" aria-label="Hunter Club Início">
+      <header className={`hunter- ${isScrolled ? 'scrolled' : ''}`} id="main-header">
+          <Link to="/" className="hunter- flex items-center shrink-0" aria-label="Hunter Club Início">
               <img
                 src={resolveHorizontalWhiteLogo(logoUrl)}
                 alt="Hunter Club"
@@ -211,52 +211,52 @@ export function Header() {
               />
           </Link>
 
-          <nav className="rg-nav-desktop">
+          <nav className="hunter-">
               {(!visibility || visibility.Sobre) && (
                 <Link to="/sobre" className={`nav-item ${isRouteActive('/sobre') ? 'active' : ''}`}>
-                    <Compass size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <Compass size={17} weight="duotone" style={{ fill: 'url(#hunter-)' }} />
                     <span>Sobre</span>
                 </Link>
               )}
               {(!visibility || visibility.Galeria) && (
                 <Link to="/galeria" className={`nav-item ${isRouteActive('/galeria') ? 'active' : ''}`}>
-                    <Images size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <Images size={17} weight="duotone" style={{ fill: 'url(#hunter-)' }} />
                     <span>Galeria</span>
                 </Link>
               )}
               {(!visibility || visibility.Agenda) && (
                 <Link to="/agenda" className={`nav-item ${isRouteActive('/agenda') ? 'active' : ''}`}>
-                    <CalendarCheck size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <CalendarCheck size={17} weight="duotone" style={{ fill: 'url(#hunter-)' }} />
                     <span>Agenda</span>
                 </Link>
               )}
               {(!visibility || visibility.Locacao) && (
                 <Link to="/locacao" className={`nav-item ${isRouteActive('/locacao') ? 'active' : ''}`}>
-                    <Key size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <Key size={17} weight="duotone" style={{ fill: 'url(#hunter-)' }} />
                     <span>Locação</span>
                 </Link>
               )}
               {(!visibility || visibility.Guias) && (
                 <Link to="/guias" className={`nav-item ${isRouteActive('/guias') ? 'active' : ''}`}>
-                    <BookOpenText size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <BookOpenText size={17} weight="duotone" style={{ fill: 'url(#hunter-)' }} />
                     <span>Guias</span>
                 </Link>
               )}
               {(!visibility || visibility.Regras) && (
                 <Link to="/regras" className={`nav-item ${isRouteActive('/regras') ? 'active' : ''}`}>
-                    <ShieldCheck size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <ShieldCheck size={17} weight="duotone" style={{ fill: 'url(#hunter-)' }} />
                     <span>Regras</span>
                 </Link>
               )}
               {(!visibility || visibility.Loja) && (
                 <Link to="/loja" className={`nav-item ${isRouteActive('/loja') ? 'active' : ''}`}>
-                    <ShoppingBagOpen size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <ShoppingBagOpen size={17} weight="duotone" style={{ fill: 'url(#hunter-)' }} />
                     <span>Loja</span>
                 </Link>
               )}
               {(!visibility || visibility.Promocoes !== false) && (
                 <Link to="/promocoes" className={`nav-item ${isRouteActive('/promocoes') ? 'active' : ''}`}>
-                    <Ticket size={17} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} />
+                    <Ticket size={17} weight="duotone" style={{ fill: 'url(#hunter-)' }} />
                     <span className="text-white">Promoções</span>
                 </Link>
               )}
@@ -273,7 +273,7 @@ export function Header() {
                       title="Painel de Controle" 
                       aria-label="Painel de Controle"
                     >
-                      <Gear size={19} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="!w-[19px] !h-[19px]" />
+                      <Gear size={19} weight="duotone" style={{ fill: 'url(#hunter-)' }} className="!w-[19px] !h-[19px]" />
                     </a>
                   ) : (
                     <Link 
@@ -282,7 +282,7 @@ export function Header() {
                       title="Painel de Controle" 
                       aria-label="Painel de Controle"
                     >
-                      <Gear size={19} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="!w-[19px] !h-[19px]" />
+                      <Gear size={19} weight="duotone" style={{ fill: 'url(#hunter-)' }} className="!w-[19px] !h-[19px]" />
                     </Link>
                   )}
               </div>
@@ -293,7 +293,7 @@ export function Header() {
           </div>
       </header>
 
-      <nav className={`rg-nav-mobile ${mobileMenuOpen ? 'active' : ''}`} id="mobile-menu">
+      <nav className={`hunter- ${mobileMenuOpen ? 'active' : ''}`} id="mobile-menu">
           <button 
             onClick={toggleMenu} 
             className="absolute top-5 right-5 text-gray-400 hover:text-[#F50080] transition-colors p-3 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg active:scale-95"
@@ -309,55 +309,55 @@ export function Header() {
               
               {(!visibility || visibility.Sobre) && (
                 <Link to="/sobre" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <Compass size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <Compass size={20} weight="duotone" style={{ fill: 'url(#hunter-)' }} className="shrink-0" />
                     <span>Sobre o Clube</span>
                 </Link>
               )}
               {(!visibility || visibility.Galeria) && (
                 <Link to="/galeria" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <Images size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <Images size={20} weight="duotone" style={{ fill: 'url(#hunter-)' }} className="shrink-0" />
                     <span>Galeria</span>
                 </Link>
               )}
               {(!visibility || visibility.Agenda) && (
                 <Link to="/agenda" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <CalendarCheck size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <CalendarCheck size={20} weight="duotone" style={{ fill: 'url(#hunter-)' }} className="shrink-0" />
                     <span>Agenda de Festas</span>
                 </Link>
               )}
               {(!visibility || visibility.Locacao) && (
                 <Link to="/locacao" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <Key size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <Key size={20} weight="duotone" style={{ fill: 'url(#hunter-)' }} className="shrink-0" />
                     <span>Locação &amp; Eventos</span>
                 </Link>
               )}
               {(!visibility || visibility.Guias) && (
                 <Link to="/guias" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <BookOpenText size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <BookOpenText size={20} weight="duotone" style={{ fill: 'url(#hunter-)' }} className="shrink-0" />
                     <span>Guias &amp; Blog</span>
                 </Link>
               )}
               {(!visibility || visibility.Regras) && (
                 <Link to="/regras" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <ShieldCheck size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <ShieldCheck size={20} weight="duotone" style={{ fill: 'url(#hunter-)' }} className="shrink-0" />
                     <span>Regras da Casa</span>
                 </Link>
               )}
               {(!visibility || visibility.Cardapio) && (
                 <Link to="/cardapio" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <Martini size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <Martini size={20} weight="duotone" style={{ fill: 'url(#hunter-)' }} className="shrink-0" />
                     <span>Cardápio do Bar</span>
                 </Link>
               )}
               {(!visibility || visibility.Loja) && (
                 <Link to="/loja" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <ShoppingBagOpen size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <ShoppingBagOpen size={20} weight="duotone" style={{ fill: 'url(#hunter-)' }} className="shrink-0" />
                     <span>Loja Oficial</span>
                 </Link>
               )}
               {(!visibility || visibility.Promocoes !== false) && (
                 <Link to="/promocoes" className="nav-item text-left justify-start w-full flex items-center gap-3.5" onClick={toggleMenu}>
-                    <Ticket size={20} weight="duotone" style={{ fill: 'url(#rg-header-icon-grad)' }} className="shrink-0" />
+                    <Ticket size={20} weight="duotone" style={{ fill: 'url(#hunter-)' }} className="shrink-0" />
                     <span className="text-white font-bold">Promoções Vigentes</span>
                 </Link>
               )}

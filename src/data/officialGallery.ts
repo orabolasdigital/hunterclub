@@ -14,9 +14,6 @@ export const OFFICIAL_GALLERY_CATEGORIES: OfficialGalleryCategory[] = [];
 
 const LEGACY_GALLERY_MARKERS = [
   'static.wixstatic.com',
-  'clubesoho',
-  'rgbarclub',
-  'upgradeclub',
 ];
 
 const SOCIAL_EXCLUDE_TERMS = [

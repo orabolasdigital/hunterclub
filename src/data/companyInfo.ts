@@ -30,7 +30,6 @@ export const HUNTER_CLUB_COMPANY_INFO = {
 } as const;
 
 // Alias mantido para compatibilidade com importações existentes
-export const CLUBE_SOHO_COMPANY_INFO = HUNTER_CLUB_COMPANY_INFO;
 
 export function resolveOfficialOpeningDate(savedDate?: string): string {
   const trimmed = (savedDate || '').trim();

@@ -163,7 +163,7 @@ export async function seedOfficialHomeConfig(): Promise<boolean> {
       { id: '1', type: 'whatsapp', link: 'https://wa.me/5511921858990' },
     ],
     footerHoursText: 'Segunda-feira: 15:00 às 22:00\nTerça-feira: 15:00 às 22:00\nQuarta-feira: 15:00 às 00:00\nQuinta-feira: 15:00 às 00:00\nSexta-feira: 15:00 às 00:00\nSábado: 15:00 às 02:00\nDomingo: 15:00 às 22:00',
-    footerAddress: 'SCS QD 5 BLOCO A | LOJA 18 | ED NICOLAS CAMINHA | SÃO PAULO - DF | CEP: 70305-919',
+    footerAddress: 'AV. SÃO JOÃO, 1570 — LOJA 05 | SANTA CECÍLIA | SÃO PAULO - SP | CEP: 01211-000',
     footerEmail: 'contato@hunterclub.vercel.app',
     maintenanceText: 'ABERTO TODOS OS DIAS A PARTIR DAS 15H',
     maintenanceNotice: {

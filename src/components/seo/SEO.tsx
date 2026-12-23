@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { BRAND_LOGOS } from '../../data/assets';
-import { CLUBE_SOHO_COMPANY_INFO } from '../../data/companyInfo';
+import { HUNTER_CLUB_COMPANY_INFO } from '../../data/companyInfo';
 
 interface SEOProps {
   title?: string;
@@ -49,10 +49,10 @@ export const SEO: React.FC<SEOProps> = ({
     metaEnv.VITE_SEO_TITLE || 'Hunter Club | Sauna, Cruising Bar, Eventos e Massagens em São Paulo - SP';
   const defaultDesc =
     metaEnv.VITE_SEO_DESCRIPTION ||
-    'Hunter Club no Setor Comercial Sul (SCS QD 5 Bloco A, Loja 18, Ed. Nicolas Caminha), São Paulo - SP. Aberto todos os dias a partir das 15h com eventos temáticos, DJs, Interativos, Karaokê, Bingo e Massagens.';
+    'Hunter Club em Santa Cecília (Av. São João, 1570 — Loja 05), São Paulo - SP. Música, festas e cruising masculino de quinta a domingo.';
   const defaultKeywords =
     metaEnv.VITE_SEO_KEYWORDS ||
-    'hunter club, hunter club brasilia, sauna gay brasilia, cruising bar brasilia, setor comercial sul df, clube dos cuecas, domingayra, sexta hot, karalhoke, relaxxx, segundona, quintas intenções, massagem masculina brasilia, dark room brasilia';
+    'hunter club, hunter club sao paulo, hotbar, cruising bar sao paulo, santa cecilia sp, balada gay sp, festas parceiras';
   const defaultImage = metaEnv.VITE_SEO_IMAGE || BRAND_LOGOS.squareColor;
   const siteOrigin =
     metaEnv.VITE_SEO_URL ||
@@ -94,7 +94,7 @@ export const SEO: React.FC<SEOProps> = ({
           'Hunter Club Setor Comercial Sul',
         ],
         disambiguatingDescription:
-          'O Hunter Club é uma sauna e cruising bar masculino exclusivo para homens maiores de 18 anos em São Paulo - SP (SCS QD 5 Bloco A, Loja 18, Ed. Nicolas Caminha), aberto todos os dias a partir das 15h com programação diária (Segundona, RELAXXX, Karalhoke, Quintas Intenções, Sexta Hot, Clube dos Cuecas e Domingayra), DJs, interativos, bar completo, dark room, cabines, glory holes, sling e serviço de massagens.',
+          'O Hunter Club é um clube de entretenimento adulto exclusivo para maiores de 18 anos em Santa Cecília, São Paulo - SP (Av. São João, 1570 — Loja 05), com dois ambientes: Hangar e Subsolo.',
         url: siteOrigin,
         telephone: '+5511921858990',
         logo: {
@@ -109,7 +109,7 @@ export const SEO: React.FC<SEOProps> = ({
         paymentAccepted: 'Cash, Credit Card, Debit Card, PIX',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'SCS QD 5 BLOCO A | LOJA 18 | ED NICOLAS CAMINHA',
+          streetAddress: 'Avenida São João, 1570 — Loja 05',
           addressLocality: 'São Paulo',
           addressRegion: 'DF',
           postalCode: '70305-919',
@@ -121,7 +121,7 @@ export const SEO: React.FC<SEOProps> = ({
           longitude: -47.8898,
         },
         hasMap:
-          'https://maps.google.com/?q=SCS+QD+5+Bloco+A+Loja+18+Ed+Nicolas+Caminha+Brasilia+DF+70305-919',
+          'https://maps.google.com/?q=Avenida+Sao+Joao+1570+Loja+05+Santa+Cecilia+Sao+Paulo+SP+01211-000',
         openingHoursSpecification: [
           {
             '@type': 'OpeningHoursSpecification',
@@ -144,7 +144,7 @@ export const SEO: React.FC<SEOProps> = ({
         ],
         areaServed: [
           { '@type': 'AdministrativeArea', name: 'Setor Comercial Sul (SCS), São Paulo' },
-          { '@type': 'AdministrativeArea', name: 'Asa Sul e Asa Norte, São Paulo' },
+          { '@type': 'AdministrativeArea', name: 'Santa Cecília e Centro, São Paulo' },
           { '@type': 'City', name: 'São Paulo' },
           { '@type': 'AdministrativeArea', name: 'Distrito Federal' },
           { '@type': 'Country', name: 'Brasil' },
@@ -184,7 +184,7 @@ export const SEO: React.FC<SEOProps> = ({
             name: 'Onde fica localizado o Hunter Club em São Paulo?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `O Hunter Club fica localizado no ${CLUBE_SOHO_COMPANY_INFO.enderecoMatriz}. Contato e informações via WhatsApp +55 61 98163-0364.`,
+              text: `O Hunter Club fica localizado no ${HUNTER_CLUB_COMPANY_INFO.enderecoMatriz}. Contato e informações via WhatsApp +55 61 98163-0364.`,
             },
           },
           {

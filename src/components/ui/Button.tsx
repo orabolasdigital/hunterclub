@@ -28,7 +28,7 @@ export function Button({
   const variantClasses = {
     primary: "btn-rg text-[#FAFAFA]",
     secondary: "neon-btn-outline text-[#FAFAFA]",
-    success: "border border-rg-success bg-[#050505] text-rg-success hover:bg-rg-success hover:text-white rounded-[8px] no-neon",
+    success: "border border-hunter- bg-[#050505] text-hunter- hover:bg-hunter- hover:text-white rounded-[8px] no-neon",
     danger: "border border-[#F50080] bg-[#050505] text-[#F50080] hover:bg-[#F50080] hover:text-white rounded-[8px] no-neon",
     outline: "neon-btn-outline text-[#FAFAFA]",
     ghost: "border border-transparent bg-transparent text-[#C084FC] hover:bg-[#141414] hover:text-[#FAFAFA] rounded-[8px] no-neon",

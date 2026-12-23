@@ -28,7 +28,7 @@ export function AdminEventDetailsConfig({
     ticketAuxText: '',
     seoTitle: 'Agenda | Hunter Club',
     seoDescription: 'Confira a agenda completa de eventos e festas do Hunter Club.',
-    seoKeywords: 'agenda, eventos, festas, upgrade club',
+    seoKeywords: 'agenda, eventos, festas, hunter club',
     seoImage: '',
     ogTitle: '',
     ogDescription: '',

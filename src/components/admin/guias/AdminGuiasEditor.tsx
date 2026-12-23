@@ -116,9 +116,9 @@ export function AdminGuiasEditor({
       }
 
       if (!updated.geoRegion) updated.geoRegion = "BR-SP";
-      if (!updated.geoPlacename) updated.geoPlacename = "São Paulo, Asa Sul";
+      if (!updated.geoPlacename) updated.geoPlacename = "São Paulo, Santa Cecília";
       if (!updated.geoPosition) updated.geoPosition = "-23.5426;-46.6496";
-      if (!updated.geoAddress) updated.geoAddress = "Setor SCS Quadra 5, Bloco A, Loja 18, nº 34 (Subsolo), Asa Sul, São Paulo/SP, 70305-919";
+      if (!updated.geoAddress) updated.geoAddress = "Avenida São João, 1570 — Loja 05, Santa Cecília, São Paulo/SP, 70305-919";
       
       await onSave(updated);
     } catch (e) {
@@ -677,7 +677,7 @@ export function AdminGuiasEditor({
                       </label>
                       <input
                         type="text"
-                        placeholder="São Paulo, Asa Sul"
+                        placeholder="São Paulo, Santa Cecília"
                         value={formData.geoPlacename || ""}
                         onChange={(e) => handleChange("geoPlacename", e.target.value)}
                         className="bg-[#111] border border-white/10 p-2 text-white text-sm"
@@ -703,7 +703,7 @@ export function AdminGuiasEditor({
                       </label>
                       <input
                         type="text"
-                        placeholder="SCS Qd 5, Bloco A, Loja 18 (Subsolo), Asa Sul, São Paulo/SP"
+                        placeholder="Avenida São João, 1570 — Loja 05, Santa Cecília, São Paulo/SP"
                         value={formData.geoAddress || ""}
                         onChange={(e) => handleChange("geoAddress", e.target.value)}
                         className="bg-[#111] border border-white/10 p-2 text-white text-sm"

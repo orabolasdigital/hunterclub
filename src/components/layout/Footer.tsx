@@ -43,8 +43,6 @@ export function Footer() {
 
   const hasLegacyDesc =
     !config?.footerText ||
-    config.footerText.includes('Clube Soho') ||
-    config.footerText.includes('Brasília') ||
     config.footerText.includes('Referência internacional em São Paulo como bar naturista') ||
     config.footerText.includes('Cruising Bar de São Paulo');
 
@@ -52,9 +50,7 @@ export function Footer() {
     ? 'Hunter Club São Paulo — clube de entretenimento adulto, música, festas, cruising masculino e eventos especiais. Dois ambientes independentes em Santa Cecília, no coração da capital paulista.'
     : config.footerText;
 
-  const email = (config?.footerEmail && !String(config.footerEmail).includes('upgradeclub') && !String(config.footerEmail).includes('soho'))
-    ? config.footerEmail
-    : HUNTER_CLUB_COMPANY_INFO.email;
+  const email = config?.footerEmail || HUNTER_CLUB_COMPANY_INFO.email;
   const whatsappFormatted = HUNTER_CLUB_COMPANY_INFO.whatsapp;
   const googleReviewUrl = LINKS.googleReviews;
 
@@ -100,7 +96,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="rg-footer relative text-gray-300 font-barlow border-t border-white/10 pb-20 md:pb-0 overflow-hidden" data-wpp={centralNumber}>
+    <footer className="hunter- relative text-gray-300 font-barlow border-t border-white/10 pb-20 md:pb-0 overflow-hidden" data-wpp={centralNumber}>
       <script type="application/ld+json">
         {JSON.stringify(schemaOrg)}
       </script>

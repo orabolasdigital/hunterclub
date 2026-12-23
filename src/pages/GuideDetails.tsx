@@ -195,7 +195,7 @@ export function GuideDetails() {
     }
 
     // Interatividade 2: Carrossel Oficial da Galeria
-    if (guide.slug === 'pordentrodorgbarclub' || guide.id === 'BnTPYsEIzCk5TUMTXtrb' || content.includes('rgClubGalleryCarousel')) {
+    if (guide.id === 'BnTPYsEIzCk5TUMTXtrb' || content.includes('rgClubGalleryCarousel')) {
       const carouselRegex = /<\s*div[^>]*id=["']rgClubGalleryCarousel["'][^>]*>[\s\S]*?<\s*\/\s*div\s*>/i;
       const match = content.match(carouselRegex);
       let partBefore = '';
@@ -474,7 +474,7 @@ export function GuideDetails() {
       "inLanguage": "pt-BR",
       "articleSection": guide.category || "Curiosidades",
       "wordCount": wordCount,
-      "keywords": guide.keywords || (Array.isArray(guide.tags) ? guide.tags.join(', ') : "hunter club, sauna masculina brasília, clube gay df, eventos brasília"),
+      "keywords": guide.keywords || (Array.isArray(guide.tags) ? guide.tags.join(', ') : "hunter club, cruising bar são paulo, hotbar, eventos são paulo"),
       "author": {
         "@type": "Organization",
         "name": articleAuthorName,
@@ -497,7 +497,7 @@ export function GuideDetails() {
         "name": "Hunter Club",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "SCS QD 5 BLOCO A, Loja 18, Ed. Nicolas Caminha",
+          "streetAddress": "Avenida São João, 1570 — Loja 05, Santa Cecília",
           "addressLocality": "São Paulo",
           "addressRegion": "DF",
           "postalCode": "70305-919",
@@ -514,7 +514,7 @@ export function GuideDetails() {
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Início", "item": `${siteOrigin}/` },
-        { "@type": "ListItem", "position": 2, "name": "Curiosidades e Soho Trends", "item": `${siteOrigin}/guias` },
+        { "@type": "ListItem", "position": 2, "name": "Curiosidades e Guias Hunter", "item": `${siteOrigin}/guias` },
         { "@type": "ListItem", "position": 3, "name": guide.title, "item": currentUrl }
       ]
     }
@@ -677,14 +677,14 @@ export function GuideDetails() {
                         <WhatsappLogo size={20} className="text-[#25D366] shrink-0" weight="fill" />
                         <span className="font-mono text-sm group-hover:underline">+55 61 98163-0364</span>
                      </a>
-                     <a href="mailto:sohoclube@gmail.com" className="flex items-center gap-2.5 text-zinc-200 hover:text-[#F50080] transition-colors group">
+                     <a href="mailto:hunterclubsp@gmail.com" className="flex items-center gap-2.5 text-zinc-200 hover:text-[#F50080] transition-colors group">
                         <EnvelopeSimple size={20} className="text-[#F50080] shrink-0" weight="fill" />
-                        <span className="text-xs break-all group-hover:underline">sohoclube@gmail.com</span>
+                        <span className="text-xs break-all group-hover:underline">hunterclubsp@gmail.com</span>
                      </a>
                      <div className="flex items-start gap-2.5 text-zinc-300">
                         <MapPin size={20} className="text-[#F50080] shrink-0 mt-0.5" weight="fill" />
                         <span className="text-xs leading-relaxed">
-                          SCS Qd. 5, Bloco A, Loja 18
+                          Av. São João, 1570 — Loja 05
                           <br />
                           Ed. Nicolas Caminha — São Paulo/SP
                         </span>

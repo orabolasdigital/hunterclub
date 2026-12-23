@@ -11,7 +11,7 @@ export interface TestimonialItem {
 
 export const OFFICIAL_TESTIMONIALS: TestimonialItem[] = [
   {
-    id: "dep_soho_01_batista_silva",
+    id: "dep_hunter_01_batista_silva",
     order: 1,
     name: "Batista Silva",
     role: "Google • 7 meses atrás",
@@ -21,7 +21,7 @@ export const OFFICIAL_TESTIMONIALS: TestimonialItem[] = [
     status: "Ativo",
   },
   {
-    id: "dep_soho_02_helio_ribeiro",
+    id: "dep_hunter_02_helio_ribeiro",
     order: 2,
     name: "Helio Ribeiro",
     role: "Google • 5 avaliações",
@@ -31,7 +31,7 @@ export const OFFICIAL_TESTIMONIALS: TestimonialItem[] = [
     status: "Ativo",
   },
   {
-    id: "dep_soho_03_joeules_santos",
+    id: "dep_hunter_03_joeules_santos",
     order: 3,
     name: "Joeules Santos",
     role: "Local Guide • 27 avaliações",
@@ -41,7 +41,7 @@ export const OFFICIAL_TESTIMONIALS: TestimonialItem[] = [
     status: "Ativo",
   },
   {
-    id: "dep_soho_04_charles_mendes",
+    id: "dep_hunter_04_charles_mendes",
     order: 4,
     name: "Charles Mendes",
     role: "Google • Cliente Verificado",
@@ -51,7 +51,7 @@ export const OFFICIAL_TESTIMONIALS: TestimonialItem[] = [
     status: "Ativo",
   },
   {
-    id: "dep_soho_05_luan_luckas",
+    id: "dep_hunter_05_luan_luckas",
     order: 5,
     name: "Luan Luckas",
     role: "Google • 8 avaliações",
@@ -61,7 +61,7 @@ export const OFFICIAL_TESTIMONIALS: TestimonialItem[] = [
     status: "Ativo",
   },
   {
-    id: "dep_soho_06_noticiamundo",
+    id: "dep_hunter_06_noticiamundo",
     order: 6,
     name: "Noticiamundo",
     role: "Google • 8 meses atrás",
@@ -71,7 +71,7 @@ export const OFFICIAL_TESTIMONIALS: TestimonialItem[] = [
     status: "Ativo",
   },
   {
-    id: "dep_soho_07_alan_brito",
+    id: "dep_hunter_07_alan_brito",
     order: 7,
     name: "Alan Brito",
     role: "Google • 7 avaliações",
@@ -81,13 +81,13 @@ export const OFFICIAL_TESTIMONIALS: TestimonialItem[] = [
     status: "Ativo",
   },
   {
-    id: "dep_soho_08_ulisses_martins",
+    id: "dep_hunter_08_ulisses_martins",
     order: 8,
     name: "Ulisses Martins",
     role: "Google • Cliente Verificado",
     stars: 5,
     source: "Google",
-    text: "Minha experiência na Soho foi a melhor, venho frequentemente e o atendimento é incrível. Com certeza vou voltar mais vezes.",
+    text: "Minha experiência no Hunter Club foi a melhor, venho frequentemente e o atendimento é incrível. Com certeza vou voltar mais vezes.",
     status: "Ativo",
   },
 ];
@@ -104,7 +104,6 @@ const LEGACY_TESTIMONIAL_NAMES = new Set([
   "Asdf A",
   "Ashwin",
   "Evaristo",
-  "Marcelo Tchelo",
 ]);
 
 export function isLegacyTestimonialsList(items: any[]): boolean {
@@ -114,7 +113,6 @@ export function isLegacyTestimonialsList(items: any[]): boolean {
     const text = String(d?.text || "").toLowerCase();
     return (
       LEGACY_TESTIMONIAL_NAMES.has(name) ||
-      text.includes("rg bar") ||
       text.includes("upgrade") ||
       text.includes("sampa")
     );

@@ -5,7 +5,7 @@ import { db } from '../../../lib/firebase';
 import { PDVProdutosConsolidado } from './PDVProdutosConsolidado';
 import { PDVDrive } from './PDVDrive';
 import { formatPhone } from '../../../utils/formValidation';
-import { CLUBE_SOHO_COMPANY_INFO } from '../../../data/companyInfo';
+import { HUNTER_CLUB_COMPANY_INFO } from '../../../data/companyInfo';
 import {
   DEFAULT_ARMARIOS_CONFIG,
   ensurePdvArmariosSeeded,
@@ -30,7 +30,7 @@ export function PDVConfiguracoes({ theme = "light" }: any) {
      fuso: 'America/Sao_Paulo',
      metaValor: 40000,
      metaPeriodo: 'Mensal',
-     cnpj: CLUBE_SOHO_COMPANY_INFO.cnpj,
+     cnpj: HUNTER_CLUB_COMPANY_INFO.cnpj,
      contato: '',
      endereco: '',
      tempoAvisoFechamentoMin: 30,
@@ -69,7 +69,7 @@ export function PDVConfiguracoes({ theme = "light" }: any) {
             setPagamentos(data.pagamentos || defaultPgtos);
          }
          
-         if (data.sistema) setSistema((prev: any) => ({ ...prev, ...data.sistema, cnpj: data.sistema.cnpj || CLUBE_SOHO_COMPANY_INFO.cnpj }));
+         if (data.sistema) setSistema((prev: any) => ({ ...prev, ...data.sistema, cnpj: data.sistema.cnpj || HUNTER_CLUB_COMPANY_INFO.cnpj }));
          if (data.estimativas) setEstimativas(data.estimativas);
          if (data.tributacao) setTributacao(data.tributacao);
          if (data.categorias) setCategoriasMenu(data.categorias);
@@ -315,7 +315,7 @@ export function PDVConfiguracoes({ theme = "light" }: any) {
                batch.set(caixaRef, {
                   aberto: true,
                   horaAbertura: details.dataAbertura ? new Date(details.dataAbertura) : new Date(),
-                  funcionario: details.responsavelAbertura || details.usuario || 'Anderson',
+                  funcionario: details.responsavelAbertura || details.usuario || 'Operador',
                   evento: { title: details.evento || 'Evento' },
                   valorInicial: details.valorInicialTroco || 0
                }, { merge: true });

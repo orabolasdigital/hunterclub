@@ -5,7 +5,7 @@ import { db } from '../../../lib/firebase';
 import { generateFechamentoPDF, generateFechamentoExcel } from '../../../lib/fechamentoExport';
 import { registrarAuditoria } from '../utils/auditoria';
 import { formatName, formatPhone } from '../../../utils/formValidation';
-import { isAndersonProprietario } from '../../../utils/crm';
+import { isStaffOrBlockedAdminContact } from '../../../utils/crm';
 import { resolveEventsWithOfficialFallback } from '../../../data/officialSchedule';
 
 const cleanNameText = (val: string) => {
@@ -450,8 +450,6 @@ export function PDVCaixa({ caixaAberto, onFecharCaixa, onAbrirCaixa, horaAbertur
             .trim();
 
         const isRemovedProfile = (n: string) =>
-          n.includes('anderson') ||
-          n.includes('marcelo') ||
           n.includes('rodrigo') ||
           n.includes('freela') ||
           n.includes('frila') ||
@@ -484,8 +482,8 @@ export function PDVCaixa({ caixaAberto, onFecharCaixa, onAbrirCaixa, horaAbertur
 
         // Garante os perfis oficiais cadastrados em Acessos mesmo em modo offline/fallback
         const officialDefaults = [
-          { id: 'sergio', key: 'sergio', name: 'Sérgio', role: 'admin' },
-          { id: 'evaldo', key: 'evaldo', name: 'Evaldo', role: 'admin' },
+          { id: 'adino', key: 'adino', name: 'Ádino', role: 'admin' },
+          { id: 'wagner', key: 'wagner', name: 'Wagner', role: 'admin' },
           { id: 'suporte', key: 'suporte', name: 'SUPORTE', role: 'suporte' },
         ];
         for (const def of officialDefaults) {
@@ -494,7 +492,7 @@ export function PDVCaixa({ caixaAberto, onFecharCaixa, onAbrirCaixa, horaAbertur
           }
         }
 
-        const orderMap: Record<string, number> = { sergio: 0, evaldo: 1, suporte: 2 };
+        const orderMap: Record<string, number> = { adino: 0, wagner: 1, suporte: 2 };
         const deduplicated = Array.from(opMap.entries())
           .sort(([aKey], [bKey]) => {
             const aOrd = aKey in orderMap ? orderMap[aKey] : 99;
@@ -699,8 +697,8 @@ export function PDVCaixa({ caixaAberto, onFecharCaixa, onAbrirCaixa, horaAbertur
     }
 
     if (fullName) {
-      if (isAndersonProprietario(fullName, lead.email, lead.phone, lead.cpf)) {
-        alert("AÇÃO NÃO PERMITIDA: Não é possível associar comanda a Anderson Alberto Gomes porque ele é o proprietário do estabelecimento. Por favor, escolha outro contato ou cadastre um novo usuário.");
+      if (isStaffOrBlockedAdminContact(fullName, lead.email, lead.phone, lead.cpf)) {
+        alert("AÇÃO NÃO PERMITIDA: Não é possível associar comanda a uma conta administrativa do estabelecimento. Por favor, escolha outro contato ou cadastre um novo usuário.");
         return;
       }
       setLocacaoParticipantes([
@@ -722,8 +720,8 @@ export function PDVCaixa({ caixaAberto, onFecharCaixa, onAbrirCaixa, horaAbertur
       return;
     }
     const fullNamePart = `${novoPartNome} ${novoPartSobrenome}`.trim();
-    if (isAndersonProprietario(fullNamePart, novoPartEmail, novoPartWhatsapp, novoPartCpf)) {
-      alert("AÇÃO NÃO PERMITIDA: Não é possível abrir comanda para Anderson Alberto Gomes porque ele é o proprietário do estabelecimento. Por favor, escolha outro contato ou cadastre um novo usuário.");
+    if (isStaffOrBlockedAdminContact(fullNamePart, novoPartEmail, novoPartWhatsapp, novoPartCpf)) {
+      alert("AÇÃO NÃO PERMITIDA: Não é possível abrir comanda para uma conta administrativa do estabelecimento. Por favor, escolha outro contato ou cadastre um novo usuário.");
       return;
     }
     const novo = {

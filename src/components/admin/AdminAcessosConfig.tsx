@@ -52,12 +52,8 @@ export function AdminAcessosConfig({ onBack }: { onBack: () => void }) {
 
       let fetched = await adminList('admin_users');
 
-      // Remove resquícios legados e perfis antigos (Evaldo, Sérgio, Recepção, Barman, etc.)
+      // Remove perfis operacionais restritos fora do painel administrativo
       const isRemovedProfile = (n: string) =>
-        n.includes('sergio') ||
-        n.includes('evaldo') ||
-        n.includes('anderson') ||
-        n.includes('marcelo') ||
         n.includes('rodrigo') ||
         n.includes('freela') ||
         n.includes('frila') ||
@@ -347,8 +343,6 @@ export function AdminAcessosConfig({ onBack }: { onBack: () => void }) {
   const isGlobalAdmin =
     normalizedCurrent === "orabolasdigital" ||
     normalizedCurrent === "suporte" ||
-    normalizedCurrent === "sergio" ||
-    normalizedCurrent === "evaldo" ||
     normalizedCurrent === "ewaldo";
   const sessionUser = users.find(
     (u) => normalizeLoginKey(u.email) === normalizedCurrent || normalizeLoginKey(u.name) === normalizedCurrent

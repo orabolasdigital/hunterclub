@@ -62,7 +62,7 @@ export function Checkout() {
 
   // Receber detalhes do ingresso enviado pela Agenda/EventDetails
   const itemData = location.state || {
-    title: 'Ingresso Clube Soho',
+    title: 'Ingresso Hunter Club',
     price: 100,
     quantity: 1
   };
@@ -180,10 +180,7 @@ export function Checkout() {
 
     // Bloqueio de e-mail e WhatsApp corporativos/pessoais da equipe
     const cleanEmail = email.trim().toLowerCase();
-    if (cleanEmail === 'andergomes.sp@gmail.com' || cleanPhone.includes('11983353793') || cleanPhone.includes('983353793')) {
-      setErrorMsg('O e-mail e WhatsApp digitados não podem ser usados para compras de clientes. Por favor, insira o seu e-mail e WhatsApp reais.');
-      return;
-    }
+    
 
     if (docType === 'CPF') {
        const cleanCpf = document.replace(/\D/g, '');
@@ -270,9 +267,9 @@ export function Checkout() {
   const initialization = React.useMemo(() => ({
     amount: safeAmount,
     payer: {
-      email: (email || 'cliente@clubesoho.com.br').trim().toLowerCase(),
+      email: (email || 'cliente@hunterclub.com.br').trim().toLowerCase(),
       firstName: (firstName || 'Cliente').trim(),
-      lastName: (lastName || 'Clube Soho').trim(),
+      lastName: (lastName || 'Hunter Club').trim(),
       identification: {
         type: docType === 'Passaporte' ? 'Passaporte' : 'CPF',
         number: docType === 'CPF' ? document.replace(/\D/g, '') : document.trim()
@@ -438,7 +435,7 @@ export function Checkout() {
 
   return (
     <div className="w-full min-h-screen bg-[#020202] text-white pt-28 pb-16 flex items-center justify-center relative overflow-hidden font-barlow">
-      <SEO title="Checkout Seguro | Clube Soho" description="Finalize seu ingresso de forma rápida e segura através do Mercado Pago Checkout Pro." noindex />
+      <SEO title="Checkout Seguro | Hunter Club" description="Finalize seu ingresso de forma rápida e segura através do Mercado Pago Checkout Pro." noindex />
 
       {/* Background Atmosférico */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-[#11081f] via-[#020202] to-[#000000] z-0" />
@@ -658,7 +655,7 @@ export function Checkout() {
                       onChange={(e) => setTermsAccepted(prev => ({ ...prev, privacy: e.target.checked }))}
                       className="mt-1 cursor-pointer accent-[#F50080] w-5 h-5 shrink-0"
                     />
-                    <span className="leading-snug">Li e aceito as Regras da Casa, os Termos de Uso e a Política de Privacidade do Clube Soho.</span>
+                    <span className="leading-snug">Li e aceito as Regras da Casa, os Termos de Uso e a Política de Privacidade do Hunter Club.</span>
                   </label>
                 </div>
                 <div className="flex gap-4 mt-6">
@@ -693,7 +690,7 @@ export function Checkout() {
                     VOCÊ GANHOU UM VOUCHER DE <span className="text-[#39b54a]">R$ 30,00</span>!
                   </h3>
                   <p className="font-barlow text-xs sm:text-sm text-gray-300 max-w-md mx-auto mt-2 leading-relaxed">
-                    Identificamos que este é o seu <strong>primeiro cadastro no Clube Soho</strong>. Como presente de boas-vindas, liberamos um crédito exclusivo de <strong>R$ 30,00 de consumação</strong> no bar para você aproveitar durante o evento!
+                    Identificamos que este é o seu <strong>primeiro cadastro no Hunter Club</strong>. Como presente de boas-vindas, liberamos um crédito exclusivo de <strong>R$ 30,00 de consumação</strong> no bar para você aproveitar durante o evento!
                   </p>
                 </div>
 
@@ -772,7 +769,7 @@ export function Checkout() {
                          Seu cadastro foi recebido! No momento, a compra online de ingressos antecipados ainda está sendo finalizada e será liberada em breve.
                        </p>
                        <p className="font-barlow text-xs text-gray-400 max-w-md mx-auto">
-                         Por enquanto, a entrada é adquirida diretamente no balcão do Clube Soho no dia do evento.
+                         Por enquanto, a entrada é adquirida diretamente no balcão do Hunter Club no dia do evento.
                        </p>
                        <div className="pt-2">
                          <Button

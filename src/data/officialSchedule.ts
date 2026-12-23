@@ -803,10 +803,7 @@ export const OFFICIAL_DAY_REAL_PHOTOS: Record<number, string> = {
 
 const LEGACY_EVENT_IMAGE_MARKERS = [
   'static.wixstatic.com',
-  'rgbarclub',
-  'upgradeclub',
   'upgrade-club',
-  'clubesoho',
   'wix_17',
   '/drive/',
   '/images/evento',

@@ -65,7 +65,7 @@ export function Privacy() {
           <h1 className="font-alfa text-[#F50080] uppercase text-3xl md:text-5xl lg:text-[64px] tracking-wide text-glow leading-tight mb-4 md:mb-6">
               Termos e Privacidade
           </h1>
-          <p className="font-oswald text-rg-gray text-xs md:text-sm uppercase tracking-[0.2em]">
+          <p className="font-oswald text-hunter- text-xs md:text-sm uppercase tracking-[0.2em]">
               Sua segurança em primeiro lugar
           </p>
       </header>
@@ -84,7 +84,7 @@ export function Privacy() {
                 whileInView="visible" 
                 viewport={{ once: true, margin: "-50px" }} 
                 variants={fadeUpVariant} 
-                className="bg-rg-card border border-white/10 hover:border-[#F50080]/50 shadow-inner hover:shadow-[0_0_20px_rgba(245, 0, 128,0.15)] transition-all duration-300 p-8 flex flex-col gap-6 rounded-md"
+                className="bg-hunter- border border-white/10 hover:border-[#F50080]/50 shadow-inner hover:shadow-[0_0_20px_rgba(245, 0, 128,0.15)] transition-all duration-300 p-8 flex flex-col gap-6 rounded-md"
               >
                   <div className="flex flex-row items-center gap-3 border-b border-white/10 pb-4 w-full justify-start">
                       <div className="flex items-center justify-center shrink-0 text-[#F50080]">

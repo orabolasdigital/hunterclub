@@ -617,7 +617,7 @@ export function EventDetails() {
       "name": "Hunter Club",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "SCS QD 5 BLOCO A, Loja 18, Ed. Nicolas Caminha",
+        "streetAddress": "Avenida São João, 1570 — Loja 05, Santa Cecília",
         "addressLocality": "São Paulo",
         "postalCode": "70305-919",
         "addressRegion": "DF",

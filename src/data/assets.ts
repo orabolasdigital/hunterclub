@@ -94,8 +94,6 @@ export const IMAGES = {
     adino: 'https://static.wixstatic.com/media/02c8e0_4f3a06ee9734412195b23b30d350b2cc~mv2.png',
     atendimento: 'https://static.wixstatic.com/media/02c8e0_3791c95c6ca44a2c89c68514d8da5500~mv2.png',
     caio: 'https://static.wixstatic.com/media/02c8e0_3791c95c6ca44a2c89c68514d8da5500~mv2.png',
-    evaldo: STOCK_NIGHTCLUB_MEN_IMAGES.menNightlifePortrait,
-    sergio: STOCK_NIGHTCLUB_MEN_IMAGES.djNightclub,
     uel: STOCK_NIGHTCLUB_MEN_IMAGES.menNightlifePortrait,
   },
   spaces: {

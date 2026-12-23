@@ -79,15 +79,15 @@ export const CUSTOS_SEED_DATA = [
   { id: 'custo_seed_09_manutencao', categoria: 'INSUMOS', nome: 'MANUTENÇÃO', valor: 3000.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: '', ativo: true },
   { id: 'custo_seed_10_ecommerce', categoria: 'INSUMOS', nome: 'ECOMMERCE', valor: 1500.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: '', ativo: true },
   // ESTRATÉGICOS
-  { id: 'custo_seed_11_prolabore', categoria: 'ESTRATÉGICOS', nome: 'PROLABORE', valor: 5120.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Anderson', ativo: true },
-  { id: 'custo_seed_12_produtor', categoria: 'ESTRATÉGICOS', nome: 'PRODUTOR', valor: 640.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Cristiano', ativo: true },
-  { id: 'custo_seed_13_marketing', categoria: 'ESTRATÉGICOS', nome: 'MARKETING', valor: 1230.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Cristiano (15% Venda Online)', ativo: true },
+  { id: 'custo_seed_11_prolabore', categoria: 'ESTRATÉGICOS', nome: 'PROLABORE', valor: 5120.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Diretoria', ativo: true },
+  { id: 'custo_seed_12_produtor', categoria: 'ESTRATÉGICOS', nome: 'PRODUTOR', valor: 640.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Produção', ativo: true },
+  { id: 'custo_seed_13_marketing', categoria: 'ESTRATÉGICOS', nome: 'MARKETING', valor: 1230.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Marketing Digital', ativo: true },
   { id: 'custo_seed_14_midia', categoria: 'ESTRATÉGICOS', nome: 'MÍDIA', valor: 500.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Meta Ads', ativo: true },
   // OPERACIONAIS
-  { id: 'custo_seed_15_gerente', categoria: 'OPERACIONAIS', nome: 'GERENTE', valor: 2400.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Anderson', ativo: true },
-  { id: 'custo_seed_16_barman', categoria: 'OPERACIONAIS', nome: 'BARMAN', valor: 2000.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Colaço / Marcelo', ativo: true },
-  { id: 'custo_seed_17_limpeza', categoria: 'OPERACIONAIS', nome: 'LIMPEZA', valor: 1600.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Anderson', ativo: true },
-  { id: 'custo_seed_18_interativo', categoria: 'OPERACIONAIS', nome: 'INTERATIVO', valor: 960.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Freela', ativo: true },
+  { id: 'custo_seed_15_gerente', categoria: 'OPERACIONAIS', nome: 'GERENTE', valor: 2400.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Gerência', ativo: true },
+  { id: 'custo_seed_16_barman', categoria: 'OPERACIONAIS', nome: 'BARMAN', valor: 2000.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Equipe Bar', ativo: true },
+  { id: 'custo_seed_17_limpeza', categoria: 'OPERACIONAIS', nome: 'LIMPEZA', valor: 1600.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Equipe Limpeza', ativo: true },
+  { id: 'custo_seed_18_interativo', categoria: 'OPERACIONAIS', nome: 'INTERATIVO', valor: 960.0, frequencia: 'Mensal', duracaoMeses: 12, vencimento: '10', observacao: 'Equipe Evento', ativo: true },
 ];
 
 const TOYS_SEED_ITEMS = [
@@ -294,7 +294,7 @@ export async function ensurePdvArmariosSeeded(): Promise<{ configsArm: any[]; ar
 
       let configsArm: any[] = Array.isArray(pdvData.armarios) ? pdvData.armarios : [];
       const totalConfigured = configsArm.reduce((acc, c) => acc + Number(c?.quantidade || 0), 0);
-      const needsV2Sync = !pdvData.armariosSeededV2_soho100 || totalConfigured !== 100;
+      const needsV2Sync = !pdvData.armariosSeededV2_hunter100 || totalConfigured !== 100;
       let shouldSaveConfig = false;
 
       if (configsArm.length === 0 || configsArm[0]?.nome === 'Armário Fumante' || needsV2Sync) {
@@ -363,7 +363,7 @@ export async function ensurePdvArmariosSeeded(): Promise<{ configsArm: any[]; ar
           writes.push({
             col: 'system_settings',
             id: 'pdv',
-            payload: { armarios: configsArm, armariosSeededV1: true, armariosSeededV2_soho100: true },
+            payload: { armarios: configsArm, armariosSeededV1: true, armariosSeededV2_hunter100: true },
           });
         }
       }

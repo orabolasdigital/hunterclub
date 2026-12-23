@@ -394,7 +394,7 @@ export function Agenda() {
   const renderMobileChunks = () => {
     if (loading) return <div className="text-center py-20 text-[#F50080] font-oswald animate-pulse">CARREGANDO...</div>;
     const ch = chunks[currentChunk];
-    if (!ch || ch.length === 0) return <div className="text-center py-20 text-rg-muted">Nenhum evento neste período.</div>;
+    if (!ch || ch.length === 0) return <div className="text-center py-20 text-hunter-">Nenhum evento neste período.</div>;
 
     const today = new Date();
     today.setHours(0, 0, 0, 0);

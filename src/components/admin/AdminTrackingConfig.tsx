@@ -23,12 +23,12 @@ const DEFAULT_PROJECT_CODES = {
   googleSearchConsole: '',
   googleAds: '',
   googleMaps: '',
-  googleBusiness: 'upgradeclub',
+  googleBusiness: 'hunterclubsp',
   metaPixel: '',
   metaVerification: '',
   metaConversionsApi: '',
-  metaInstagram: '@upgradeclub',
-  metaThreads: '@upgradeclub',
+  metaInstagram: '@hunterclubsp',
+  metaThreads: '@hunterclubsp',
   metaWhatsappBusiness: '',
   twitterPixel: '',
   twitterConversionTracking: '',
@@ -475,7 +475,7 @@ export function AdminTrackingConfig({ onBack }: { onBack: () => void }) {
                   {renderInputField('googleMaps', 'Google Maps API Key', data.googleMaps || '', 'Ex: AIzaSy...', (val) =>
                     setData({ ...data, googleMaps: val })
                   )}
-                  {renderInputField('googleBusiness', 'Google Business ID', data.googleBusiness || '', 'Ex: rgbarclub', (val) =>
+                  {renderInputField('googleBusiness', 'Google Business ID', data.googleBusiness || '', 'Ex: hunterclubsp', (val) =>
                     setData({ ...data, googleBusiness: val })
                   )}
                 </div>

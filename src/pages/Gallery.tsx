@@ -172,14 +172,14 @@ export function Gallery() {
 
   if (loading) {
     return (
-        <div className="w-full flex-grow flex items-center justify-center bg-rg-black text-[#F50080] font-alfa text-xl uppercase animate-pulse pt-32 pb-32">
+        <div className="w-full flex-grow flex items-center justify-center bg-hunter- text-[#F50080] font-alfa text-xl uppercase animate-pulse pt-32 pb-32">
             Carregando Galeria...
         </div>
     );
   }
 
   return (
-    <div className="w-full flex-grow flex flex-col items-center bg-rg-black font-barlow text-white">
+    <div className="w-full flex-grow flex flex-col items-center bg-hunter- font-barlow text-white">
       <SEO 
          title={config.seoTitle || "Galeria | Hunter Club São Paulo"} 
          description={config.seoDescription || "Conheça a estrutura completa do Hunter Club em São Paulo: fachada, lounge, bar, saunas seca e a vapor, sala de massagem, dark room, slings e cabines."} 

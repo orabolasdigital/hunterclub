@@ -118,7 +118,7 @@ export function AdminDocumentConfig({
       <AdminHeader title={title} onBack={onBack} onSave={handleSave} saving={saving} />
 
       {message && (
-        <div className="mb-6 p-4 rounded-md bg-rg-black border border-white/20 text-white font-bold">
+        <div className="mb-6 p-4 rounded-md bg-hunter- border border-white/20 text-white font-bold">
           {message}
         </div>
       )}
@@ -165,7 +165,7 @@ export function AdminDocumentConfig({
 
       <div className="space-y-6">
         {blocks.map((block, index) => (
-          <div key={block.id} className="bg-rg-black p-6 border border-white/10 rounded-md">
+          <div key={block.id} className="bg-hunter- p-6 border border-white/10 rounded-md">
             <div className="flex justify-between items-start mb-4">
               <h3 className="text-lg font-bold text-[#F50080]">Bloco {index + 1}</h3>
               <div className="flex gap-2">

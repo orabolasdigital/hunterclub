@@ -153,226 +153,15 @@ export const VALID_BRAZILIAN_DDDS = new Set([
   98, 99                              // MA
 ]);
 
-export const BLOCKED_EMAILS = [
-  'andergomessp@gmail.com',
-  'andergomes.sp@gmail.com',
-  'andergomes.sp@gmail',
-  'andersogmesx@gmail.com',
-  'andergomesx@gmail.com',
-  'rgbarclub@gmail.com',
-  'rgbarclub33@gmail.com',
-  'rgbarclubleathers@gmail.com',
-  'sohoclube@gmail.com',
-  // Contatos e e-mails bloqueados para cadastro e acesso:
-  'aaa@yahoo.com',
-  'adrianinhogurulhos@gmail.com',
-  'aisian_brito@hotmail.com',
-  'alexandrepusch14@gmail.com',
-  'andersonfranceschini64@gmail.com',
-  'andreo@gmail.com',
-  'arthurgsanches98@gmail.con',
-  'cadusp@usp.br',
-  'carvalho1.tiago@gmail.com',
-  'causa@usp.br',
-  'coelhogustav@gmail.com',
-  'comissariomarcosherwig@gmail.com',
-  'danibotelho101223@gmail.com',
-  'danielapolloh869@icloud.com',
-  'delcigomes88@gmail.com',
-  'diasevangivaldo373@gmail.com',
-  'eduardo@usp.br',
-  'englishmaster@ig.com.br',
-  'errantedirtyroulette@gmail.com',
-  'fabioisrael@hotamail.com',
-  'fatoctbap@gotmail.com',
-  'fe-henmrique@hotmail.com',
-  'fernandofdimiao@gmail.com',
-  'fishgiro@hotmail.co',
-  'gabrielcabralpt@gmail.com',
-  'gigho@glail.com',
-  'glsbus@yahoo.com',
-  'guestevam@seventhinkers.com',
-  'guiilhermeyago@yahoo.com',
-  'heeygus@icloud.com',
-  'incognito.discr@outlook.com',
-  'infinitykitchenmex@gmail.com',
-  'isaqueoliver10@hmail.com',
-  'jleme888@gmail.com',
-  'joaogaspa.brr@gmail.com',
-  'joaogaspar.br@gmail.co',
-  'jon.holguon17@gmail.com',
-  'jonesmiguelsouza@gmail.com',
-  'josenirsous@uol.com.br',
-  'juliomaia8@proton.com',
-  'juliomassoterapeutacesar@gmail.com',
-  'jun.ju@hotmail.com',
-  'junior@gmail.com',
-  'kleberparta@hotmail.com',
-  'leandromuradj.free@gmail.com',
-  'leomrlima@gmail.com',
-  'leonardoleo6641@gmail.com',
-  'levi.tavares.jr@gmail.com',
-  'levitavares@globo.com',
-  'limaferreirajoelson@gmail.com',
-  'litosp2020@otmail.com',
-  'loastoloasto&@gmail.com',
-  'loirodotadosubisso@gmail.com',
-  'lucasbrazz000@outlook.com',
-  'lucasfrwncisco80@hotmail.com',
-  'lucca_guy@gmail.com',
-  'marciopereiraoliveira93@gmail.com',
-  'markuslevu@gmail.com',
-  'martinswalisson39@gmail.com',
-  'matheustoledodecampos@gmail.com',
-  'mhgobbi@hot.com',
-  'mr.gratida@gmail.com',
-  'naotem@gmail.com',
-  'naouestrada@gmail.com',
-  'nd@gmail.com',
-  'nyllsouza@gmail.com',
-  'o_quim99@yahoo.com',
-  'orabolds@gmail.com',
-  'osmarferreiraosmar82@gmail.com',
-  'oswaldo2020h@gmail.com',
-  'pablohenrickleite@gmail.com',
-  'paulinhacd@proton.me',
-  'paulo.everton@live.com',
-  'pauloramos1996@hotmai.com',
-  'pedro_tancini@gmail.com',
-  'pedroasi7@gmail.com',
-  'penetra@gmail.com',
-  'praianosol2012@outlook.com',
-  'reinaldoarteixeira@gmail.co',
-  'renata.2013.freitas@gmail.com',
-  'rodrigovedeschi@gmail.com',
-  'rogger.fernandes10@gmail.co',
-  'samuel.pereir.2012@gmail.com',
-  'silvaarcanjo_6@hotmai.com',
-  'silverthechoixe@gmail.com',
-  'snsj@gmail.com',
-  'spicom83@gmail.com.br',
-  'ssabatine@hotmai.com',
-  'summerdado10@hotmail.com',
-  'teusil2013@gmail.com',
-  'tgoncalves2__@gmail.com',
-  'thiago.tavares.silva98@gmail.com',
-  'vitor.neri93@icloud.com.br',
-  'yousaf@gamil.com',
-  'jornalistarogeraugusto@hotmail.com',
-  'jornalisstarogeraugusto@hotmail.com',
-  'victorlamotta@hotmail.com',
-  'simplyeidi@yahoo.com',
-  'simplyeidi@gmail.com',
-  'marcos@multimaxmkt.com.br',
-  'isaacporpinobraz@yahoo.com',
-  'adrianonegreiros@icloud.com',
-  'guztavosilva@icloud.com',
-  'smauelsme@hormail.com',
-  'leandrocarmostro@gmail.com',
-  'kayguy97@gmail.com',
-  'carlos.pirespanzarini@gmail.com',
-  'gabriel.albiere91@gmail.com',
-  'costamarron076@gmail.com',
-  'fabriciocardoso2025@putlook.com',
-  'hnrqalmada@gmail.com',
-  'tomrufino2018@gmail.com',
-  'arquomedesborges58@gmail.com',
-  'eduardo@gmail.com',
-  'jhon@uol.com.br',
-  'arnaldogula13@gmail.com',
-  'wadsonsmachado@gmail.com',
-  'ocris@gmail.com',
-  'edsongeraldo2025@gmail.com',
-  'jhsnajed@gmail.com',
-  'rosariooliveirarosario0333@gmail.com',
-  'izaquelosblanco@usp.br',
-  'redias1005@gmail.com',
-  'valter_paws@yahoo.com',
-  'eloriachar.possani@gmail.com',
-  'leonardoramos221002@gmail.com',
-  'marciogouvs@yahoo.com',
-  'mendespk78@gmail.com',
-  'mariacicera0811989@gmail.com',
-  'euguioliver@gmail.com',
-  'alexabdre.com@hotmail.com',
-  'ascavalcante1987@gmail.com',
-  'accounts@blockchainshipping.com',
-  'souzamc14@gmail.com',
-  'marioasmaranhao@icloud.com',
-  // Lista de e-mails com erro/bounce adicionados em 14/11:
-  'martiorimauro@gmail.com',
-  'jpmartignoni@icloud.com',
-  'boardwalk155@icloud.com',
-  'spotyjock1123@gmail.com',
-  'nelson.maldi2704@gmail.com',
-  'lucaseduardoalves31@icloud.com',
-  'adidoes.handstand@gmail.com',
-  'rborghepi@gmail.com',
-  'contatoalexysafosto@gmail.com',
-  'fabiofernandesdemoraes6@gmail.com',
-  'kijsssskk@gmail.com',
-  'thiagoagalvao@icloud.com',
-  'vandomar36@yahoo.com',
-  'mrx.sp91@gmail.com',
-  'vanderson_alvarenga@yahoo.com',
-  'rycharlisondantas6@gmail.com',
-  'leo_r.c@gmail.com',
-  'isf.preto18@gmail.com',
-  'miguelvilelafranca@icloud.com',
-  'pradeco@icloud.com',
-  'eduwelsker@icloud.com',
-  // Lista de e-mails com erro/bounce adicionados em 15/11:
-  'wandersonsilvacorrea23@gmail.com',
-  'francisco.cardoso.antonelli@gmail.com',
-  'prof.daniel.ctba@gmail.com',
-  'aloisiosoares7@gmail.com',
-  'klayserton@gmail.com',
-  'yamauti2007@gmail.com',
-  'wendellmpi@gmail.com',
-  'ruijdb@gmail.com',
-  'raphaelsneves@gmail.com',
-  // Lista de e-mails com erro/bounce adicionados em 17/11:
-  'wiltonnunes632@gmail.com',
-  'iagorsergio@gmail.com',
-  'wesleydelrioalbernaz@gmail.com',
-  'hugocmedeiros6@gmail.com',
-  'paixaopedrocarloslimadapaixao@gmail.com',
-  // Lista de e-mails com erro/bounce adicionados em 23/11:
-  'ssmdlca@gmail.com',
-  'klebercol@gmail.com',
-  'roberthol@gmail.com'
-];
+export const BLOCKED_EMAILS: string[] = [];
 
 export function isBlockedEmail(email: string): boolean {
   if (!email) return false;
   const clean = email.toLowerCase().trim();
-  if (BLOCKED_EMAILS.includes(clean)) return true;
-  if (clean.startsWith('andergomessp@') || clean.startsWith('andergomes.sp@') || clean.startsWith('andersogmesx@') || clean.startsWith('andergomesx@')) return true;
-  if (clean.startsWith('rgbarclub') && clean.includes('@')) return true;
-  if (clean.includes('jornalistarogeraugusto') || clean.includes('jornalisstarogeraugusto') || clean.includes('victorlamotta') || clean.includes('simplyeidi') || clean.includes('multimaxmkt') || clean.includes('marioasmaranhao')) return true;
-  return false;
+  return BLOCKED_EMAILS.includes(clean);
 }
 
-export const BLOCKED_PHONES = [
-  '11983353793',
-  '5511983353793',
-  '983353793',
-  '13992000505',
-  '5513992000505',
-  '992000505',
-  '19996806912',
-  '5519996806912',
-  '996806912',
-  '11933145051',
-  '5511933145051',
-  '933145051',
-  '11988675200',
-  '5511988675200',
-  '988675200',
-  '11990001690',
-  '5511990001690',
-  '990001690'
-];
+export const BLOCKED_PHONES: string[] = [];
 
 export function isBlockedPhone(phone: string): boolean {
   if (!phone) return false;
@@ -382,47 +171,21 @@ export function isBlockedPhone(phone: string): boolean {
   return false;
 }
 
-export const BLOCKED_CPFS = [
-  '10213960877',
-  '29597096838',
-  '37626480856'
-];
+export const BLOCKED_CPFS: string[] = [];
 
 export function isBlockedCPF(cpf: string): boolean {
   if (!cpf) return false;
   const digits = cpf.replace(/\D/g, '');
-  if (BLOCKED_CPFS.includes(digits) || digits.includes('29597096838') || digits.includes('37626480856')) return true;
-  return false;
+  return BLOCKED_CPFS.includes(digits);
 }
 
-export const BLOCKED_NAMES = [
-  'anderson alberto gomes',
-  'anderson gomes',
-  'marcelo dogao',
-  'marcelo dogão',
-  'rogerio augusto filgueiras',
-  'rogerio filgueiras',
-  'victor la motta',
-  'victor lamotta',
-  'eidi',
-  'eidi san',
-  'mario maranhao',
-  'mario maranhão'
-];
+export const BLOCKED_NAMES: string[] = [];
 
 export function isBlockedName(name: string): boolean {
   if (!name) return false;
-  const clean = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  const clean = name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
   if (clean.length < 3) return false;
-  if (BLOCKED_NAMES.some(bn => clean === bn)) return true;
-  if (clean.includes('anderson') && clean.includes('alberto') && clean.includes('gomes')) return true;
-  if (clean.includes('anderson') && clean.includes('gomes') && (clean.length < 25)) return true;
-  if (clean.includes('marcelo') && (clean.includes('dogao') || clean.includes('dogão'))) return true;
-  if (clean.includes('rogerio') && clean.includes('filgueiras')) return true;
-  if (clean.includes('victor') && clean.includes('motta')) return true;
-  if (clean.includes('mario') && clean.includes('maranhao')) return true;
-  if (clean === 'eidi' || clean.includes('eidi san') || (clean.startsWith('eidi ') && clean.length < 15)) return true;
-  return false;
+  return BLOCKED_NAMES.some(bn => clean === bn);
 }
 
 // Provedores e domínios permitidos em todos os cadastros e formulários do sistema:

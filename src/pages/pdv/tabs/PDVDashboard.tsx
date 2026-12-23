@@ -5,7 +5,7 @@ import { doc, updateDoc } from "../../../lib/pdvDb";
 import { db } from '../../../lib/firebase';
 import { useDashboardData } from './dashboard/useDashboardData';
 import { PDVHistoricoMetricas } from './dashboard/PDVHistoricoMetricas';
-import { isAndersonProprietario } from '../../../utils/crm';
+import { isStaffOrBlockedAdminContact } from '../../../utils/crm';
 import { TOP_10_EVENTOS_OFICIAIS } from '../../../data/historicoFaturamento';
 import { TOP_10_CLIENTES_OFICIAIS } from '../../../data/historicoClientesConsolidado';
 
@@ -613,7 +613,7 @@ export function PDVDashboard({ caixaAberto, horaAbertura, eventoCaixa, setActive
           ? eventos.top5Clientes
           : TOP_10_CLIENTES_OFICIAIS;
 
-      const filtered = baseTop10.filter((c: any) => !isAndersonProprietario(c.nome, c.email, c.whatsapp));
+      const filtered = baseTop10.filter((c: any) => !isStaffOrBlockedAdminContact(c.nome, c.email, c.whatsapp));
       return {
         top10: filtered.slice(0, 10).map((c: any, i: number) => ({ ...c, posicao: i + 1 })),
         top5: filtered.slice(0, 5),
@@ -650,7 +650,7 @@ export function PDVDashboard({ caixaAberto, horaAbertura, eventoCaixa, setActive
       const cEmail = (c.email || '').toLowerCase().trim();
       const cKey = cPhone || cEmail || cNome;
 
-      if (isAndersonProprietario(cNome, cEmail, cPhone)) return;
+      if (isStaffOrBlockedAdminContact(cNome, cEmail, cPhone)) return;
       if (!cKey || cKey.toLowerCase() === 'cliente avulso' || cKey.toLowerCase() === 'avulso') return;
 
       if (!agregados[cKey]) {

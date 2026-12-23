@@ -371,7 +371,7 @@ export function AutomationsSettings() {
                 value={formData.emailSenderAddress}
                 onChange={e => setFormData(prev => ({ ...prev, emailSenderAddress: e.target.value }))}
                 className="w-full bg-black border border-white/20 p-3 text-white focus:border-[#F50080] outline-none font-barlow" 
-                placeholder="sohoclube@gmail.com" 
+                placeholder="hunterclubsp@gmail.com" 
               />
             </div>
           </div>
@@ -487,7 +487,7 @@ export function AutomationsSettings() {
                 value={formData.emailCopyTo}
                 onChange={e => setFormData(prev => ({ ...prev, emailCopyTo: e.target.value }))}
                 className="w-full bg-black border border-white/20 p-3 text-white focus:border-[#F50080] outline-none font-barlow" 
-                placeholder="sohoclube@gmail.com" 
+                placeholder="hunterclubsp@gmail.com" 
               />
             </div>
           </div>

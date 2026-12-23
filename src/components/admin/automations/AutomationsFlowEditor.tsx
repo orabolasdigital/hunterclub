@@ -287,7 +287,7 @@ export function AutomationsFlowEditor({ flowId, flowName, onBack }: AutomationsF
   const [testingEmail, setTestingEmail] = useState(false);
 
   const handleTestEmail = async () => {
-    const defaultRecipient = isAdministrative ? "sohoclube@gmail.com" : "ocristianogarcia@gmail.com";
+    const defaultRecipient = isAdministrative ? "hunterclubsp@gmail.com" : "ocristianogarcia@gmail.com";
     const target = prompt(`Digite o e-mail para envio de teste do fluxo "${currentFlow?.name || flowName}":`, defaultRecipient);
     if (!target) return;
     
@@ -495,7 +495,7 @@ export function AutomationsFlowEditor({ flowId, flowName, onBack }: AutomationsF
 
                   {isAdministrative && (
                     <div className="bg-amber-500/10 border border-amber-500/30 p-4 rounded text-xs font-barlow text-amber-200">
-                      ℹ️ <strong>Destinatário Administrativo:</strong> Este e-mail é entregue para o e-mail oficial do clube (<code>sohoclube@gmail.com</code>){flowId === 'pdv_fatura' ? ' com cópia para o Anderson (andergomes.sp@gmail.com)' : ''}.
+                      ℹ️ <strong>Destinatário Administrativo:</strong> Este e-mail é entregue para o e-mail oficial do clube (<code>hunterclubsp@gmail.com</code>).
                     </div>
                   )}
                </div>
@@ -691,7 +691,7 @@ export function AutomationsFlowEditor({ flowId, flowName, onBack }: AutomationsF
                   <h4 className="font-oswald text-xs uppercase tracking-widest text-gray-400 mb-3 mt-6 pt-4 border-t border-white/10 font-bold">Informações do Clube</h4>
                   <div className="text-[11px] font-barlow text-gray-500 space-y-1">
                      <p>• Logo oficial responsivo</p>
-                     <p>• Endereço Asa Sul, São Paulo/SP</p>
+                     <p>• Av. São João, 1570 — Loja 05, Santa Cecília, São Paulo/SP</p>
                      <p>• Botões oficiais Google Business</p>
                      <p>• Link direto de descadastro</p>
                   </div>
@@ -746,8 +746,8 @@ export function AutomationsFlowEditor({ flowId, flowName, onBack }: AutomationsF
                       {/* Standard Footer */}
                       <div className="border-t border-white/10 pt-6 mt-8 text-center text-xs text-gray-500 font-barlow space-y-1.5">
                          <p className="uppercase font-oswald text-gray-400 tracking-widest">Hunter Club, O Único Foco em Fetiches e Naturismo</p>
-                         <p>SCS Qd 5, Bloco A, Loja 18 (Subsolo) | São Paulo, DF</p>
-                         <p>sohoclube@gmail.com | hunterclub.vercel.app</p>
+                         <p>Av. São João, 1570 — Loja 05 | Santa Cecília, São Paulo/SP</p>
+                         <p>hunterclubsp@gmail.com | hunterclub.vercel.app</p>
                       </div>
                    </div>
                 </div>
@@ -899,7 +899,7 @@ function getTemplateContent(flowId: string) {
       details = [
         ['Evento:', '{evento}'],
         ['Horário de Abertura:', '{horario}'],
-        ['Local:', 'SCS Qd 5, Bloco A, Loja 18 (Subsolo) • Asa Sul, São Paulo/SP']
+        ['Local:', 'Av. São João, 1570 — Loja 05 • Santa Cecília, São Paulo/SP']
       ];
       buttonText = 'Ver Informações do Evento';
       break;
@@ -944,7 +944,7 @@ function getTemplateContent(flowId: string) {
       details = [
         ['Serviço:', '{servico}'],
         ['Data e Horário:', '{data} às {horario}'],
-        ['Endereço:', 'SCS Qd 5, Bloco A, Loja 18 (Subsolo) • Asa Sul, São Paulo/SP'],
+        ['Endereço:', 'Av. São João, 1570 — Loja 05 • Santa Cecília, São Paulo/SP'],
         ['Orientações:', '{orientacoes}']
       ];
       buttonText = 'Ver Detalhes';
@@ -1111,7 +1111,7 @@ function getTemplateContent(flowId: string) {
       details = [
         ['Período:', '{data_inicio} a {data_fim}'],
         ['Destaques:', 'Eventos Fetiche, Naturismo e Cruising'],
-        ['Local:', 'SCS Qd 5, Bloco A, Loja 18 (Subsolo) • Asa Sul, São Paulo/SP']
+        ['Local:', 'Av. São João, 1570 — Loja 05 • Santa Cecília, São Paulo/SP']
       ];
       buttonText = 'Ver Programação Completa';
       break;
@@ -1125,7 +1125,7 @@ function getTemplateContent(flowId: string) {
         ['Horário:', 'A partir das {evento_horario}'],
         ['Ingresso Antecipado:', 'R$ {evento_preco}'],
         ['Incluso:', 'Armário privativo + Ducha higiênica'],
-        ['Endereço:', 'SCS Qd 5, Bloco A, Loja 18 (Subsolo) | São Paulo/SP']
+        ['Endereço:', 'Av. São João, 1570 — Loja 05 | Santa Cecília, São Paulo/SP']
       ];
       buttonText = 'COMPRAR INGRESSO ANTECIPADO';
       break;
@@ -1173,8 +1173,8 @@ function generatePreviewHtml(t: ReturnType<typeof getTemplateContent>, flowId: s
         </div>
         <div style="background-color: #050505; padding: 20px; text-align: center; border-top: 1px solid #1a1a1a; font-size: 11px; color: #666666; line-height: 1.5;">
           <p style="margin: 0 0 5px 0; color: #888888; font-weight: bold;">HUNTER CLUB</p>
-          <p style="margin: 0 0 5px 0;">Setor SCS Quadra 5, Bloco A, Loja 18, nº 34 (Subsolo), Asa Sul, São Paulo/SP</p>
-          <p style="margin: 0;">WhatsApp: (11) 92185-8990 | sohoclube@gmail.com</p>
+          <p style="margin: 0 0 5px 0;">Avenida São João, 1570 — Loja 05, Santa Cecília, São Paulo/SP</p>
+          <p style="margin: 0;">WhatsApp: (11) 92185-8990 | hunterclubsp@gmail.com</p>
         </div>
       </div>
     </body>

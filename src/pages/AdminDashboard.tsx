@@ -442,8 +442,6 @@ export function AdminDashboard() {
     const lowerUser = normalizeAdminKey(cleanUser);
 
     if (
-      lowerUser.includes("anderson") ||
-      lowerUser.includes("marcelo") ||
       lowerUser.includes("freela") ||
       lowerUser.includes("frila") ||
       lowerUser === "recepcao" ||

@@ -189,7 +189,7 @@ export function Pendente() {
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="w-full max-w-[500px] bg-rg-card/95 border border-[#F50080]/30 p-8 rounded-sm z-10 shadow-[0_0_40px_rgba(245, 0, 128,0.2)] flex flex-col items-center text-center relative"
+        className="w-full max-w-[500px] bg-hunter-/95 border border-[#F50080]/30 p-8 rounded-sm z-10 shadow-[0_0_40px_rgba(245, 0, 128,0.2)] flex flex-col items-center text-center relative"
       >
         <div className="w-full h-2 bg-gradient-to-r from-[#594aa1] via-[#f22288] to-[#F50080] absolute top-0 left-0"></div>
 

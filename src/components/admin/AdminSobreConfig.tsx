@@ -4,7 +4,7 @@ import { db, storage } from '../../lib/firebase';
 import { ref as storageRef, uploadString, getDownloadURL } from 'firebase/storage';
 import { ImageInput } from './ImageInput';
 import { AdminHeader } from './ui/AdminHeader';
-import { CLUBE_SOHO_COMPANY_INFO, resolveOfficialOpeningDate } from '../../data/companyInfo';
+import { HUNTER_CLUB_COMPANY_INFO, resolveOfficialOpeningDate } from '../../data/companyInfo';
 
 import { DEFAULT_SOBRE_CONFIG } from '../../pages/Sobre';
 
@@ -57,7 +57,7 @@ export function AdminSobreConfig({ onBack }: { onBack: () => void }) {
       const payload = JSON.parse(JSON.stringify(formData));
       await Promise.all([
         setDoc(doc(db, 'settings', 'sobre_config'), payload),
-        setDoc(doc(db, 'settings', 'company_info'), { ...CLUBE_SOHO_COMPANY_INFO, updatedAt: Date.now() }, { merge: true }),
+        setDoc(doc(db, 'settings', 'company_info'), { ...HUNTER_CLUB_COMPANY_INFO, updatedAt: Date.now() }, { merge: true }),
       ]);
       alert('Informações da Página Sobre salvas com sucesso!');
     } catch (e) {
@@ -197,14 +197,14 @@ export function AdminSobreConfig({ onBack }: { onBack: () => void }) {
          <section className="border border-white/10 p-6 bg-black">
             <h3 className="font-oswald text-xl uppercase tracking-widest text-[#F50080] mb-4">Dados Cadastrais Oficiais (CNPJ)</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm font-barlow text-gray-300">
-               <div><strong className="text-white">CNPJ:</strong> {CLUBE_SOHO_COMPANY_INFO.cnpj} ({CLUBE_SOHO_COMPANY_INFO.cnpjTipo})</div>
-               <div><strong className="text-white">Razão Social:</strong> {CLUBE_SOHO_COMPANY_INFO.razaoSocial}</div>
-               <div><strong className="text-white">Nome Fantasia:</strong> {CLUBE_SOHO_COMPANY_INFO.nomeFantasia}</div>
-               <div><strong className="text-white">Situação Cadastral:</strong> {CLUBE_SOHO_COMPANY_INFO.situacaoCadastral}</div>
-               <div><strong className="text-white">Data de Abertura:</strong> {CLUBE_SOHO_COMPANY_INFO.dataAbertura}</div>
-               <div><strong className="text-white">Porte:</strong> {CLUBE_SOHO_COMPANY_INFO.porte}</div>
-               <div><strong className="text-white">CNAE Principal:</strong> {CLUBE_SOHO_COMPANY_INFO.cnaePrincipal}</div>
-               <div className="md:col-span-2"><strong className="text-white">Endereço:</strong> {CLUBE_SOHO_COMPANY_INFO.enderecoMatriz}</div>
+               <div><strong className="text-white">CNPJ:</strong> {HUNTER_CLUB_COMPANY_INFO.cnpj} ({HUNTER_CLUB_COMPANY_INFO.cnpjTipo})</div>
+               <div><strong className="text-white">Razão Social:</strong> {HUNTER_CLUB_COMPANY_INFO.razaoSocial}</div>
+               <div><strong className="text-white">Nome Fantasia:</strong> {HUNTER_CLUB_COMPANY_INFO.nomeFantasia}</div>
+               <div><strong className="text-white">Situação Cadastral:</strong> {HUNTER_CLUB_COMPANY_INFO.situacaoCadastral}</div>
+               <div><strong className="text-white">Data de Abertura:</strong> {HUNTER_CLUB_COMPANY_INFO.dataAbertura}</div>
+               <div><strong className="text-white">Porte:</strong> {HUNTER_CLUB_COMPANY_INFO.porte}</div>
+               <div><strong className="text-white">CNAE Principal:</strong> {HUNTER_CLUB_COMPANY_INFO.cnaePrincipal}</div>
+               <div className="md:col-span-2"><strong className="text-white">Endereço:</strong> {HUNTER_CLUB_COMPANY_INFO.enderecoMatriz}</div>
             </div>
          </section>
 
