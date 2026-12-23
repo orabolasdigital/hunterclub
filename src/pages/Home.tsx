@@ -57,18 +57,32 @@ export function Home() {
   }, [bannerData, interativosList, eventInterativosList]);
 
   const isMaintenanceDay = useMemo(() => {
-    // REGRA: O banner especial só é exibido quando ATIVADO EXPLICITAMENTE no Painel Admin para ocasiões especiais.
-    // Em dias normais (inclusive segunda e terça-feira), o box do Evento do Dia exibe a programação normal da agenda (evento de quarta-feira).
+    // REGRA: O banner de Recado/Comunicado só é exibido quando ATIVADO EXPLICITAMENTE nas Configurações do PDV / Painel.
     const mCfg = config?.maintenanceNotice;
     if (!mCfg?.enabled) {
       return false;
     }
 
-    // Regra: comunicado permanece ativo por 24 horas a partir da ativação
+    const nowMs = Date.now();
+
+    // 1. Janela programada por data/hora (startAt / endAt) — volta automaticamente ao Evento do Dia após o prazo
+    if (mCfg.startAt || mCfg.endAt) {
+      const startMs = mCfg.startAt ? new Date(mCfg.startAt).getTime() : null;
+      const endMs = mCfg.endAt ? new Date(mCfg.endAt).getTime() : null;
+      if (startMs && !isNaN(startMs) && nowMs < startMs) {
+        return false;
+      }
+      if (endMs && !isNaN(endMs) && nowMs > endMs) {
+        return false;
+      }
+      return true;
+    }
+
+    // 2. Fallback por duração em horas a partir da ativação
     if (mCfg.activatedAt) {
       const actTime = new Date(mCfg.activatedAt).getTime();
       const durationMs = (Number(mCfg.durationHours) || 24) * 60 * 60 * 1000;
-      if (!isNaN(actTime) && Date.now() - actTime > durationMs) {
+      if (!isNaN(actTime) && nowMs - actTime > durationMs) {
         return false;
       }
     }
@@ -135,22 +149,25 @@ export function Home() {
     }
 
     return {
-      theme: mCfg.theme || 'amber',
-      badgeDate: `COMUNICADO • ${spDay}`,
+      theme: (mCfg.theme || 'amber') as 'amber' | 'red' | 'hunter',
+      badgeDate: mCfg.badgeDate !== undefined ? mCfg.badgeDate : `COMUNICADO • ${spDay}`,
       badgeStatus: mCfg.badgeStatus !== undefined ? mCfg.badgeStatus : 'AVISO ESPECIAL',
-      title: mCfg.title || 'COMUNICADO',
+      title: mCfg.title !== undefined ? mCfg.title : 'COMUNICADO',
       subtitle: mCfg.subtitle || '',
       highlightWord: mCfg.highlightWord !== undefined ? mCfg.highlightWord : '',
       showStarOutline: mCfg.showStarOutline ?? false,
       message: mCfg.message || '',
       bgImage: mCfg.bgImage || '',
       returnBadge: mCfg.returnBadge || 'RETORNO EM BREVE',
-      agendaButtonText: mCfg.agendaButtonText || 'VER AGENDA DA SEMANA →',
-      whatsappButtonText: mCfg.whatsappButtonText || 'DÚVIDAS NO WHATSAPP',
+      showAgendaButton: mCfg.showAgendaButton !== false,
+      agendaButtonText: mCfg.agendaButtonText !== undefined ? mCfg.agendaButtonText : 'VER PRÓXIMA AGENDA →',
+      showWhatsappButton: mCfg.showWhatsappButton !== false,
+      whatsappButtonText: mCfg.whatsappButtonText !== undefined ? mCfg.whatsappButtonText : 'CANAL / WHATSAPP OFICIAL',
       whatsappNumber: mCfg.whatsappNumber || '+5511921858990',
-      agendaUrl: '/agenda',
-      footerLine1: mCfg.footerLine1 || 'HUNTER CLUB — SANTA CECÍLIA, SÃO PAULO • QUINTA A DOMINGO',
-      footerLine2: mCfg.footerLine2 || 'DOIS AMBIENTES. INFINITAS CONEXÕES.'
+      whatsappUrl: mCfg.whatsappUrl || '',
+      agendaUrl: mCfg.agendaUrl || '/agenda',
+      footerLine1: mCfg.footerLine1 !== undefined ? mCfg.footerLine1 : 'HUNTER CLUB — SANTA CECÍLIA, SÃO PAULO',
+      footerLine2: mCfg.footerLine2 !== undefined ? mCfg.footerLine2 : 'ACOMPANHE A RETOMADA NOS CANAIS OFICIAIS DE WHATSAPP'
     };
   }, [config]);
 
@@ -828,8 +845,10 @@ export function Home() {
                 className={`w-full max-w-[1400px] rounded-[14px] overflow-hidden relative ${
                     isMaintenanceDay 
                         ? (maintenanceProps.theme === 'red'
-                            ? 'bg-gradient-to-b from-[#140404] via-[#090202] to-[#050505] border-2 border-red-600/80 flex flex-col items-center text-center p-8 sm:p-12 md:p-16 min-h-[420px] md:min-h-[460px] justify-center'
-                            : 'bg-gradient-to-b from-[#060916] via-[#03060e] to-[#000000] border-2 border-amber-500/80 flex flex-col items-center text-center p-8 sm:p-12 md:p-16 min-h-[420px] md:min-h-[460px] justify-center')
+                            ? 'bg-gradient-to-b from-[#140404] via-[#090202] to-[#050505] border-2 border-red-600/80 flex flex-col items-center text-center p-8 sm:p-12 md:p-16 min-h-[420px] md:min-h-[460px] justify-center shadow-[0_0_40px_rgba(220,38,38,0.2)]'
+                            : maintenanceProps.theme === 'hunter'
+                              ? 'bg-gradient-to-b from-[#16081d] via-[#0b050f] to-[#050505] border-2 border-[#F50080]/80 flex flex-col items-center text-center p-8 sm:p-12 md:p-16 min-h-[420px] md:min-h-[460px] justify-center shadow-[0_0_40px_rgba(245,0,128,0.2)]'
+                              : 'bg-gradient-to-b from-[#110c04] via-[#090704] to-[#050505] border-2 border-amber-500/80 flex flex-col items-center text-center p-8 sm:p-12 md:p-16 min-h-[420px] md:min-h-[460px] justify-center shadow-[0_0_40px_rgba(245,158,11,0.18)]')
                         : 'flex flex-col md:flex-row bg-[#050505] border-2 group evento-pulse-anim no-neon'
                 }`} 
                 style={!isMaintenanceDay ? { borderColor: 'var(--evento-cor-atual, #F50080)' } : undefined}
